@@ -1,0 +1,13 @@
+# Backend dependencies (tested with Python 3.12; 3.10-3.13 should work).
+# Install:  pip install -r requirements.txt
+#
+# NOTE: sentence-transformers and scikit-learn were removed — nothing in the
+# backend imports them (RAG uses ChromaDB's built-in ONNX MiniLM embedder),
+# and sentence-transformers pulled in PyTorch (~2 GB) for no reason.
+fastapi>=0.110
+uvicorn>=0.29
+pandas>=2.0,<4
+numpy>=1.24,<3
+python-dotenv>=1.0
+psycopg2-binary>=2.9      # only used when DATA_SOURCE=db
+chromadb>=1.0,<2          # RAG index (data/chroma_db was built with 1.x)

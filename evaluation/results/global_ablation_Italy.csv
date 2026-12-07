@@ -1,0 +1,21 @@
+country,bert,rank,hotel_name,score,relevant_proxy
+Italy,on,1,Hotel Berna,0.9445,1
+Italy,on,2,Room Mate Giulia,0.9277,1
+Italy,on,3,The Square Milano Duomo,0.9217,1
+Italy,on,4,Excelsior Hotel Gallia Luxury Collection Hotel,0.9185,1
+Italy,on,5,UNA Maison Milano,0.9115,1
+Italy,on,6,Hotel Spadari Al Duomo,0.9104,1
+Italy,on,7,Bianca Maria Palace Hotel,0.9036,1
+Italy,on,8,Starhotels Echo,0.9006,1
+Italy,on,9,Glam Milano,0.8997,1
+Italy,on,10,Hotel Manzoni,0.897,1
+Italy,off,1,Hotel Berna,0.9398,1
+Italy,off,2,Room Mate Giulia,0.9218,1
+Italy,off,3,The Square Milano Duomo,0.9162,1
+Italy,off,4,Excelsior Hotel Gallia Luxury Collection Hotel,0.9115,1
+Italy,off,5,UNA Maison Milano,0.9037,1
+Italy,off,6,Hotel Spadari Al Duomo,0.9021,1
+Italy,off,7,Bianca Maria Palace Hotel,0.8962,1
+Italy,off,8,Glam Milano,0.8947,1
+Italy,off,9,Starhotels Echo,0.8933,1
+Italy,off,10,Hotel Manzoni,0.8881,1

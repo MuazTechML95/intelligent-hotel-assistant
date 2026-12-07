@@ -1,0 +1,5 @@
+endpoint,runs,mean_ms,p50_ms,p95_ms
+POST /recommend (pakistani),15,32.3,31.6,34.6
+POST /recommend (global),15,20.0,18.9,24.8
+POST /search (semantic),15,602.7,568.6,740.5
+POST /chat (rule-based),15,44.8,42.3,53.4

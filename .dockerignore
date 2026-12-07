@@ -1,0 +1,8 @@
+.git
+**/__pycache__
+**/node_modules
+frontend/dist
+models
+data/chroma_db
+*.bak-*
+*.zip

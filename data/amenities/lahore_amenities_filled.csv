@@ -1,0 +1,21 @@
+hotel_id,hotel_name,swimming_pool,restaurant,breakfast_available,wifi_available,parking_available,gym_available,source_url,date_checked,verification_status
+GPL-015,Royal Swiss Lahore,Yes,Yes,Yes,Yes,Yes,Yes,https://www.hotwire.com/Lahore-Hotels-Royal-Swiss-Lahore.h39630272.Hotel-Information,2026-11-17,verified
+LHR-011,Avari Hotel,Yes,Yes,Yes,Yes,Yes,Yes,https://www.wotif.com/Lahore-Hotels-Avari-Lahore.h1635861.Hotel-Information,2026-11-17,verified
+GPL-016,Four Points by Sheraton Lahore,Yes,Yes,Yes,Yes,Yes,Yes,https://www.marriott.com/en-us/hotels/lhefp-four-points-lahore/overview/,2026-11-17,verified
+LHR-039,Heritage Luxury Suites,Unknown,Yes,Unknown,Yes,Yes,Yes,https://www.google.com.pk/travel/hotels/entity/ChkIhpvOxL61muo9Gg0vZy8xMWdkcmx3M3dfEAE?ei=WH_Mas_zEYKDjvAP2pPK8Q8&sa=X&ei=jYHUauXmIY3PrcUPps3UyQU&ved=2ahUKEwil4ciukcOXAxWNZ6sCHaYmNVkQv6wDKAN6BQgDEO0B,2026-11-17,verified
+LHR-066,Lawrence view Hotel,No,Yes,Yes,Yes,Yes,No,https://www.trivago.com/en-US/oar/lawrence-view-hotel-lahore?search=100-5125974,2026-11-17,verified
+LHR-110,The Nishat Hotel,Yes,Yes,Yes,Yes,Yes,Yes,https://www.trivago.com.au/en-GB/oar/the-nishat-hotel-lahore?search=100-3385702,2026-11-17,verified
+GPL-001,Luxus Grand Hotel Lahore,Yes,Yes,Yes,Yes,Yes,Yes,https://www.wotif.com/Lahore-Hotels-Luxus-Grand-Hotel.h16225098.Hotel-Information,2026-11-17,verified
+GPL-003,Heritage Luxury Suites Lahore,Unknown,Yes,Unknown,Yes,Yes,Yes,https://www.google.com.pk/travel/hotels/entity/ChkIhpvOxL61muo9Gg0vZy8xMWdkcmx3M3dfEAE?ei=WH_Mas_zEYKDjvAP2pPK8Q8&sa=X&ei=jYHUauXmIY3PrcUPps3UyQU&ved=2ahUKEwil4ciukcOXAxWNZ6sCHaYmNVkQv6wDKAN6BQgDEO0B,2026-11-17,verified
+LHR-021,Crown Hotel,No,Unknown,Yes,Yes,Yes,Unknown,https://www.google.co.in/travel/hotels/entity/ChoIyuKrgLKVjZrkARoNL2cvMTFqejRta3hfZBAB/reviews?qs=CAE4Bg&ei=7sOcao7SBfaVtvkPu6ejSA&sa=X&utm_campaign=sharing&utm_medium=link&utm_source=htls&ts=GjMKMRIvMiUweDM5MTkwNDgzZTU4MTA3ZDk6MHhjMjNhYmU2Y2NjN2UyNDYyOgZMYWhvcmU&ei=QnPUauSrOfySrcUPo4Lw2AQ&ved=2ahUKEwjk1IDeg8OXAxV8SasCHSMBHEsQwIsFegUIAxCDBA,2026-11-17,verified
+LHR-070,Luxus Grand Hotel,Yes,Yes,Yes,Yes,Yes,Yes,https://www.wotif.com/Lahore-Hotels-Luxus-Grand-Hotel.h16225098.Hotel-Information,2026-11-17,verified
+LHR-080,Panoramic Hotel Lahore,No,Yes,Yes,Yes,Yes,No,https://www.ehotelsreviews.com/panoramic-hotel-lahore-13002415-en,2026-11-17,verified
+LHR-084,Pearl Continental Hotel,Yes,Yes,Yes,Yes,Yes,Yes,https://www.wotif.com/Lahore-Hotels-Pearl-Continental-Lahore.h6062.Hotel-Information,2026-11-17,verified
+GPL-013,Ramada by Wyndham Lahore Gulberg II,Yes,Yes,Yes,Yes,Yes,Yes,https://www.expedia.com.sg/Lahore-Hotels-Ramada-By-Wyndham-Lahore-Gulberg-II.h47060571.Hotel-Information,2026-11-17,verified
+GPL-004,Park Lane Hotel Lahore,Yes,Yes,Yes,Yes,Yes,Yes,https://www.trip.com/hotels/lahore-hotel-detail-7777787/park-lane-hotel/,2026-11-17,verified
+LHR-025,Faletti's Hotel,Unknown,Yes,Yes,Yes,Yes,Yes,https://www.trip.com/hotels/lahore-hotel-detail-9552466/faletti-s-hotel-lahore/,2026-11-17,verified
+LHR-028,Four Points by Sheraton,Yes,Yes,Yes,Yes,Yes,Yes,https://www.hotwire.com/Lahore-Hotels-Four-Points-By-Sheraton-Lahore.h46490.Hotel-Information,2026-11-17,verified
+LHR-044,Hotel Falettis,Unknown,Yes,Yes,Yes,Yes,Yes,https://www.trip.com/hotels/lahore-hotel-detail-9552466/faletti-s-hotel-lahore/,2026-11-17,verified
+GPL-008,Pearl Continental Hotel Lahore,Yes,Yes,Yes,Yes,Yes,Yes,https://www.wotif.com/Lahore-Hotels-Pearl-Continental-Lahore.h6062.Hotel-Information,2026-11-17,verified
+GPL-012,Nine Tree Luxury Hotel & Suites Lahore,Yes,Yes,Yes,Yes,Unknown,Yes,https://www.tripadvisor.co.uk/Hotel_Review-g295413-d18220086-Reviews-Nine_Tree_Luxury_Hotel_Suites_Lahore-Lahore_Punjab_Province.html,2026-11-17,verified
+GPL-010,Faletti's Hotel Lahore,Unknown,Yes,Yes,Yes,Yes,Yes,https://www.trip.com/hotels/lahore-hotel-detail-9552466/faletti-s-hotel-lahore/,2026-11-17,verified

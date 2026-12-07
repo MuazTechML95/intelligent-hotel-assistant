@@ -1,0 +1,107 @@
+n,hotel_id,aspect,clause
+1,GPL-001,room,Stayed at Luxus Grand Hotel with my family and had a very comfortable experience overall
+2,GPL-001,room,I had a wonderful stay at Luxus Grand Hotel Lahore
+3,GPL-001,location,Location isn't bad
+4,KHI-384,location,This wonderful hotel is in the city centre surrounded by so many other prominent places and hotels
+5,KHI-384,room,I recently stayed at PC Karachi and had a wonderful experience
+6,KHI-384,room,"A group of friends and I stayed here for 10 days, and we loved every minute of it"
+7,GIS-007,room,"The rooms were spacious, comfortable, and equipped with everything needed for a relaxing stay"
+8,GIS-007,room,Had a really pleasant stay at Islamabad Marriott
+9,GIS-007,room,I had the opportunity to stay at the Marriott Hotel Islamabad
+10,GMR-001,room,"Stayed with my family, including a 3-year-old child, and had a very enjoyable experience"
+11,GMU-002,room,"Overall, I had a good stay at Ramada Multan"
+12,GMU-002,room,I had a wonderful stay at the hotel
+13,GPL-015,room,A wonderful stay at this luxury hotel
+14,GPL-015,cleanliness,"The rooms were clean, comfortable, and well maintained"
+15,GPL-015,room,"The rooms were clean, comfortable, and well maintained"
+16,GPL-015,staff,Royal Swiss Hotel in Lahore offers a refined blend of modern luxury and traditional hospitality
+17,GPL-015,room,My stay at Royal Swiss Hotel was truly exceptional
+18,GPL-016,staff,"Hotel is very nice, location is good, staff is very cooperative"
+19,GPL-016,location,"Hotel is very nice, location is good, staff is very cooperative"
+20,GPL-016,room,Nice place to stay
+21,KHI-068,room,Very Disappointing Stay - Far Below the Standards Expected from Avari
+22,KHI-068,cleanliness,The room was spotless and smelled fresh
+23,KHI-068,room,The room was spotless and smelled fresh
+24,KHI-068,room,Stayed in Room 609 from 22-25 March
+25,KHI-068,room,This is my 5th or 6th stay
+26,KHI-294,staff,Such a nice stay; here Staff is excellent
+27,KHI-294,room,Such a nice stay; here Staff is excellent
+28,GIS-005,room,"The room was quite good, especially for couples, comfortable and cozy for a relaxing stay"
+29,GIS-006,staff,Great Family-Friendly Choice - Would Stay Again
+30,GIS-006,room,Great Family-Friendly Choice - Would Stay Again
+31,GIS-006,staff,Regalia hospitality and comfort is unforgettable
+32,GRW-010,cleanliness,"Service is quite excellent, rooms also clean neat"
+33,GRW-010,staff,"Service is quite excellent, rooms also clean neat"
+34,GRW-010,room,"Service is quite excellent, rooms also clean neat"
+35,GRW-010,location,Location is very central
+36,GRW-010,value,Very reasonable prices
+37,GRW-001,staff,The staff is very cooperative and well-trained
+38,GRW-001,food,"Royalton Hotel, Rawalpindi is an excellent venue for weddings, family events and fine dining"
+39,GRW-006,room,Had a wonderful and memorable stay at the hotel
+40,GRW-006,room,Everything about our stay was truly exceptional
+41,GRW-006,room,Exceptional Stay - Miss Habiba is a True Gem
+42,PEW-057,staff,The room service is excellent
+43,PEW-057,room,The room service is excellent
+44,PEW-057,food,Had a good experience with the food at Serena Hotel Peshawar
+45,PEW-072,food,Clean food
+46,PEW-072,cleanliness,Clean food
+47,PEW-072,staff,Its a hotel which provide all services under one roof
+48,GFD-008,room,Very nice place for a family to stay
+49,GFD-008,value,"An Excellent, well maintained and great value for money"
+50,GFD-013,room,The bedroom was very comfortable and well organized
+51,GFD-013,room,Rooms are ok
+52,GFD-013,value,bit expensive
+53,GFD-013,staff,Excellent and very good rooms and service
+54,GFD-013,room,Excellent and very good rooms and service
+55,GMU-001,staff,"We had a wonderful stay, and the hospitality was truly exceptional"
+56,GMU-001,room,"We had a wonderful stay, and the hospitality was truly exceptional"
+57,GMU-001,staff,Service is tooooo good
+58,GMU-001,staff,Staff is very cooperative
+59,GMU-001,staff,Staff were friendly
+60,GMU-001,cleanliness,Room was quite spacious and extremely tidy
+61,GMU-001,room,Room was quite spacious and extremely tidy
+62,GPB-011,room,I stayed at Motel Paradise Inn Bahawalpur with family travelling and had a great experience
+63,GPB-011,cleanliness,Rooms are clean and service is outclass
+64,GPB-011,staff,Rooms are clean and service is outclass
+65,GPB-011,room,Rooms are clean and service is outclass
+66,GPB-002,cleanliness,"Executive Lodges Hotel was very reasonable, room and washroom were neat"
+67,GPB-002,room,"Executive Lodges Hotel was very reasonable, room and washroom were neat"
+68,GPB-002,value,A good and economical option in Bahawalpur
+69,GPB-002,cleanliness,The hotel is very clean and comfortable
+70,GPB-002,room,The hotel is very clean and comfortable
+71,GPB-002,staff,The staff is friendly and helpful
+72,GPB-006,room,Had an amazing stay at 5th Avenue
+73,GPB-006,staff,The service was top-notch
+74,GPB-006,location,The only good thing about this hotel is the location
+75,GMR-013,location,Location is great
+76,GMR-013,room,Rooms are comfy
+77,GMR-013,staff,Management was very polite
+78,GMR-013,location,Amazing people and outclass location
+79,GMR-012,room,Very Comfortable bed
+80,GMR-012,cleanliness,Washroom Clean
+81,GMR-012,room,Washroom Clean
+82,GMR-012,value,best Price
+83,GMR-012,cleanliness,"Rooms are good, clean, location on mall"
+84,GMR-012,location,"Rooms are good, clean, location on mall"
+85,GMR-012,room,"Rooms are good, clean, location on mall"
+86,GPB-009,room,Great value for money - I'll happily stay here again in the future
+87,GPB-009,value,Great value for money - I'll happily stay here again in the future
+88,GPB-009,cleanliness,"The rooms are neat and clean, made in a slightly old fashioned way"
+89,GPB-009,room,"The rooms are neat and clean, made in a slightly old fashioned way"
+90,GPB-009,room,I was a bit disappointed in the quality of mattress
+91,GPB-009,room,It was so uncomfortable
+92,GPB-010,room,I had a pleasant stay at Pak Continental Hotel in Bahawalpur
+93,GPB-010,cleanliness,"The rooms were clean, well maintained"
+94,GPB-010,room,"The rooms were clean, well maintained"
+95,GPB-010,room,Very good place for short stay
+96,GPB-010,cleanliness,"Very good hotel, bedrooms and bathrooms were clean, AC was working very fine"
+97,GPB-010,room,"Very good hotel, bedrooms and bathrooms were clean, AC was working very fine"
+98,GPB-005,staff,Really nice staff
+99,GPB-005,cleanliness,"Rooms are clean, very nice furniture"
+100,GPB-005,room,"Rooms are clean, very nice furniture"
+101,GPB-005,staff,"Service so good, especially the staff"
+102,BWP-004,food,"Best in town for dinner, lunch and functions like marriage ceremonies"
+103,BWP-004,food,This is my 3rd visit and I liked their food the most
+104,BWP-004,room,This is a decent place to stay in Bahawalpur
+105,BWP-001,cleanliness,Good clean decorated rooms
+106,BWP-001,room,Good clean decorated rooms

@@ -1,0 +1,11 @@
+Global dataset source:
+https://huggingface.co/datasets/Dricz/515k-Hotel-Reviews-In-Europe
+
+515,738 Booking.com hotel reviews, 1,492 hotels (Europe).
+hotel515k_aggregated.csv = per-hotel aggregation built from the parquet
+(hotel name, country, review_count, avg scores, sentiment, sample reviews, lat/lng).
+
+Raw 515K parquet (66MB, for BERT training) — download separately:
+https://huggingface.co/api/datasets/Dricz/515k-Hotel-Reviews-In-Europe/parquet/default/train/0.parquet
+
+NOTE: No prices in this dataset (no public review dataset includes prices).

@@ -1,0 +1,9 @@
+hotel_id,swimming_pool,restaurant,breakfast_available,wifi_available,parking_available,gym_available,source_url,evidence_note
+BWP-001,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,"no reliable source found"
+BWP-002,Unknown,Yes,Unknown,Unknown,Unknown,Unknown,https://findpk.com/pakistan/html/ptdc-motels,"PTDC listing on findpk states the Bahawalpur motel offers restaurant facilities serving continental and Pakistani food; no property-specific detail found for other amenities"
+BWP-004,No,Yes,Unknown,Yes,No,Unknown,https://www.trip.com/hotels/bahawalpur-hotel-detail-11237301/the-grand-regency/,"Trip.com lists on-site restaurant and complimentary WiFi; trivago explicitly states no pool and no parking; breakfast reports conflict across listings"
+BWP-005,No,Yes,Yes,Yes,Yes,No,https://www.laterooms.com/en-us/hotel/bahawalpur/lataska-hotel/,"LateRooms and Priceline list restaurant and free breakfast and free WiFi and free parking; trivago explicitly states no pool; gym absent from detailed facilities lists"
+BWP-006,Unknown,Yes,Unknown,Unknown,Unknown,Unknown,https://fourseasonrestaurant.site/,"Official Four Seasons Bahawalpur website confirms restaurant dining plus banquet hall and bakery; no credible facilities list found for the other amenities"
+BWP-007,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,"no reliable source found"
+BWP-008,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,https://www.TripAdvisor.ca/Hotel_Review-g1459874-d8594767-Reviews-Asia_Hotel-Bahawalpur_Punjab_Province.html,"Tripadvisor listing exists with 17 rooms in Model Town C but shows no property amenities list; no other reliable source found"
+BWP-009,No,Unknown,Yes,Yes,Unknown,Unknown,https://www.trivago.com/en-US/oar/hotel-eden-bahawalpur?search=100-6489360,"Trivago lists breakfast and explicitly states no pool; readytotrip and pakistani.pk list free WiFi; parking sources conflict so parking left Unknown"

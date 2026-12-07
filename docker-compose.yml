@@ -1,0 +1,52 @@
+# Intelligent Hotel Assistant - full stack (Gap 6)
+#
+#   docker compose up --build
+#   Frontend: http://127.0.0.1:5173   Backend: http://127.0.0.1:8000/health
+#
+# Default mode is CSV (no database needed). To use PostgreSQL instead,
+# set DATA_SOURCE=db for the backend (the db service below initializes
+# itself with database/schema.sql; load the CSVs with the \copy commands
+# documented at the top of that file).
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_SOURCE: csv
+      HYBRID_ALPHA: "0.7"
+    # Uncomment to run on PostgreSQL:
+    # environment:
+    #   DATA_SOURCE: db
+    #   DB_HOST: db
+    #   DB_PORT: "5432"
+    #   DB_NAME: hotel_assistant
+    #   DB_USER: postgres
+    #   DB_PASSWORD: changeme
+    # depends_on:
+    #   - db
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hotel_assistant
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: changeme
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+
+volumes:
+  pgdata:

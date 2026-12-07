@@ -1,0 +1,32 @@
+hotel_id,hotel_name,swimming_pool,restaurant,breakfast_available,wifi_available,parking_available,gym_available,source_url,date_checked,verification_status
+BWP-001,Eastern Pearl Motel,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified
+BWP-002,PTDC Motel,Unknown,Yes,Unknown,Unknown,Unknown,Unknown,https://findpk.com/pakistan/html/ptdc-motels,2026-11-17,verified
+BWP-003,,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified
+BWP-004,Grand Regency,No,Yes,Unknown,Yes,No,Unknown,https://www.trip.com/hotels/bahawalpur-hotel-detail-11237301/the-grand-regency/,2026-11-17,verified
+BWP-005,Lataska,No,Yes,Yes,Yes,Yes,No,https://www.laterooms.com/en-us/hotel/bahawalpur/lataska-hotel/,2026-11-17,verified
+BWP-006,4 seasons,Unknown,Yes,Unknown,Unknown,Unknown,Unknown,https://fourseasonrestaurant.site/,2026-11-17,verified
+BWP-007,Hotel Moon Star,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified
+BWP-008,Asia Hotel & Restaurant,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified
+BWP-009,Eden Hotel,No,Unknown,Yes,Yes,Unknown,Unknown,https://www.trivago.com/en-US/oar/hotel-eden-bahawalpur?search=100-6489360,2026-11-17,verified
+BWP-010,Pakistan Hotel,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified
+BWP-011,Malik Hotel,Unknown,Yes,Unknown,Unknown,Yes,Unknown,https://www.top-rated.online/cities/Bahawalpur+City+Tehsil/place/p/1158503/Malik+Hotel,2026-11-17,verified
+BWP-012,Pak Continental Hotel,Unknown,Yes,Yes,Yes,Yes,Unknown,https://www.tripadvisor.in/Hotel_Review-g1459874-d4937918-Reviews-Pak_Continental_Hotel-Bahawalpur_Punjab_Province.html,2026-11-17,verified
+BWP-013,Gujjar Hotel,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified
+BWP-014,New Premier Hotel,No,Unknown,Yes,Yes,Yes,No,https://www.expedia.com/Bahawalpur-Hotels-New-Premier-Hotel.h35138771.Hotel-Information,2026-11-17,verified
+GPB-001,Hotel Star View Bahawalpur,No,No,Yes,Unknown,Yes,No,https://www.ehotelsreviews.com/hotel-star-view-bahawalpur-13108043-en,2026-11-17,verified
+GPB-002,Hotel Executive Lodges Bahawalpur,No,Yes,Yes,Yes,Yes,No,https://www.ehotelsreviews.com/executive-lodges-11889082-en,2026-11-17,verified
+GPB-003,Lataska Hotel Bahawalpur,No,Yes,Yes,Yes,Yes,No,https://www.laterooms.com/en-us/hotel/bahawalpur/lataska-hotel/,2026-11-17,verified
+GPB-004,Niagara Falls Bahawalpur,Yes,Yes,Yes,Yes,Yes,No,https://www.hotwire.com/Bahawalpur-Hotels-Niagara-Falls-Bahawalpur.h99521411.Hotel-Information,2026-11-17,verified
+GPB-005,Royal Mark Hotel Bahawalpur,Unknown,Yes,Yes,Yes,Yes,Unknown,https://www.easemytrip.com/hotels/royal-mark-hotel-bahawalpur-1316344/,2026-11-17,verified
+GPB-006,5th Avenue Hotel Bahawalpur,No,Yes,No,Yes,Yes,No,https://wanderlog.com/hotels/details/110859/5th-avenue-hotel,2026-11-17,verified
+GPB-007,Faletti's Grand Bahawalpur,No,Yes,Yes,Yes,Yes,No,http://www.fgbwp.com/,2026-11-17,verified
+GPB-008,New Premier Hotel Bahawalpur,No,No,Yes,Yes,Yes,No,https://www.google.com.pk/travel/hotels/entity/ChkIxcbm6aSr1-JJGg0vZy8xMWI3M3ZnNDdyEAE?ei=SXiAavGYHpe4y-8PuaHDoA8&sa=X&ved=2ahUKEwix4b3b7KKWAxUX3PIHHbnQEPQQv6wDKAV6BQgDEMAB,2026-11-17,verified
+GPB-009,Hotel One Bahawalpur,No,Yes,Yes,Yes,Yes,No,https://www.expedia.com.sg/Bahawalpur-Hotels-Hotel-One-Bahawalpur.h5309119.Hotel-Information,2026-11-17,verified
+GPB-010,Pak Continental Hotel Bahawalpur,No,Yes,Yes,Yes,Yes,No,https://www.tripadvisor.in/Hotel_Review-g1459874-d4937918-Reviews-Pak_Continental_Hotel-Bahawalpur_Punjab_Province.html,2026-11-17,verified
+GPB-011,Motel Paradise Inn Bahawalpur,No,No,Unknown,Yes,Yes,No,https://www.trivago.ca/en-CA/oar/hotel-motel-paradise-inn-bahawalpur?search=100-34161324,2026-11-17,verified
+GPB-012,Welcome Guest House Bahawalpur,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified
+GPB-013,Al Hafiz Hotel Bahawalpur,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified
+GPB-014,Taaj Mahal Hotel Bahawalpur,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified
+GPB-015,Al-Hilal Hotel,Unknown,Yes,Yes,Yes,Yes,Unknown,https://www.top-rated.online/cities/Bahawalpur+City+Tehsil/place/p/5000559/Al-Hilal+Hotel,2026-11-17,verified
+GPB-016,Q's Hotel,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified
+GPB-017,Noor Hotel,Unknown,Unknown,Unknown,Unknown,Unknown,Unknown,,,unverified

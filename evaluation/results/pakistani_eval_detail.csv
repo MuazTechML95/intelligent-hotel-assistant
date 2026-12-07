@@ -1,0 +1,331 @@
+query_no,query,variant,rank,hotel_id,hotel_name,city,score,grade,label_reason
+1,hotels in Lahore under 30000,blend,1,GPL-015,Royal Swiss Lahore,Lahore,0.762,2,rating 1.00 of scale
+1,hotels in Lahore under 30000,blend,2,GPL-016,Four Points by Sheraton Lahore,Lahore,0.729,2,rating 0.92 of scale
+1,hotels in Lahore under 30000,blend,3,LHR-021,Crown Hotel,Lahore,0.712,2,rating 0.88 of scale
+1,hotels in Lahore under 30000,blend,4,LHR-080,Panoramic Hotel Lahore,Lahore,0.706,2,rating 0.88 of scale
+1,hotels in Lahore under 30000,blend,5,LHR-066,Lawrence view Hotel,Lahore,0.704,2,rating 0.90 of scale
+1,hotels in Lahore under 30000,blend,6,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.702,2,rating 0.89 of scale
+1,hotels in Lahore under 30000,blend,7,LHR-082,Park View Hotel,Lahore,0.689,1,rating 0.82 of scale
+1,hotels in Lahore under 30000,blend,8,LHR-056,Hotel Tourist Inn Lahore,Lahore,0.687,1,rating 0.82 of scale
+1,hotels in Lahore under 30000,blend,9,LHR-016,Chancery,Lahore,0.671,1,rating 0.76 of scale
+1,hotels in Lahore under 30000,blend,10,LHR-018,City View Hotel,Lahore,0.669,1,rating 0.74 of scale
+1,hotels in Lahore under 30000,transformer,1,GPL-015,Royal Swiss Lahore,Lahore,0.776,2,rating 1.00 of scale
+1,hotels in Lahore under 30000,transformer,2,GPL-016,Four Points by Sheraton Lahore,Lahore,0.744,2,rating 0.92 of scale
+1,hotels in Lahore under 30000,transformer,3,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.72,2,rating 0.89 of scale
+1,hotels in Lahore under 30000,transformer,4,LHR-021,Crown Hotel,Lahore,0.712,2,rating 0.88 of scale
+1,hotels in Lahore under 30000,transformer,5,LHR-080,Panoramic Hotel Lahore,Lahore,0.706,2,rating 0.88 of scale
+1,hotels in Lahore under 30000,transformer,6,LHR-066,Lawrence view Hotel,Lahore,0.704,2,rating 0.90 of scale
+1,hotels in Lahore under 30000,transformer,7,LHR-082,Park View Hotel,Lahore,0.689,1,rating 0.82 of scale
+1,hotels in Lahore under 30000,transformer,8,LHR-056,Hotel Tourist Inn Lahore,Lahore,0.687,1,rating 0.82 of scale
+1,hotels in Lahore under 30000,transformer,9,LHR-016,Chancery,Lahore,0.671,1,rating 0.76 of scale
+1,hotels in Lahore under 30000,transformer,10,LHR-018,City View Hotel,Lahore,0.669,1,rating 0.74 of scale
+1,hotels in Lahore under 30000,baseline,1,GPL-015,Royal Swiss Lahore,Lahore,0.741,2,rating 1.00 of scale
+1,hotels in Lahore under 30000,baseline,2,LHR-021,Crown Hotel,Lahore,0.712,2,rating 0.88 of scale
+1,hotels in Lahore under 30000,baseline,3,LHR-080,Panoramic Hotel Lahore,Lahore,0.706,2,rating 0.88 of scale
+1,hotels in Lahore under 30000,baseline,4,GPL-016,Four Points by Sheraton Lahore,Lahore,0.706,2,rating 0.92 of scale
+1,hotels in Lahore under 30000,baseline,5,LHR-066,Lawrence view Hotel,Lahore,0.704,2,rating 0.90 of scale
+1,hotels in Lahore under 30000,baseline,6,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.698,2,rating 0.89 of scale
+1,hotels in Lahore under 30000,baseline,7,LHR-082,Park View Hotel,Lahore,0.689,1,rating 0.82 of scale
+1,hotels in Lahore under 30000,baseline,8,LHR-056,Hotel Tourist Inn Lahore,Lahore,0.687,1,rating 0.82 of scale
+1,hotels in Lahore under 30000,baseline,9,LHR-016,Chancery,Lahore,0.671,1,rating 0.76 of scale
+1,hotels in Lahore under 30000,baseline,10,LHR-018,City View Hotel,Lahore,0.669,1,rating 0.74 of scale
+3,budget hotel in Bahawalpur,blend,1,GPB-011,Motel Paradise Inn Bahawalpur,Bahawalpur,0.89,2,rating 1.00 of scale
+3,budget hotel in Bahawalpur,blend,2,GPB-010,Pak Continental Hotel Bahawalpur,Bahawalpur,0.81,1,rating 0.82 of scale
+3,budget hotel in Bahawalpur,blend,3,GPB-006,5th Avenue Hotel Bahawalpur,Bahawalpur,0.785,2,rating 0.90 of scale
+3,budget hotel in Bahawalpur,blend,4,GPB-005,Royal Mark Hotel Bahawalpur,Bahawalpur,0.773,1,rating 0.73 of scale
+3,budget hotel in Bahawalpur,blend,5,GPB-009,Hotel One Bahawalpur,Bahawalpur,0.76,1,rating 0.82 of scale
+3,budget hotel in Bahawalpur,blend,6,GPB-002,Hotel Executive Lodges Bahawalpur,Bahawalpur,0.755,2,rating 0.92 of scale
+3,budget hotel in Bahawalpur,blend,7,BWP-001,Eastern Pearl Motel,Bahawalpur,0.624,0,below quality threshold / no data
+3,budget hotel in Bahawalpur,blend,8,GPB-003,Lataska Hotel Bahawalpur,Bahawalpur,0.612,2,rating 0.92 of scale
+3,budget hotel in Bahawalpur,blend,9,BWP-005,Lataska,Bahawalpur,0.612,2,rating 0.92 of scale
+3,budget hotel in Bahawalpur,blend,10,GPB-008,New Premier Hotel Bahawalpur,Bahawalpur,0.605,1,rating 0.80 of scale
+3,budget hotel in Bahawalpur,transformer,1,GPB-011,Motel Paradise Inn Bahawalpur,Bahawalpur,0.884,2,rating 1.00 of scale
+3,budget hotel in Bahawalpur,transformer,2,GPB-010,Pak Continental Hotel Bahawalpur,Bahawalpur,0.826,1,rating 0.82 of scale
+3,budget hotel in Bahawalpur,transformer,3,GPB-005,Royal Mark Hotel Bahawalpur,Bahawalpur,0.771,1,rating 0.73 of scale
+3,budget hotel in Bahawalpur,transformer,4,GPB-002,Hotel Executive Lodges Bahawalpur,Bahawalpur,0.771,2,rating 0.92 of scale
+3,budget hotel in Bahawalpur,transformer,5,GPB-006,5th Avenue Hotel Bahawalpur,Bahawalpur,0.754,2,rating 0.90 of scale
+3,budget hotel in Bahawalpur,transformer,6,GPB-009,Hotel One Bahawalpur,Bahawalpur,0.754,1,rating 0.82 of scale
+3,budget hotel in Bahawalpur,transformer,7,BWP-001,Eastern Pearl Motel,Bahawalpur,0.638,0,below quality threshold / no data
+3,budget hotel in Bahawalpur,transformer,8,GPB-003,Lataska Hotel Bahawalpur,Bahawalpur,0.612,2,rating 0.92 of scale
+3,budget hotel in Bahawalpur,transformer,9,BWP-005,Lataska,Bahawalpur,0.612,2,rating 0.92 of scale
+3,budget hotel in Bahawalpur,transformer,10,GPB-008,New Premier Hotel Bahawalpur,Bahawalpur,0.605,1,rating 0.80 of scale
+3,budget hotel in Bahawalpur,baseline,1,GPB-011,Motel Paradise Inn Bahawalpur,Bahawalpur,0.899,2,rating 1.00 of scale
+3,budget hotel in Bahawalpur,baseline,2,GPB-006,5th Avenue Hotel Bahawalpur,Bahawalpur,0.797,2,rating 0.90 of scale
+3,budget hotel in Bahawalpur,baseline,3,GPB-010,Pak Continental Hotel Bahawalpur,Bahawalpur,0.786,1,rating 0.82 of scale
+3,budget hotel in Bahawalpur,baseline,4,GPB-009,Hotel One Bahawalpur,Bahawalpur,0.766,1,rating 0.82 of scale
+3,budget hotel in Bahawalpur,baseline,5,GPB-005,Royal Mark Hotel Bahawalpur,Bahawalpur,0.764,1,rating 0.73 of scale
+3,budget hotel in Bahawalpur,baseline,6,GPB-002,Hotel Executive Lodges Bahawalpur,Bahawalpur,0.731,2,rating 0.92 of scale
+3,budget hotel in Bahawalpur,baseline,7,BWP-001,Eastern Pearl Motel,Bahawalpur,0.624,0,below quality threshold / no data
+3,budget hotel in Bahawalpur,baseline,8,GPB-003,Lataska Hotel Bahawalpur,Bahawalpur,0.612,2,rating 0.92 of scale
+3,budget hotel in Bahawalpur,baseline,9,BWP-005,Lataska,Bahawalpur,0.612,2,rating 0.92 of scale
+3,budget hotel in Bahawalpur,baseline,10,GPB-008,New Premier Hotel Bahawalpur,Bahawalpur,0.605,1,rating 0.80 of scale
+4,hotel with good food in Lahore,blend,1,GPL-015,Royal Swiss Lahore,Lahore,0.755,2,rating 1.00 of scale
+4,hotel with good food in Lahore,blend,2,GPL-016,Four Points by Sheraton Lahore,Lahore,0.747,2,rating 0.92 of scale
+4,hotel with good food in Lahore,blend,3,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.661,2,rating 0.89 of scale
+4,hotel with good food in Lahore,blend,4,LHR-011,Avari Hotel,Lahore,0.613,2,rating 0.96 of scale
+4,hotel with good food in Lahore,blend,5,LHR-021,Crown Hotel,Lahore,0.611,2,rating 0.88 of scale
+4,hotel with good food in Lahore,blend,6,LHR-066,Lawrence view Hotel,Lahore,0.61,2,rating 0.90 of scale
+4,hotel with good food in Lahore,blend,7,LHR-080,Panoramic Hotel Lahore,Lahore,0.608,2,rating 0.88 of scale
+4,hotel with good food in Lahore,blend,8,GPL-005,Ambassador Hotel Lahore,Lahore,0.6,1,rating 0.79 of scale
+4,hotel with good food in Lahore,blend,9,LHR-070,Luxus Grand Hotel,Lahore,0.595,2,rating 0.88 of scale
+4,hotel with good food in Lahore,blend,10,LHR-039,Heritage Luxury Suites,Lahore,0.594,2,rating 0.90 of scale
+4,hotel with good food in Lahore,transformer,1,GPL-015,Royal Swiss Lahore,Lahore,0.767,2,rating 1.00 of scale
+4,hotel with good food in Lahore,transformer,2,GPL-016,Four Points by Sheraton Lahore,Lahore,0.761,2,rating 0.92 of scale
+4,hotel with good food in Lahore,transformer,3,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.68,2,rating 0.89 of scale
+4,hotel with good food in Lahore,transformer,4,LHR-011,Avari Hotel,Lahore,0.613,2,rating 0.96 of scale
+4,hotel with good food in Lahore,transformer,5,LHR-021,Crown Hotel,Lahore,0.611,2,rating 0.88 of scale
+4,hotel with good food in Lahore,transformer,6,LHR-066,Lawrence view Hotel,Lahore,0.61,2,rating 0.90 of scale
+4,hotel with good food in Lahore,transformer,7,LHR-080,Panoramic Hotel Lahore,Lahore,0.608,2,rating 0.88 of scale
+4,hotel with good food in Lahore,transformer,8,GPL-005,Ambassador Hotel Lahore,Lahore,0.6,1,rating 0.79 of scale
+4,hotel with good food in Lahore,transformer,9,LHR-070,Luxus Grand Hotel,Lahore,0.595,2,rating 0.88 of scale
+4,hotel with good food in Lahore,transformer,10,LHR-039,Heritage Luxury Suites,Lahore,0.594,2,rating 0.90 of scale
+4,hotel with good food in Lahore,baseline,1,GPL-015,Royal Swiss Lahore,Lahore,0.733,2,rating 1.00 of scale
+4,hotel with good food in Lahore,baseline,2,GPL-016,Four Points by Sheraton Lahore,Lahore,0.727,2,rating 0.92 of scale
+4,hotel with good food in Lahore,baseline,3,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.654,2,rating 0.89 of scale
+4,hotel with good food in Lahore,baseline,4,LHR-011,Avari Hotel,Lahore,0.613,2,rating 0.96 of scale
+4,hotel with good food in Lahore,baseline,5,LHR-021,Crown Hotel,Lahore,0.611,2,rating 0.88 of scale
+4,hotel with good food in Lahore,baseline,6,LHR-066,Lawrence view Hotel,Lahore,0.61,2,rating 0.90 of scale
+4,hotel with good food in Lahore,baseline,7,LHR-080,Panoramic Hotel Lahore,Lahore,0.608,2,rating 0.88 of scale
+4,hotel with good food in Lahore,baseline,8,GPL-005,Ambassador Hotel Lahore,Lahore,0.6,1,rating 0.79 of scale
+4,hotel with good food in Lahore,baseline,9,LHR-070,Luxus Grand Hotel,Lahore,0.595,2,rating 0.88 of scale
+4,hotel with good food in Lahore,baseline,10,LHR-039,Heritage Luxury Suites,Lahore,0.594,2,rating 0.90 of scale
+5,clean hotel in Islamabad,blend,1,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.705,2,rating 0.86 of scale
+5,clean hotel in Islamabad,blend,2,GIS-007,Islamabad Marriott Hotel,Islamabad,0.704,2,rating 0.91 of scale
+5,clean hotel in Islamabad,blend,3,GIS-006,Islamabad Regalia Hotel,Islamabad,0.674,1,rating 0.84 of scale
+5,clean hotel in Islamabad,blend,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.614,1,rating 0.83 of scale
+5,clean hotel in Islamabad,blend,5,GIS-008,Envoy Continental Hotel,Islamabad,0.59,1,rating 0.76 of scale
+5,clean hotel in Islamabad,blend,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,blend,7,ISB-196,New Days Inn,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,blend,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,blend,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,blend,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,transformer,1,GIS-007,Islamabad Marriott Hotel,Islamabad,0.716,2,rating 0.91 of scale
+5,clean hotel in Islamabad,transformer,2,GIS-006,Islamabad Regalia Hotel,Islamabad,0.7,1,rating 0.84 of scale
+5,clean hotel in Islamabad,transformer,3,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.696,2,rating 0.86 of scale
+5,clean hotel in Islamabad,transformer,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.614,1,rating 0.83 of scale
+5,clean hotel in Islamabad,transformer,5,GIS-008,Envoy Continental Hotel,Islamabad,0.59,1,rating 0.76 of scale
+5,clean hotel in Islamabad,transformer,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,transformer,7,ISB-196,New Days Inn,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,transformer,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,transformer,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,transformer,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,baseline,1,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.716,2,rating 0.86 of scale
+5,clean hotel in Islamabad,baseline,2,GIS-007,Islamabad Marriott Hotel,Islamabad,0.686,2,rating 0.91 of scale
+5,clean hotel in Islamabad,baseline,3,GIS-006,Islamabad Regalia Hotel,Islamabad,0.68,1,rating 0.84 of scale
+5,clean hotel in Islamabad,baseline,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.614,1,rating 0.83 of scale
+5,clean hotel in Islamabad,baseline,5,GIS-008,Envoy Continental Hotel,Islamabad,0.59,1,rating 0.76 of scale
+5,clean hotel in Islamabad,baseline,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,baseline,7,ISB-196,New Days Inn,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,baseline,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,baseline,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,below quality threshold / no data
+5,clean hotel in Islamabad,baseline,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,below quality threshold / no data
+6,hotel in Murree,blend,1,GMR-001,Pearl Continental Hotel Bhurban,Murree,0.719,2,rating 1.00 of scale
+6,hotel in Murree,blend,2,GMR-013,Lockwood Hotel Murree,Murree,0.663,2,rating 0.87 of scale
+6,hotel in Murree,blend,3,GMR-012,Mughal-E-Azam Murree,Murree,0.632,1,rating 0.76 of scale
+6,hotel in Murree,blend,4,GMR-011,Grand Heights Hotel Murree,Murree,0.569,0,below quality threshold / no data
+6,hotel in Murree,blend,5,MUR-001,Al Rahman,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,blend,6,MUR-002,Grand Taj,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,blend,7,MUR-003,Green Veiw Hotel,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,blend,8,MUR-008,Lady Roberts Mess,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,blend,9,MUR-009,Lala Zar,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,blend,10,MUR-010,Marhaba Hotel,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,transformer,1,GMR-013,Lockwood Hotel Murree,Murree,0.695,2,rating 0.87 of scale
+6,hotel in Murree,transformer,2,GMR-001,Pearl Continental Hotel Bhurban,Murree,0.624,2,rating 1.00 of scale
+6,hotel in Murree,transformer,3,GMR-012,Mughal-E-Azam Murree,Murree,0.623,1,rating 0.76 of scale
+6,hotel in Murree,transformer,4,GMR-011,Grand Heights Hotel Murree,Murree,0.569,0,below quality threshold / no data
+6,hotel in Murree,transformer,5,MUR-001,Al Rahman,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,transformer,6,MUR-002,Grand Taj,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,transformer,7,MUR-003,Green Veiw Hotel,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,transformer,8,MUR-008,Lady Roberts Mess,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,transformer,9,MUR-009,Lala Zar,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,transformer,10,MUR-010,Marhaba Hotel,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,baseline,1,GMR-001,Pearl Continental Hotel Bhurban,Murree,0.749,2,rating 1.00 of scale
+6,hotel in Murree,baseline,2,GMR-012,Mughal-E-Azam Murree,Murree,0.671,1,rating 0.76 of scale
+6,hotel in Murree,baseline,3,GMR-013,Lockwood Hotel Murree,Murree,0.635,2,rating 0.87 of scale
+6,hotel in Murree,baseline,4,GMR-011,Grand Heights Hotel Murree,Murree,0.569,0,below quality threshold / no data
+6,hotel in Murree,baseline,5,MUR-001,Al Rahman,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,baseline,6,MUR-002,Grand Taj,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,baseline,7,MUR-003,Green Veiw Hotel,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,baseline,8,MUR-008,Lady Roberts Mess,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,baseline,9,MUR-009,Lala Zar,Murree,0.5,0,below quality threshold / no data
+6,hotel in Murree,baseline,10,MUR-010,Marhaba Hotel,Murree,0.5,0,below quality threshold / no data
+7,luxury hotel in Islamabad under 60000,blend,1,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.76,2,rating 0.86 of scale
+7,luxury hotel in Islamabad under 60000,blend,2,GIS-006,Islamabad Regalia Hotel,Islamabad,0.753,1,rating 0.84 of scale
+7,luxury hotel in Islamabad under 60000,blend,3,GIS-007,Islamabad Marriott Hotel,Islamabad,0.717,2,rating 0.91 of scale
+7,luxury hotel in Islamabad under 60000,blend,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.639,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,blend,5,GIS-008,Envoy Continental Hotel,Islamabad,0.565,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,blend,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,blend,7,ISB-196,New Days Inn,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,blend,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,blend,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,blend,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,transformer,1,GIS-006,Islamabad Regalia Hotel,Islamabad,0.781,1,rating 0.84 of scale
+7,luxury hotel in Islamabad under 60000,transformer,2,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.75,2,rating 0.86 of scale
+7,luxury hotel in Islamabad under 60000,transformer,3,GIS-007,Islamabad Marriott Hotel,Islamabad,0.73,2,rating 0.91 of scale
+7,luxury hotel in Islamabad under 60000,transformer,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.639,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,transformer,5,GIS-008,Envoy Continental Hotel,Islamabad,0.565,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,transformer,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,transformer,7,ISB-196,New Days Inn,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,transformer,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,transformer,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,transformer,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,baseline,1,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.771,2,rating 0.86 of scale
+7,luxury hotel in Islamabad under 60000,baseline,2,GIS-006,Islamabad Regalia Hotel,Islamabad,0.759,1,rating 0.84 of scale
+7,luxury hotel in Islamabad under 60000,baseline,3,GIS-007,Islamabad Marriott Hotel,Islamabad,0.697,2,rating 0.91 of scale
+7,luxury hotel in Islamabad under 60000,baseline,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.639,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,baseline,5,GIS-008,Envoy Continental Hotel,Islamabad,0.565,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,baseline,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,baseline,7,ISB-196,New Days Inn,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,baseline,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,baseline,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,budget unverifiable (no price data)
+7,luxury hotel in Islamabad under 60000,baseline,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,budget unverifiable (no price data)
+8,hotel in Peshawar,blend,1,PEW-072,Zaver Pearl Continental Hotel,Peshawar,0.609,0,below quality threshold / no data
+8,hotel in Peshawar,blend,2,PEW-057,Serena Hotel Peshawar,Peshawar,0.556,0,below quality threshold / no data
+8,hotel in Peshawar,blend,3,PEW-055,Revoli Guest House,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,blend,4,PEW-054,Rahim Shah Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,blend,5,PEW-053,"Phase 4, Street 2.1",Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,blend,6,PEW-052,Park Plaza Hotels,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,blend,7,PEW-051,Paramedics Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,blend,8,PEW-050,Old Tribal Girls Hostel of Jinnah College For Women,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,blend,9,PEW-049,Nursing Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,blend,10,PEW-048,Nishtar Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,transformer,1,PEW-072,Zaver Pearl Continental Hotel,Peshawar,0.642,0,below quality threshold / no data
+8,hotel in Peshawar,transformer,2,PEW-057,Serena Hotel Peshawar,Peshawar,0.519,0,below quality threshold / no data
+8,hotel in Peshawar,transformer,3,PEW-055,Revoli Guest House,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,transformer,4,PEW-054,Rahim Shah Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,transformer,5,PEW-053,"Phase 4, Street 2.1",Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,transformer,6,PEW-052,Park Plaza Hotels,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,transformer,7,PEW-051,Paramedics Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,transformer,8,PEW-050,Old Tribal Girls Hostel of Jinnah College For Women,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,transformer,9,PEW-049,Nursing Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,transformer,10,PEW-048,Nishtar Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,baseline,1,PEW-057,Serena Hotel Peshawar,Peshawar,0.582,0,below quality threshold / no data
+8,hotel in Peshawar,baseline,2,PEW-072,Zaver Pearl Continental Hotel,Peshawar,0.575,0,below quality threshold / no data
+8,hotel in Peshawar,baseline,3,PEW-055,Revoli Guest House,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,baseline,4,PEW-054,Rahim Shah Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,baseline,5,PEW-053,"Phase 4, Street 2.1",Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,baseline,6,PEW-052,Park Plaza Hotels,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,baseline,7,PEW-051,Paramedics Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,baseline,8,PEW-050,Old Tribal Girls Hostel of Jinnah College For Women,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,baseline,9,PEW-049,Nursing Hostel,Peshawar,0.5,0,below quality threshold / no data
+8,hotel in Peshawar,baseline,10,PEW-048,Nishtar Hostel,Peshawar,0.5,0,below quality threshold / no data
+9,family hotel in Multan,blend,1,GMU-002,Ramada by Wyndham Multan,Multan,0.707,2,rating 0.85 of scale
+9,family hotel in Multan,blend,2,GMU-001,Avari Xpress Multan,Multan,0.687,1,rating 0.80 of scale
+9,family hotel in Multan,blend,3,GMU-015,The Grand Hotel Multan,Multan,0.605,1,rating 0.80 of scale
+9,family hotel in Multan,blend,4,GMU-016,Hotel Grace Inn Multan,Multan,0.58,1,rating 0.73 of scale
+9,family hotel in Multan,blend,5,MUX-001,Al-Noor Hotel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,blend,6,MUX-006,Aziz Hotel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,blend,7,MUX-007,azwars house,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,blend,8,MUX-008,Doctors Hostel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,blend,9,MUX-009,Executive Guest House,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,blend,10,MUX-002,Alberoni Hostel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,transformer,1,GMU-001,Avari Xpress Multan,Multan,0.694,1,rating 0.80 of scale
+9,family hotel in Multan,transformer,2,GMU-002,Ramada by Wyndham Multan,Multan,0.676,2,rating 0.85 of scale
+9,family hotel in Multan,transformer,3,GMU-015,The Grand Hotel Multan,Multan,0.605,1,rating 0.80 of scale
+9,family hotel in Multan,transformer,4,GMU-016,Hotel Grace Inn Multan,Multan,0.58,1,rating 0.73 of scale
+9,family hotel in Multan,transformer,5,MUX-001,Al-Noor Hotel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,transformer,6,MUX-006,Aziz Hotel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,transformer,7,MUX-007,azwars house,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,transformer,8,MUX-008,Doctors Hostel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,transformer,9,MUX-009,Executive Guest House,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,transformer,10,MUX-002,Alberoni Hostel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,baseline,1,GMU-002,Ramada by Wyndham Multan,Multan,0.715,2,rating 0.85 of scale
+9,family hotel in Multan,baseline,2,GMU-001,Avari Xpress Multan,Multan,0.676,1,rating 0.80 of scale
+9,family hotel in Multan,baseline,3,GMU-015,The Grand Hotel Multan,Multan,0.605,1,rating 0.80 of scale
+9,family hotel in Multan,baseline,4,GMU-016,Hotel Grace Inn Multan,Multan,0.58,1,rating 0.73 of scale
+9,family hotel in Multan,baseline,5,MUX-001,Al-Noor Hotel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,baseline,6,MUX-006,Aziz Hotel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,baseline,7,MUX-007,azwars house,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,baseline,8,MUX-008,Doctors Hostel,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,baseline,9,MUX-009,Executive Guest House,Multan,0.5,0,below quality threshold / no data
+9,family hotel in Multan,baseline,10,MUX-002,Alberoni Hostel,Multan,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,blend,1,KHI-384,Pearl Continental Hotel,Karachi,0.585,0,below quality threshold / no data
+10,hotel with good staff in Karachi,blend,2,KHI-068,Avari Towers,Karachi,0.566,0,below quality threshold / no data
+10,hotel with good staff in Karachi,blend,3,KHI-294,Marriott Hotel,Karachi,0.562,2,aspect staff 80
+10,hotel with good staff in Karachi,blend,4,KHI-366,Nishat Hotel,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,blend,5,KHI-367,Nizari Girls Hostel,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,blend,6,KHI-368,Nursing Hostel JPMC,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,blend,7,KHI-369,Officer's Mess,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,blend,8,KHI-370,Officers Hostel Federal Lodge Phase 2,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,blend,9,KHI-371,Officers' Mess Masroor,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,blend,10,KHI-372,Oommen rose garden,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,transformer,1,KHI-384,Pearl Continental Hotel,Karachi,0.553,0,below quality threshold / no data
+10,hotel with good staff in Karachi,transformer,2,KHI-294,Marriott Hotel,Karachi,0.526,2,aspect staff 80
+10,hotel with good staff in Karachi,transformer,3,KHI-068,Avari Towers,Karachi,0.517,0,below quality threshold / no data
+10,hotel with good staff in Karachi,transformer,4,KHI-366,Nishat Hotel,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,transformer,5,KHI-367,Nizari Girls Hostel,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,transformer,6,KHI-368,Nursing Hostel JPMC,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,transformer,7,KHI-369,Officer's Mess,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,transformer,8,KHI-370,Officers Hostel Federal Lodge Phase 2,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,transformer,9,KHI-371,Officers' Mess Masroor,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,transformer,10,KHI-372,Oommen rose garden,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,baseline,1,KHI-384,Pearl Continental Hotel,Karachi,0.633,0,below quality threshold / no data
+10,hotel with good staff in Karachi,baseline,2,KHI-294,Marriott Hotel,Karachi,0.617,2,aspect staff 80
+10,hotel with good staff in Karachi,baseline,3,KHI-068,Avari Towers,Karachi,0.586,0,below quality threshold / no data
+10,hotel with good staff in Karachi,baseline,4,KHI-366,Nishat Hotel,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,baseline,5,KHI-367,Nizari Girls Hostel,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,baseline,6,KHI-368,Nursing Hostel JPMC,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,baseline,7,KHI-369,Officer's Mess,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,baseline,8,KHI-370,Officers Hostel Federal Lodge Phase 2,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,baseline,9,KHI-371,Officers' Mess Masroor,Karachi,0.5,0,below quality threshold / no data
+10,hotel with good staff in Karachi,baseline,10,KHI-372,Oommen rose garden,Karachi,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,blend,1,GFD-008,Sandal Bar Hotel,Faisalabad,0.788,2,rating 0.96 of scale
+11,cheap hotel in Faisalabad,blend,2,GFD-006,Faisalabad Serena Hotel,Faisalabad,0.648,2,rating 0.85 of scale
+11,cheap hotel in Faisalabad,blend,3,GFD-013,Silk Hotel,Faisalabad,0.587,2,rating 0.87 of scale
+11,cheap hotel in Faisalabad,blend,4,GFD-005,Hotel One Faisalabad,Faisalabad,0.575,1,rating 0.79 of scale
+11,cheap hotel in Faisalabad,blend,5,GFD-002,Avari Xpress Faisalabad,Faisalabad,0.575,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,blend,6,FSD-062,Sastay Hotels,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,blend,7,FSD-059,Royalton Hotel,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,blend,8,FSD-058,Rizq Hotel,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,blend,9,FSD-056,Rehman hostal,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,blend,10,FSD-055,Rehan Shaheed Hostel,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,transformer,1,GFD-008,Sandal Bar Hotel,Faisalabad,0.792,2,rating 0.96 of scale
+11,cheap hotel in Faisalabad,transformer,2,GFD-006,Faisalabad Serena Hotel,Faisalabad,0.648,2,rating 0.85 of scale
+11,cheap hotel in Faisalabad,transformer,3,GFD-013,Silk Hotel,Faisalabad,0.646,2,rating 0.87 of scale
+11,cheap hotel in Faisalabad,transformer,4,GFD-005,Hotel One Faisalabad,Faisalabad,0.575,1,rating 0.79 of scale
+11,cheap hotel in Faisalabad,transformer,5,GFD-002,Avari Xpress Faisalabad,Faisalabad,0.575,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,transformer,6,FSD-062,Sastay Hotels,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,transformer,7,FSD-059,Royalton Hotel,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,transformer,8,FSD-058,Rizq Hotel,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,transformer,9,FSD-056,Rehman hostal,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,transformer,10,FSD-055,Rehan Shaheed Hostel,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,baseline,1,GFD-008,Sandal Bar Hotel,Faisalabad,0.792,2,rating 0.96 of scale
+11,cheap hotel in Faisalabad,baseline,2,GFD-006,Faisalabad Serena Hotel,Faisalabad,0.648,2,rating 0.85 of scale
+11,cheap hotel in Faisalabad,baseline,3,GFD-002,Avari Xpress Faisalabad,Faisalabad,0.575,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,baseline,4,GFD-005,Hotel One Faisalabad,Faisalabad,0.575,1,rating 0.79 of scale
+11,cheap hotel in Faisalabad,baseline,5,FSD-062,Sastay Hotels,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,baseline,6,FSD-061,Sangam Hotel,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,baseline,7,FSD-059,Royalton Hotel,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,baseline,8,FSD-058,Rizq Hotel,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,baseline,9,FSD-056,Rehman hostal,Faisalabad,0.5,0,below quality threshold / no data
+11,cheap hotel in Faisalabad,baseline,10,FSD-055,Rehan Shaheed Hostel,Faisalabad,0.5,0,below quality threshold / no data
+12,hotel in Rawalpindi under 20000,blend,1,GRW-010,Hotel Al Baddar,Rawalpindi,0.859,2,rating 1.00 of scale
+12,hotel in Rawalpindi under 20000,blend,2,GRW-001,Royalton Hotel Rawalpindi,Rawalpindi,0.741,1,rating 0.84 of scale
+12,hotel in Rawalpindi under 20000,blend,3,GRW-007,Flashman Hotel,Rawalpindi,0.595,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,blend,4,GRW-002,The Shalimar Grand Hotel Rawalpindi,Rawalpindi,0.569,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,blend,5,RWP-088,Paying Cadet Hostel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,blend,6,RWP-090,Potohar,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,blend,7,RWP-091,Punjab Hostel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,blend,8,RWP-092,Punjab Hostel B Block,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,blend,9,RWP-093,Qasim Hostel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,blend,10,RWP-094,Quetta Zam Zam Hotel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,transformer,1,GRW-010,Hotel Al Baddar,Rawalpindi,0.872,2,rating 1.00 of scale
+12,hotel in Rawalpindi under 20000,transformer,2,GRW-001,Royalton Hotel Rawalpindi,Rawalpindi,0.721,1,rating 0.84 of scale
+12,hotel in Rawalpindi under 20000,transformer,3,GRW-007,Flashman Hotel,Rawalpindi,0.595,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,transformer,4,GRW-002,The Shalimar Grand Hotel Rawalpindi,Rawalpindi,0.569,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,transformer,5,RWP-088,Paying Cadet Hostel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,transformer,6,RWP-090,Potohar,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,transformer,7,RWP-091,Punjab Hostel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,transformer,8,RWP-092,Punjab Hostel B Block,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,transformer,9,RWP-093,Qasim Hostel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,transformer,10,RWP-094,Quetta Zam Zam Hotel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,baseline,1,GRW-010,Hotel Al Baddar,Rawalpindi,0.846,2,rating 1.00 of scale
+12,hotel in Rawalpindi under 20000,baseline,2,GRW-001,Royalton Hotel Rawalpindi,Rawalpindi,0.771,1,rating 0.84 of scale
+12,hotel in Rawalpindi under 20000,baseline,3,GRW-007,Flashman Hotel,Rawalpindi,0.595,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,baseline,4,GRW-002,The Shalimar Grand Hotel Rawalpindi,Rawalpindi,0.569,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,baseline,5,RWP-088,Paying Cadet Hostel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,baseline,6,RWP-090,Potohar,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,baseline,7,RWP-091,Punjab Hostel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,baseline,8,RWP-092,Punjab Hostel B Block,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,baseline,9,RWP-093,Qasim Hostel,Rawalpindi,0.5,0,budget unverifiable (no price data)
+12,hotel in Rawalpindi under 20000,baseline,10,RWP-094,Quetta Zam Zam Hotel,Rawalpindi,0.5,0,budget unverifiable (no price data)

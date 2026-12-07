@@ -1,0 +1,83 @@
+hotel_id,review_id,source_platform,review_url,review_text,review_date,review_score,date_collected,verification_status
+GPL-001,GPL-001-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Stayed at Luxus Grand Hotel with my family and had a very comfortable experience overall. [Sheikh A.B, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GPL-001,GPL-001-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"I had a wonderful stay at Luxus Grand Hotel Lahore. [Dr. Hurmat Ansari, Google]",2026-10-16,,2026-10-16,browser_collected
+GPL-001,GPL-001-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Pretty much spot on. Location isn't bad but it's not amazing either. [Trip.com Member, 4.5/5]",2026-10-16,,2026-10-16,browser_collected
+KHI-384,KHI-384-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"This wonderful hotel is in the city centre surrounded by so many other prominent places and hotels. [Sadruddin Bohyo, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+KHI-384,KHI-384-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"I recently stayed at PC Karachi and had a wonderful experience. [Irfan Habib, 4/5, Google]",2026-10-16,,2026-10-16,browser_collected
+KHI-384,KHI-384-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"A group of friends and I stayed here for 10 days, and we loved every minute of it. [Paul Welch, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GIS-007,GIS-007-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"The rooms were spacious, comfortable, and equipped with everything needed for a relaxing stay. [Joann Floresca, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GIS-007,GIS-007-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Had a really pleasant stay at Islamabad Marriott. [Muhammad Abubakar Javed, 5.0, Google]",2026-10-16,,2026-10-16,browser_collected
+GIS-007,GIS-007-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"I had the opportunity to stay at the Marriott Hotel Islamabad. [Ausaf Wahla, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GMR-001,GMR-001-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Our day visit was absolutely mesmerizing. [Abid Iqbal, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GMR-001,GMR-001-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Stayed with my family, including a 3-year-old child, and had a very enjoyable experience. [Trip.com Member, 4.2/5]",2026-10-16,,2026-10-16,browser_collected
+GMR-001,GMR-001-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"PC Bhurban Hotel is truly wonderful. [Anjum Afzal, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GMU-002,GMU-002-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Overall, I had a good stay at Ramada Multan. [Muhammad Furqan, Google]",2026-10-16,,2026-10-16,browser_collected
+GMU-002,GMU-002-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"I had a wonderful stay at the hotel. [nadeemi103, 5/5, Tripadvisor]",2026-10-16,,2026-10-16,browser_collected
+GMU-002,GMU-002-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"One of the best hotels in Multan! [Husna Rashid1998, Google]",2026-10-16,,2026-10-16,browser_collected
+GPL-015,GPL-015-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"A wonderful stay at this luxury hotel. The rooms were clean, comfortable, and well maintained. [Yasir Khan, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GPL-015,GPL-015-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Royal Swiss Hotel in Lahore offers a refined blend of modern luxury and traditional hospitality. [Muhammad Dilawar Hayat, Google]",2026-10-16,,2026-10-16,browser_collected
+GPL-015,GPL-015-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"My stay at Royal Swiss Hotel was truly exceptional! [Muhammad Qazafi Bhatti, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GPL-016,GPL-016-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Hotel is very nice, location is good, staff is very cooperative. [G723YVkings, Google]",2026-10-16,,2026-10-16,browser_collected
+GPL-016,GPL-016-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Nice place to stay. [Trip.com Member, Trip.com]",2026-10-16,,2026-10-16,browser_collected
+KHI-068,KHI-068-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Very Disappointing Stay - Far Below the Standards Expected from Avari. [Farooq Malik, Google]",2026-10-16,,2026-10-16,browser_collected
+KHI-068,KHI-068-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"The room was spotless and smelled fresh. Housekeeping did an amazing job. [Ahmad Sht, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+KHI-068,KHI-068-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Stayed in Room 609 from 22-25 March. This is my 5th or 6th stay. [Trip.com Member, 3.2/5, Trip.com]",2026-10-16,,2026-10-16,browser_collected
+KHI-294,KHI-294-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Such a nice stay; here Staff is excellent. [476zafery, Google]",2026-10-16,,2026-10-16,browser_collected
+KHI-294,KHI-294-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Decent all around given its Karachi. [Trip.com Member, Trip.com]",2026-10-16,,2026-10-16,browser_collected
+KHI-294,KHI-294-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Everything was so old, seems from the 80s. [Farhan, Google]",2026-10-16,,2026-10-16,browser_collected
+GIS-005,GIS-005-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"The room was quite good, especially for couples, comfortable and cozy for a relaxing stay. [Malik Saqib, Google]",2026-10-16,,2026-10-16,browser_collected
+GIS-005,GIS-005-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Nice hotel. Elegant entrance with a fish aquarium. [Shoaib Zaheer, 4/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GIS-005,GIS-005-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Do NOT GO HERE!!! [Sabrina Nachbaur, 1/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GIS-006,GIS-006-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Great Family-Friendly Choice - Would Stay Again. [Shaukat Ghulam Muhammad Memon, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GIS-006,GIS-006-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Regalia hospitality and comfort is unforgettable... [Asim Khan, 4/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GIS-006,GIS-006-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"I never expect this hotel can be so hospitable. [Trip.com Member, Trip.com]",2026-10-16,,2026-10-16,browser_collected
+GRW-010,GRW-010-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Service is quite excellent, rooms also clean neat. Location is very central. [Asif Jutt, Google]",2026-10-16,,2026-10-16,browser_collected
+GRW-010,GRW-010-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Very reasonable prices. Good family environment. [Najeeb Ahmed, Google]",2026-10-16,,2026-10-16,browser_collected
+GRW-001,GRW-001-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"The staff is very cooperative and well-trained. [Usman Qureshi, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GRW-001,GRW-001-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Royalton Hotel, Rawalpindi is an excellent venue for weddings, family events and fine dining. [Abdul Waheed M, Google]",2026-10-16,,2026-10-16,browser_collected
+GRW-006,GRW-006-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Had a wonderful and memorable stay at the hotel. [Muhammad Ramish, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GRW-006,GRW-006-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Everything about our stay was truly exceptional. [Shazii 160, Google]",2026-10-16,,2026-10-16,browser_collected
+GRW-006,GRW-006-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Exceptional Stay - Miss Habiba is a True Gem! [Tahir Ahmed, Google]",2026-10-16,,2026-10-16,browser_collected
+PEW-057,PEW-057-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"I had a wonderful experience at Peshawar Serena Hotel. [saira bibi, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+PEW-057,PEW-057-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"The room service is excellent. [Ali Hammad Akbar, Google]",2026-10-16,,2026-10-16,browser_collected
+PEW-057,PEW-057-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Had a good experience with the food at Serena Hotel Peshawar. [Gull Hassan Khan, Google]",2026-10-16,,2026-10-16,browser_collected
+PEW-072,PEW-072-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Nice hotel in Peshawar. Clean food. [Abdul Ghaffar, 4/5, Google]",2026-10-16,,2026-10-16,browser_collected
+PEW-072,PEW-072-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Its a hotel which provide all services under one roof. Good experience. [Ghani GillaniTM, Google]",2026-10-16,,2026-10-16,browser_collected
+GFD-008,GFD-008-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Very nice place for a family to stay. [Umair Shoukat, Google]",2026-10-16,,2026-10-16,browser_collected
+GFD-008,GFD-008-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"An Excellent, well maintained and great value for money. [Bilal Farooq, Google]",2026-10-16,,2026-10-16,browser_collected
+GFD-008,GFD-008-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"A wonderful hotel in Faisalabad. [Talha Azeem, Google]",2026-10-16,,2026-10-16,browser_collected
+GFD-013,GFD-013-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"The bedroom was very comfortable and well organized. [Car hub, Google]",2026-10-16,,2026-10-16,browser_collected
+GFD-013,GFD-013-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Rooms are ok but bit expensive. [Mehtab Ejaz Qureshi, Google]",2026-10-16,,2026-10-16,browser_collected
+GFD-013,GFD-013-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Excellent and very good rooms and service. [Ranawahab Umer, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GMU-001,GMU-001-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"We had a wonderful stay, and the hospitality was truly exceptional. [fari farri, Google]",2026-10-16,,2026-10-16,browser_collected
+GMU-001,GMU-001-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Service is tooooo good. Staff is very cooperative. [Muneeb Raja, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GMU-001,GMU-001-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Staff were friendly. Room was quite spacious and extremely tidy. [Trip.com Member, 4.2/5, Trip.com]",2026-10-16,,2026-10-16,browser_collected
+GPB-011,GPB-011-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"I stayed at Motel Paradise Inn Bahawalpur with family travelling and had a great experience. [Muhammed Madni, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GPB-011,GPB-011-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"I had an excellent experience here. It truly felt like a home away from home. [Usman Sheikh, Google]",2026-10-16,,2026-10-16,browser_collected
+GPB-011,GPB-011-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Rooms are clean and service is outclass. [TIGER DADA, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GPB-002,GPB-002-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Executive Lodges Hotel was very reasonable, room and washroom were neat. [Amir Waheed Ahmed, Google]",2026-10-16,,2026-10-16,browser_collected
+GPB-002,GPB-002-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"A good and economical option in Bahawalpur. [malik Khizar, Google]",2026-10-16,,2026-10-16,browser_collected
+GPB-002,GPB-002-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"The hotel is very clean and comfortable. The staff is friendly and helpful. [Saqlain Arif, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GPB-006,GPB-006-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Had an amazing stay at 5th Avenue! The service was top-notch. [Zain Ali Sheikh, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GPB-006,GPB-006-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"The only good thing about this hotel is the location. [Talha Zia, Google]",2026-10-16,,2026-10-16,browser_collected
+GPB-006,GPB-006-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"It was really nice, I love the music there. [hassiikahloon, 4/5, Tripadvisor]",2026-10-16,,2026-10-16,browser_collected
+GMR-013,GMR-013-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Location is great. Ample parking available. Rooms are comfy. [rameez2019, 4/5, Tripadvisor]",2026-10-16,,2026-10-16,browser_collected
+GMR-013,GMR-013-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"It was a great experience during peak summer time. Management was very polite. [Maurice Yano, Google]",2026-10-16,,2026-10-16,browser_collected
+GMR-013,GMR-013-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Amazing people and outclass location. [Idrees Noman, Google]",2026-10-16,,2026-10-16,browser_collected
+GMR-012,GMR-012-R1,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Very Comfortable bed... Washroom Clean... best Price. [Suny Bhaii, 5/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GMR-012,GMR-012-R2,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Rooms are good, clean, location on mall. [Engr. Bilal Younas, 4/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GMR-012,GMR-012-R3,Google Hotels/Maps,Google Hotels (google.com/travel/hotels),"Third class experience. We were very disappointed. No warm water. [Hk Kh, 1/5, Google]",2026-10-16,,2026-10-16,browser_collected
+GPB-009,GPB-009-R1,Google Hotels/Maps,Google Hotels/Maps,"Great value for money - I'll happily stay here again in the future! [Google, ~7 months ago]",2026-10-16,,2026-10-16,browser_collected
+GPB-009,GPB-009-R2,Google Hotels/Maps,Google Hotels/Maps,"The rooms are neat and clean, made in a slightly old fashioned way. [Google, 5/5, ~2 months ago]",2026-10-16,,2026-10-16,browser_collected
+GPB-009,GPB-009-R3,Google Hotels/Maps,Google Hotels/Maps,"I was a bit disappointed in the quality of mattress. It was so uncomfortable. [Google, 3/5, ~2 weeks ago]",2026-10-16,,2026-10-16,browser_collected
+GPB-010,GPB-010-R1,Google Hotels/Maps,Google Hotels/Maps,"I had a pleasant stay at Pak Continental Hotel in Bahawalpur. The rooms were clean, well maintained. [Tripadvisor, 5/5]",2026-10-16,,2026-10-16,browser_collected
+GPB-010,GPB-010-R2,Google Hotels/Maps,Google Hotels/Maps,"Very good place for short stay. [Google, 5/5]",2026-10-16,,2026-10-16,browser_collected
+GPB-010,GPB-010-R3,Google Hotels/Maps,Google Hotels/Maps,"Very good hotel, bedrooms and bathrooms were clean, AC was working very fine. [Google, ~2 months ago]",2026-10-16,,2026-10-16,browser_collected
+GPB-005,GPB-005-R1,Google Hotels/Maps,Google Hotels/Maps,"Really nice staff. Rooms are clean, very nice furniture. Overall best hotel in city. [Tripadvisor, 5/5]",2026-10-16,,2026-10-16,browser_collected
+GPB-005,GPB-005-R2,Google Hotels/Maps,Google Hotels/Maps,"Service so good, especially the staff. [Google, ~5 months ago]",2026-10-16,,2026-10-16,browser_collected
+BWP-004,BWP-004-R1,Google Hotels/Maps,Google Hotels/Maps,"Best in town for dinner, lunch and functions like marriage ceremonies. [Google, 5/5]",2026-10-16,,2026-10-16,browser_collected
+BWP-004,BWP-004-R2,Google Hotels/Maps,Google Hotels/Maps,"This is my 3rd visit and I liked their food the most. [Google, 4/5]",2026-10-16,,2026-10-16,browser_collected
+BWP-004,BWP-004-R3,Google Hotels/Maps,Google Hotels/Maps,"This is a decent place to stay in Bahawalpur. [Google, 4/5]",2026-10-16,,2026-10-16,browser_collected
+BWP-001,BWP-001-R1,Google Hotels/Maps,Google Hotels/Maps,"Good clean decorated rooms. [Google, 3/5]",2026-10-16,,2026-10-16,browser_collected
+BWP-001,BWP-001-R2,Google Hotels/Maps,Google Hotels/Maps,"Moderate hotel. [Google, 1/5]",2026-10-16,,2026-10-16,browser_collected
+BWP-001,BWP-001-R3,Google Hotels/Maps,Google Hotels/Maps,"Nice. [Google, 3/5]",2026-10-16,,2026-10-16,browser_collected
