@@ -515,48 +515,7 @@ body {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-/* ---- view tabs + Model Lab ---- */
-.view-tabs { display: flex; gap: 10px; justify-content: center; margin: 14px 0 4px; flex-wrap: wrap; }
-.view-tabs .pill { font-size: 1rem; padding: 10px 18px; }
-.lab { display: flex; flex-direction: column; gap: 18px; margin: 14px 0 30px; }
-.lab-card { background: var(--card); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.4); padding: 20px 22px; }
-.lab-title { margin: 0 0 12px; font-size: 1.25rem; }
-.lab-sub { color: var(--muted); margin: 0 0 14px; }
-.lab-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.lab-step { background: rgba(13,148,136,0.08); border: 1px solid rgba(13,148,136,0.25); border-radius: 14px; padding: 12px 14px; }
-.lab-step-icon { font-size: 1.5rem; margin-bottom: 4px; }
-.lab-step p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
-.lab-examples { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.lab-hint { color: var(--muted); font-size: .9rem; margin: 10px 0 0; }
-.lab-result { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
-.lab-answer { white-space: pre-wrap; background: rgba(13,148,136,0.06); border-radius: 12px; padding: 12px 14px; line-height: 1.55; }
-.lab-meta { margin-top: 10px; }
-.lab-meta .mini-badge { background: rgba(13,148,136,.12); color: var(--teal-dark); border: 1px solid rgba(13,148,136,.35); border-radius: 999px; padding: 4px 10px; font-size: .85rem; font-weight: 600; }
-.lab-trace-title { display: block; margin-top: 14px; }
-.lab-trace { margin: 6px 0 0; padding-left: 20px; color: var(--muted); }
-.lab-trace code { color: var(--ink); }
-.lab-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-.lab-metric { border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-.lab-metric-value { font-size: 2rem; font-weight: 800; color: var(--teal-dark); }
-.lab-metric-name { font-weight: 700; margin-top: 2px; }
-.lab-badge { background: var(--green-soft); color: var(--green); border-radius: 999px; padding: 2px 8px; font-size: .75rem; margin-left: 8px; }
-.lab-metric p { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
-.lab-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-.lab-table th, .lab-table td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; }
-.lab-table th { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
-
-/* top bar with side (3-dot) menu — Model Lab lives in the menu, not on the front */
+/* top bar */
 .topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 4px; }
 .view-title { font-weight: 700; font-size: 1.05rem; color: #fff; }
 [data-theme="light"] .view-title { color: var(--ink); }
-.menu-wrap { position: relative; }
-.menu-btn { font-size: 1.15rem; line-height: 1; padding: 6px 14px; cursor: pointer; }
-.menu-overlay { position: fixed; inset: 0; z-index: 40; }
-.menu-dropdown { position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(2, 6, 23, 0.25); padding: 6px; min-width: 250px; display: flex; flex-direction: column; gap: 2px; }
-.menu-dropdown button { text-align: left; background: none; border: none; padding: 10px 12px; border-radius: 8px; font-size: 0.95rem; cursor: pointer; color: var(--ink); }
-.menu-dropdown button:hover { background: rgba(13, 148, 136, 0.12); }
-
-/* Gap 10: chat evidence / citations in Model Lab */
-.lab-evidence { margin-top: 10px; border-top: 1px dashed rgba(148,163,184,.35); padding-top: 8px; }
-.lab-evidence-title { font-size: 12px; font-weight: 600; opacity: .85; margin-bottom: 6px; }
-.lab-evidence-row { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 3px 0; }

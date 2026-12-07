@@ -4,7 +4,6 @@ import SearchPanel from './components/SearchPanel';
 import HotelCard from './components/HotelCard';
 import HotelModal from './components/HotelModal';
 import ErrorBoundary from './components/ErrorBoundary';
-import ModelLab from './components/ModelLab';
 import { API } from './utils';
 
 export default function App() {
@@ -25,8 +24,6 @@ export default function App() {
   const [hasSearched, setHasSearched] = useState(false);
   const [theme, setTheme] = useState(
     () => localStorage.getItem('iha-theme') || 'dark');
-  const [view, setView] = useState('hotels'); // hotels | lab
-  const [menuOpen, setMenuOpen] = useState(false); // side (3-dot) menu
   const [sessionId, setSessionId] = useState(''); // Gap 1: CF hybrid session
 
   // dark / light theme (persisted)
@@ -102,25 +99,9 @@ export default function App() {
       </button>
       <div className="wrap">
         <div className="topbar">
-          <span className="view-title">{view === 'lab' ? '🤖 Model Lab — Test & Scores' : '🏨 Hotel Search'}</span>
-          <div className="menu-wrap">
-            <button className="pill menu-btn" onClick={() => setMenuOpen(o => !o)}
-              title="More options" aria-label="More options">⋯</button>
-            {menuOpen && (
-              <>
-                <div className="menu-overlay" onClick={() => setMenuOpen(false)} />
-                <div className="menu-dropdown">
-                  <button onClick={() => { setView('hotels'); setMenuOpen(false); }}>🏨 Hotel Search</button>
-                  <button onClick={() => { setView('lab'); setMenuOpen(false); }}>🤖 Model Lab — Test &amp; Scores</button>
-                </div>
-              </>
-            )}
-          </div>
+          <span className="view-title">🏨 Hotel Search</span>
         </div>
       </div>
-      {view === 'lab' ? (
-        <div className="wrap"><ModelLab /></div>
-      ) : (
       <>
       <SearchPanel
         query={query} setQuery={setQuery}
@@ -185,7 +166,6 @@ export default function App() {
         )}
       </div>
       </>
-      )}
 
       <div className="footer">
         Intelligent Hotel Assistant — FYP · RAG + Hybrid Search · DeBERTa-v3 ABSA
