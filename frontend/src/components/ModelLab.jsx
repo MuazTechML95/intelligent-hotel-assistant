@@ -2,7 +2,7 @@ import React from 'react';
 import { useState } from 'react';
 import { API } from '../utils';
 
-// Model Lab — test the chat agent (rule-based or a local LLM via Ollama)
+// Model Lab — test the chat agent (rule-based) and see the formal evaluation scores of the recommender.
 // and see the formal evaluation scores of the recommender.
 // Scores below are the verified results of evaluation/run_evaluation.py
 // (12 test queries, proxy relevance labels — see
@@ -38,8 +38,6 @@ const STEPS = [
 ];
 
 export default function ModelLab() {
-  const [backend, setBackend] = useState('ollama');
-  const [model, setModel] = useState('qwen2.5:1.5b');
   const [message, setMessage] = useState(EXAMPLES[0]);
   const [asking, setAsking] = useState(false);
   const [result, setResult] = useState(null);
@@ -54,8 +52,7 @@ export default function ModelLab() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message,
-          backend,
-          ollama_model: backend === 'ollama' ? model : undefined,
+          backend: 'rule',
         }),
       });
       if (!r.ok) {
@@ -87,23 +84,6 @@ export default function ModelLab() {
 
       <div className="lab-card">
         <h2 className="lab-title">🤖 Test the model — ask a question</h2>
-        <div className="filters" style={{ marginBottom: 10 }}>
-          <span className="filter-label">Backend</span>
-          <div className="source-pills">
-            <button className={'pill' + (backend === 'ollama' ? ' active' : '')}
-              onClick={() => setBackend('ollama')}>🦙 Ollama (local LLM)</button>
-            <button className={'pill' + (backend === 'rule' ? ' active' : '')}
-              onClick={() => setBackend('rule')}>⚡ Rule-based (instant)</button>
-          </div>
-          {backend === 'ollama' && (
-            <>
-              <span className="filter-label">Model</span>
-              <input type="text" value={model} onChange={e => setModel(e.target.value)}
-                style={{ width: 170 }} title="The model you pulled with ollama pull" />
-            </>
-          )}
-        </div>
-
         <div className="search-row">
           <input type="text" value={message} onChange={e => setMessage(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && ask()}
@@ -118,11 +98,6 @@ export default function ModelLab() {
           ))}
         </div>
 
-        {backend === 'ollama' && (
-          <p className="lab-hint">Ollama must be running with this model pulled
-            (<code>ollama pull {model || 'llama3.1'}</code>). The first answer can take
-            1–3 minutes while the model loads — that is normal.</p>
-        )}
         {asking && <p className="lab-hint">⏳ The model is thinking and calling its tools…</p>}
 
         {error && (
