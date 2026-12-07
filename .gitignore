@@ -16,3 +16,20 @@ frontend/dist/
 Thumbs.db
 .vscode/
 models/
+
+# repo keeps only the files needed to run the app + core docs
+colab/
+evaluation/
+scripts/
+data/amenities/
+*.bak-*
+AUDIT_REPORT.md
+BERT_515K_INFERENCE_PLAN.md
+BERT_INTEGRATION_PLAN.md
+DATASET_COMPARISON.md
+ENRICHMENT_LOG.md
+FRONTEND_FIXES.md
+TRAINING_RESULTS.md
+FYP_Two_Week_Progress_Report.pdf
+FYP_Architecture_Diagram.png
+FYP_ER_Diagram.png
