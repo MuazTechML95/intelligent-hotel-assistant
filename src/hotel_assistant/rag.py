@@ -119,23 +119,69 @@ def index_hotels(docs, collection=None, batch=100):
     return col
 
 
+# Generic travel words carry no retrieval signal (they appear in almost
+# every hotel document). Signal words — city names, amenity names
+# (pool, wifi, gym, parking, restaurant, breakfast), aspect words
+# (food, cleanliness, staff, location, room, value) and hotel-type words
+# (guest, motel, hostel) — are deliberately NOT in this list.
+_STOPWORDS = {
+    'hotel', 'hotels', 'stay', 'stays', 'place', 'places', 'find',
+    'best', 'good', 'nice', 'top', 'rated', 'with', 'near', 'from',
+    'under', 'over', 'cheap', 'luxury', 'family', 'business',
+    'romantic', 'peaceful', 'quiet', 'comfortable', 'cozy', 'weekend',
+    'trip', 'wedding', 'honeymoon', 'mountains', 'northern', 'areas',
+    'winter', 'view', 'explore', 'somewhere', 'want', 'need', 'show',
+    'relax', 'please', 'give', 'list', 'some', 'any', 'the', 'and',
+    'for', 'our', 'your', 'per', 'night', 'nights', 'room', 'rooms',
+    'me', 'a', 'an', 'in', 'on', 'of', 'to', 'is', 'are', 'there',
+    'here', 'looking', 'book', 'booking',
+}
+
+
+def _signal_tokens(text):
+    """Lowercase word tokens of a query/document, minus generic words."""
+    toks = set(re.findall(r'[a-z0-9]+', (text or '').lower()))
+    return {t for t in toks if len(t) >= 3 and t not in _STOPWORDS}
+
+
 def retrieve(query, k=10, collection=None):
-    """Semantic retrieval: returns [{hotel_id, text, distance, metadata}]."""
+    """Semantic retrieval + keyword-overlap re-rank.
+
+    Fetches 3k semantic candidates, then re-sorts by
+    combined = 0.7 * semantic_score + 0.3 * keyword_overlap, where
+    semantic_score = 1 / (1 + cosine_distance) and keyword_overlap is
+    the share of the query's signal words present in the document.
+    This fixes amenity/city queries whose keywords the pure embedding
+    ranked below the top-k (e.g. "hotel with gym in Lahore").
+    Returns [{hotel_id, text, distance, metadata, keyword_overlap}].
+    """
     col = collection or get_collection()
     n = col.count()
     if n == 0 or not (query or '').strip():
         return []
+    fetch = max(1, min(int(k) * 3, n))
     try:
-        res = col.query(query_texts=[query], n_results=max(1, min(int(k), n)))
+        res = col.query(query_texts=[query], n_results=fetch)
     except Exception as e:
         raise RetrievalUnavailable(f'{_EMBED_HELP} ({e})') from e
+    q_toks = _signal_tokens(query)
     out = []
     for i in range(len(res['ids'][0])):
+        doc = res['documents'][0][i] or ''
+        overlap = 0.0
+        if q_toks:
+            overlap = len(q_toks & _signal_tokens(doc)) / len(q_toks)
+        sem = 1.0 / (1.0 + float(res['distances'][0][i]))
         out.append({'hotel_id': res['ids'][0][i],
-                    'text': res['documents'][0][i],
+                    'text': doc,
                     'distance': float(res['distances'][0][i]),
-                    'metadata': res['metadatas'][0][i]})
-    return out
+                    'metadata': res['metadatas'][0][i],
+                    'keyword_overlap': round(overlap, 3),
+                    '_combined': 0.7 * sem + 0.3 * overlap})
+    out.sort(key=lambda r: r['_combined'], reverse=True)
+    for r in out:
+        del r['_combined']
+    return out[:max(1, int(k))]
 
 
 def hybrid_search(query, df_hotels, df_aspect, k_retrieve=30, top_n=5,

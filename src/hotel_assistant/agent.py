@@ -18,8 +18,39 @@ Tools:
 """
 import json
 import re
+from pathlib import Path
 
 from .rag import RetrievalUnavailable
+
+
+def _load_system_prompt():
+    """Load the versioned system prompt from prompts/ollama_system.md.
+
+    Falls back to the inline copy below if the file is not present
+    (e.g. a deployment that does not ship prompts/). The fallback
+    text must stay identical to prompts/ollama_system.md.
+    """
+    path = Path(__file__).resolve().parents[2] / 'prompts' \
+        / 'ollama_system.md'
+    try:
+        text = path.read_text(encoding='utf-8')
+        # Strip the header comment (everything up to the --- line).
+        if '\n---\n' in text:
+            text = text.split('\n---\n', 1)[1]
+        return text.strip()
+    except OSError:
+        return _OLLAMA_SYSTEM_FALLBACK
+
+
+_OLLAMA_SYSTEM_FALLBACK = """You are a hotel assistant. You have tools: {tools}.
+Think step by step. Call tools with JSON like:
+{"tool": "recommend_hotels", "args": {"city": "Lahore", "max_price": 30000}}
+After tool results, answer the user in English only, citing hotel names and
+real numbers from the tool results only. Never invent hotels or prices.
+Never answer in Urdu, Hindi, Roman Urdu, or any other language — English
+only. Always write prices in PKR, like "PKR 5,414" — never use the rupee symbol."""
+
+OLLAMA_SYSTEM = _load_system_prompt()
 
 
 class BackendUnavailable(RuntimeError):
@@ -114,7 +145,7 @@ def execute_tool(name, args, ctx):
             return []
         cols = ['hotel_id', 'hotel_name', 'city', 'price_pkr',
                 'overall_rating', 'score', 'why']
-        return out[cols].fillna('').to_dict('records')
+        return out[cols].astype(object).fillna('').to_dict('records')
     if name == 'get_hotel_aspects':
         from . import data_loader
         if 'hotel_id' not in args:
@@ -305,13 +336,9 @@ def _looks_non_english(text):
     hits = sum(1 for w in words if w in _ROMAN_URDU_WORDS)
     return hits >= 3
 
-OLLAMA_SYSTEM = """You are a hotel assistant. You have tools: {tools}.
-Think step by step. Call tools with JSON like:
-{{"tool": "recommend_hotels", "args": {{"city": "Lahore", "max_price": 30000}}}}
-After tool results, answer the user in English only, citing hotel names and
-real numbers from the tool results only. Never invent hotels or prices.
-Never answer in Urdu, Hindi, Roman Urdu, or any other language — English
-only. Always write prices in PKR, like "PKR 5,414" — never use the rupee symbol."""
+# OLLAMA_SYSTEM is loaded from prompts/ollama_system.md at import time
+# (see _load_system_prompt above); the inline fallback lives in
+# _OLLAMA_SYSTEM_FALLBACK and must match that file.
 
 
 class OllamaBackend:
@@ -425,7 +452,9 @@ class OllamaBackend:
             ensure_ascii=False)
         messages = [
             {'role': 'system',
-             'content': OLLAMA_SYSTEM.format(tools=tools_desc)},
+             # .replace, not .format: the prompt contains a literal JSON
+            # example with braces, so .format would treat them as fields.
+            'content': OLLAMA_SYSTEM.replace('{tools}', tools_desc)},
             {'role': 'user', 'content': user_message},
         ]
         trace = []

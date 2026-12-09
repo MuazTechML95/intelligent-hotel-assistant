@@ -1,0 +1,4 @@
+system,accuracy,positive_p,positive_r,positive_f1,positive_support,neutral_p,neutral_r,neutral_f1,neutral_support,negative_p,negative_r,negative_f1,negative_support
+lexicon-only,0.8962,0.9667,0.9158,0.9405,95,0.3333,0.5714,0.4211,7,1.0,1.0,1.0,4
+deberta-only,0.9623,0.9691,0.9895,0.9792,95,0.8,0.5714,0.6667,7,1.0,1.0,1.0,4
+hybrid-blend (0.4 lex + 0.6 deberta),0.9717,0.9694,1.0,0.9845,95,1.0,0.5714,0.7273,7,1.0,1.0,1.0,4

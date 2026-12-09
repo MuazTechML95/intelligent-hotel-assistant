@@ -122,3 +122,33 @@ def test_search_semantic_and_hybrid():
     h = client.post('/search', json={'query': 'family hotel Lahore',
                                      'mode': 'hybrid'})
     assert h.status_code == 200 and h.json()['results']
+
+
+def test_evaluation_endpoint_reads_live_results():
+    r = client.get('/evaluation')
+    assert r.status_code == 200
+    d = r.json()
+    rec = d['recommender_pakistani']
+    assert rec['n_queries'] == 12
+    blend = rec['mean_metrics_by_variant']['blend']
+    assert 0 < blend['P@10'] <= 1 and 0 < blend['NDCG@10'] <= 1
+    # enrichment effect: Karachi/Peshawar now rated, so P@10 must beat
+    # the pre-enrichment 0.425
+    assert blend['P@10'] > 0.425
+    assert d['rag']['hit_at_5'] > 0.66  # was 0.6667 before the re-rank
+    assert d['agent']['first_tool_accuracy'] == 1.0
+    # honest labels: CF section must say the data is simulated
+    assert 'SIMULATED' in d['collaborative_filtering']['note']
+
+
+def test_dataset_stats_endpoint_is_live_not_hardcoded():
+    r = client.get('/dataset-stats')
+    assert r.status_code == 200
+    pk = r.json()['pakistani']
+    assert pk['total_hotels'] == 1483
+    assert pk['rated_hotels'] == 95  # 76 before the Dec 2026 enrichment
+    assert pk['priced_hotels'] == 73
+    assert pk['per_city']['Karachi'] == 555
+    assert pk['per_city']['Peshawar'] == 76
+    assert pk['review_count'] == 82
+    assert r.json()['global']['total_hotels'] == 1492

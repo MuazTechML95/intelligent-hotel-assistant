@@ -1,11 +1,34 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { gradientFor, imageFor, fmtPrice, stars, availableAmenities, AMENITY_LABELS } from '../utils';
+
+// Per-factor ranking weights (see backend recommender): rating 0.35,
+// aspects 0.30, value 0.20, tier 0.15; cosine preference match adds
+// 0.10 when an aspect focus was given; CF only with a session profile.
+const FACTORS = [
+  { key: 'score_rating', label: 'Rating', weight: '0.35' },
+  { key: 'score_aspects', label: 'Review aspects', weight: '0.30' },
+  { key: 'score_value', label: 'Value for money', weight: '0.20' },
+  { key: 'score_tier', label: 'Hotel tier', weight: '0.15' },
+  { key: 'score_cosine', label: 'Preference match', weight: '0.10' },
+  { key: 'score_cf', label: 'Similar guests (CF)', weight: 'alpha' },
+];
+
+function factorValue(hotel, key) {
+  const v = hotel[key];
+  if (v === '' || v === null || v === undefined) return null;
+  const n = Number(v);
+  return Number.isNaN(n) ? null : n;
+}
 
 export default function HotelCard({ hotel, onOpen, index, recommended }) {
   const price = fmtPrice(hotel);
   const pct = Math.round((hotel.score || 0) * 100);
   const amens = availableAmenities(hotel).slice(0, 3);
   const ref = useRef(null);
+  const [showWhy, setShowWhy] = useState(false);
+  const factors = FACTORS.map(f => ({ ...f, value: factorValue(hotel, f.key) }))
+    .filter(f => f.value !== null);
+  const hasFactors = factors.length > 0;
 
   // 3D tilt follows the mouse; resets on leave
   const onMove = (e) => {
@@ -73,6 +96,33 @@ export default function HotelCard({ hotel, onOpen, index, recommended }) {
           )}
 
           {hotel.why && <div className="why">{hotel.why}</div>}
+
+          {hasFactors && (
+            <>
+              <button
+                className="why-toggle"
+                type="button"
+                onClick={e => { e.stopPropagation(); setShowWhy(!showWhy); }}
+              >
+                {showWhy ? '▾ Hide why this hotel' : '▸ Why this hotel?'}
+              </button>
+              {showWhy && (
+                <div className="why-panel" onClick={e => e.stopPropagation()}>
+                  {factors.map(f => (
+                    <div key={f.key} className="factor-row">
+                      <span className="factor-label">{f.label} <small>×{f.weight}</small></span>
+                      <span className="factor-bar"><i style={{ width: Math.round(f.value * 100) + '%' }} /></span>
+                      <span className="factor-val">{Math.round(f.value * 100)}%</span>
+                    </div>
+                  ))}
+                  <div className="why-note">
+                    Scores are 0–100 per factor. A missing factor means
+                    that information was not recorded for this hotel.
+                  </div>
+                </div>
+              )}
+            </>
+          )}
         </div>
       </div>
     </div>

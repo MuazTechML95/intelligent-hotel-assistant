@@ -1,0 +1,31 @@
+query,expected_tool,first_tool,tool_ok,params_checked,params_correct,aspect_tool_called,needs_aspect_tool
+hotels in Lahore under 30000,recommend_hotels,recommend_hotels,True,2,2,False,False
+5 star hotel in Karachi,recommend_hotels,recommend_hotels,True,2,2,False,False
+hotels in Islamabad under 50000,recommend_hotels,recommend_hotels,True,2,2,False,False
+Bahawalpur hotels under 10000 with pool,recommend_hotels,recommend_hotels,True,2,2,False,False
+clean hotels in Lahore under 20000,recommend_hotels,recommend_hotels,True,2,2,False,False
+hotels in Multan rating above 4,recommend_hotels,recommend_hotels,True,2,2,False,False
+luxury hotels in Lahore,recommend_hotels,recommend_hotels,True,1,1,False,False
+hotels in Peshawar under 15000,recommend_hotels,recommend_hotels,True,2,2,False,False
+family hotels in Murree under 40000,recommend_hotels,recommend_hotels,True,2,2,False,False
+hotels in Faisalabad with wifi,recommend_hotels,recommend_hotels,True,1,1,False,False
+best hotels in Rawalpindi under 25000,recommend_hotels,recommend_hotels,True,2,2,False,False
+hotels in Karachi under 60000,recommend_hotels,recommend_hotels,True,2,2,False,False
+hotels in Lahore between 20000 and 50000,recommend_hotels,recommend_hotels,True,2,2,False,False
+swimming pool hotels in Bahawalpur,recommend_hotels,recommend_hotels,True,1,1,False,False
+hotels in Islamabad rating above 4.5,recommend_hotels,recommend_hotels,True,2,2,False,False
+I want a peaceful place in the mountains,search_hotels,search_hotels,True,0,0,False,False
+somewhere nice for a honeymoon,search_hotels,search_hotels,True,0,0,False,False
+a quiet place to relax with family,search_hotels,search_hotels,True,0,0,False,False
+best place for a weekend trip,search_hotels,search_hotels,True,0,0,False,False
+I need a comfortable stay,search_hotels,search_hotels,True,0,0,False,False
+show me some good hotels,search_hotels,search_hotels,True,0,0,False,False
+a hotel with a nice view,search_hotels,search_hotels,True,0,0,False,False
+places to stay for a wedding trip,search_hotels,search_hotels,True,0,0,False,False
+I want to explore northern areas,search_hotels,search_hotels,True,0,0,False,False
+a cozy place in winter,search_hotels,search_hotels,True,0,0,False,False
+hotels in Lahore with no bad reviews,recommend_hotels,recommend_hotels,True,1,1,True,True
+"clean hotels in Islamabad, no negative reviews please",recommend_hotels,recommend_hotels,True,1,1,True,True
+I don't want a hotel with bad reviews in Karachi,recommend_hotels,recommend_hotels,True,1,1,True,True
+hotels in Multan without negative feedback,recommend_hotels,recommend_hotels,True,1,1,True,True
+no ganda hotel in Lahore,recommend_hotels,recommend_hotels,True,1,1,True,True

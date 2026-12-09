@@ -4,6 +4,9 @@ import SearchPanel from './components/SearchPanel';
 import HotelCard from './components/HotelCard';
 import HotelModal from './components/HotelModal';
 import ErrorBoundary from './components/ErrorBoundary';
+import ModelLab from './components/ModelLab';
+import DatasetDashboard from './components/DatasetDashboard';
+import ChatPanel from './components/ChatPanel';
 import { API } from './utils';
 
 export default function App() {
@@ -25,6 +28,7 @@ export default function App() {
   const [theme, setTheme] = useState(
     () => localStorage.getItem('iha-theme') || 'dark');
   const [sessionId, setSessionId] = useState(''); // Gap 1: CF hybrid session
+  const [view, setView] = useState('search'); // search | lab | dataset | chat
 
   // dark / light theme (persisted)
   React.useEffect(() => {
@@ -99,9 +103,32 @@ export default function App() {
       </button>
       <div className="wrap">
         <div className="topbar">
-          <span className="view-title">🏨 Hotel Search</span>
+          <span className="view-title">
+            {view === 'search' && '🏨 Hotel Search'}
+            {view === 'lab' && '🔬 Model Lab'}
+            {view === 'dataset' && '📊 Dataset'}
+            {view === 'chat' && '💬 Chat'}
+          </span>
+          <span className="tabs">
+            {[
+              ['search', '🏨 Search'],
+              ['lab', '🔬 Model Lab'],
+              ['dataset', '📊 Dataset'],
+              ['chat', '💬 Chat'],
+            ].map(([v, label]) => (
+              <button
+                key={v}
+                type="button"
+                className={'tab-btn' + (view === v ? ' active' : '')}
+                onClick={() => setView(v)}
+              >
+                {label}
+              </button>
+            ))}
+          </span>
         </div>
       </div>
+      {view === 'search' && (
       <>
       <SearchPanel
         query={query} setQuery={setQuery}
@@ -166,6 +193,11 @@ export default function App() {
         )}
       </div>
       </>
+      )}
+
+      {view === 'lab' && <ModelLab />}
+      {view === 'dataset' && <DatasetDashboard />}
+      {view === 'chat' && <ChatPanel />}
 
       <div className="footer">
         Intelligent Hotel Assistant — FYP · RAG + Hybrid Search · DeBERTa-v3 ABSA

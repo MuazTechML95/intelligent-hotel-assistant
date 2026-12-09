@@ -34,7 +34,12 @@ import pandas as pd
 DEFAULT_WEIGHTS = {'rating': 0.35, 'aspects': 0.30, 'value': 0.20, 'tier': 0.15}
 
 OUTPUT_COLUMNS = ['hotel_id', 'hotel_name', 'city', 'hotel_type', 'price_pkr',
-                  'price_tier', 'overall_rating', 'score', 'why']
+                  'price_tier', 'overall_rating', 'score', 'why',
+                  # per-factor breakdown (Phase 8 explainability): the
+                  # 0..1 component scores behind `score`. cosine/cf are
+                  # None when that component did not apply to the row.
+                  'score_rating', 'score_aspects', 'score_value',
+                  'score_tier', 'score_cosine', 'score_cf']
 
 
 def _rating_score(row):
@@ -222,12 +227,14 @@ def recommend(df_hotels, df_aspect, city=None, max_price=None,
                f"value {s_v:.2f} | tier {s_t:.2f}")
         if matched_amenities:
             why += ' | amenities: ' + ', '.join(matched_amenities)
+        s_c = None
         if aspect_focus and cosine_weight:
             s_c = _preference_cosine(profiles[row['hotel_id']],
                                      aspect_focus, canonical_aspects)
             if s_c is not None:
                 final = (1 - cosine_weight) * final + cosine_weight * s_c
                 why += f" | cosine {s_c:.2f}"
+        s_cf = None
         if cf_scores and row['hotel_id'] in cf_scores:
             a = (alpha if alpha is not None
                  else float(os.getenv('HYBRID_ALPHA', '0.7')))
@@ -242,6 +249,10 @@ def recommend(df_hotels, df_aspect, city=None, max_price=None,
             'overall_rating': row.get('overall_rating'),
             'score': round(final, 3),
             'why': why,
+            'score_rating': round(s_r, 3), 'score_aspects': round(s_a, 3),
+            'score_value': round(s_v, 3), 'score_tier': round(s_t, 3),
+            'score_cosine': (round(s_c, 3) if s_c is not None else None),
+            'score_cf': (round(s_cf, 3) if s_cf is not None else None),
         })
 
     out = pd.DataFrame(rows).sort_values('score', ascending=False)

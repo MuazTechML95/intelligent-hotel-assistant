@@ -5,6 +5,7 @@ Data source is chosen with the DATA_SOURCE env var (see .env.example):
   DATA_SOURCE=db   -> load from PostgreSQL (falls back to CSV if DB is down)
 """
 import sys, os
+import datetime
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                '..', 'src'))
 
@@ -126,6 +127,196 @@ def health():
                                     if global_data.available() else 0)}}
 
 
+# ---- Phase 9: live evaluation + dataset stats (Model Lab / dashboard) ----
+_EVAL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..',
+                         'evaluation', 'results')
+
+
+def _eval_csv(name):
+    """Read one evaluation results CSV at request time.
+
+    Returns (DataFrame, evaluated_date) or (None, None) when the file
+    is missing or unreadable. A missing file is reported as
+    "not available" — numbers are never invented.
+    """
+    import pandas as pd
+    path = os.path.join(_EVAL_DIR, name)
+    try:
+        df = pd.read_csv(path)
+        evaluated = datetime.datetime.fromtimestamp(
+            os.path.getmtime(path)).strftime('%Y-%m-%d')
+        return df, evaluated
+    except Exception:
+        return None, None
+
+
+def _mean_metrics(df, cols):
+    return {c: round(float(df[c].mean()), 4) for c in cols if c in df.columns}
+
+
+@app.get('/evaluation')
+def evaluation():
+    """Verified evaluation numbers, read from evaluation/results/*.csv
+    at request time. Each section carries its own evaluation date
+    (the file's modification date)."""
+    out = {}
+    df, when = _eval_csv('pakistani_eval_summary.csv')
+    if df is not None:
+        by_variant = {}
+        for v, g in df.groupby('variant'):
+            by_variant[v] = _mean_metrics(
+                g, ['P@5', 'P@10', 'NDCG@10', 'MRR'])
+        out['recommender_pakistani'] = {
+            'evaluated': when, 'n_queries': int(df['query_no'].nunique()),
+            'mean_metrics_by_variant': by_variant,
+            'note': ('Proxy relevance labels (city + budget + rating/aspect '
+                     'thresholds), not human judgements. See '
+                     'evaluation/EVALUATION_RESULTS.md.')}
+    else:
+        out['recommender_pakistani'] = {'evaluated': None,
+                                        'status': 'not available'}
+    df, when = _eval_csv('global_ablation_summary.csv')
+    if df is not None:
+        out['recommender_global_bert_ablation'] = {
+            'evaluated': when,
+            'per_country': df.to_dict('records'),
+            'note': 'BERT sentiment as a 5th ranking feature (Blend A).'}
+    else:
+        out['recommender_global_bert_ablation'] = {
+            'evaluated': None, 'status': 'not available'}
+    df, when = _eval_csv('rag_evaluation.csv')
+    if df is not None:
+        out['rag'] = {'evaluated': when,
+                      'n_questions': int(len(df)),
+                      'hit_at_5': round(float(df['hit@5'].mean()), 4),
+                      'mrr': round(float(df['mrr'].mean()), 4)}
+    else:
+        out['rag'] = {'evaluated': None, 'status': 'not available'}
+    df, when = _eval_csv('agent_evaluation.csv')
+    if df is not None:
+        need_aspect = df[df['needs_aspect_tool'] == True] \
+            if 'needs_aspect_tool' in df.columns else df.iloc[0:0]
+        out['agent'] = {
+            'evaluated': when, 'n_queries': int(len(df)),
+            'first_tool_accuracy': round(float(df['tool_ok'].mean()), 4),
+            'params_correct': f"{int(df['params_correct'].sum())}/"
+                              f"{int(df['params_checked'].sum())}",
+            'aspect_tool_accuracy': (
+                round(float(need_aspect['aspect_tool_called'].mean()), 4)
+                if len(need_aspect) else None),
+            'note': 'Rule-based backend (deterministic), not an LLM.'}
+    else:
+        out['agent'] = {'evaluated': None, 'status': 'not available'}
+    df, when = _eval_csv('latency_evaluation.csv')
+    if df is not None:
+        out['latency'] = {'evaluated': when,
+                          'endpoints': df.to_dict('records')}
+    else:
+        out['latency'] = {'evaluated': None, 'status': 'not available'}
+    df, when = _eval_csv('cf_evaluation.csv')
+    if df is not None:
+        out['collaborative_filtering'] = {
+            'evaluated': when,
+            'by_alpha': df.to_dict('records'),
+            'note': ('SIMULATED interactions (9,775 rows, 300 sessions, '
+                     'seed 42). Content-based alone scores highest on this '
+                     'simulated data; the hybrid does not beat it. No claim '
+                     'is made that hybrid beats CBF on real users.')}
+    else:
+        out['collaborative_filtering'] = {'evaluated': None,
+                                          'status': 'not available'}
+    df, when = _eval_csv('absa_evaluation.csv')
+    if df is not None:
+        out['absa_lexicon'] = {
+            'evaluated': when,
+            'per_class': df.to_dict('records'),
+            'note': ('Lexicon-only accuracy on the 106-pair hand-labelled '
+                     'gold set (95 Positive / 7 Neutral / 4 Negative, '
+                     'single annotator). This number belongs to the '
+                     'lexicon system only.')}
+    else:
+        out['absa_lexicon'] = {'evaluated': None, 'status': 'not available'}
+    df, when = _eval_csv('absa_hybrid_evaluation.csv')
+    if df is not None:
+        out['absa_hybrid'] = {
+            'evaluated': when,
+            'systems': df.to_dict('records'),
+            'note': ('Independent accuracy for the hybrid blend '
+                     '(0.4 lexicon + 0.6 DeBERTa-v3) on the same 106-pair '
+                     'gold set.')}
+    else:
+        out['absa_hybrid'] = {'evaluated': None,
+                              'status': 'not available — hybrid blend '
+                                        'accuracy not yet measured'}
+    df, when = _eval_csv('sentiment_evaluation.csv')
+    if df is not None:
+        out['sentiment'] = {'evaluated': when,
+                            'per_system_class': df.to_dict('records'),
+                            'note': '35 reviews with embedded star ratings.'}
+    else:
+        out['sentiment'] = {'evaluated': None, 'status': 'not available'}
+    return out
+
+
+@app.get('/dataset-stats')
+def dataset_stats():
+    """Live dataset coverage, computed from the loaded data — nothing
+    hardcoded. Counts exclude the permanently-closed hotel."""
+    closed = _closed_ids()
+    active = HOTELS[~HOTELS['hotel_id'].isin(closed)] if closed else HOTELS
+    aspect_ids = set()
+    if 'hotel_id' in ASPECT_BLEND.columns:
+        aspect_ids = set(ASPECT_BLEND['hotel_id'])
+    reviews = data_loader.load_reviews()
+    amenity_hotels = None
+    amenity_values = None
+    _amen_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              '..', 'data', 'hotel_amenities.csv')
+    if os.path.exists(_amen_path):
+        import pandas as pd
+        _am = pd.read_csv(_amen_path, dtype=str)
+        _true = _am[_am['value'].str.strip().str.lower() == 'true']
+        _known = _am[_am['value'].str.strip().str.lower().isin(
+            ['true', 'false'])]
+        amenity_hotels = int(_true['hotel_id'].nunique())
+        amenity_values = int(len(_known))
+    stats = {
+        'pakistani': {
+            'total_hotels': int(len(HOTELS)),
+            'active_hotels': int(len(active)),
+            'permanently_closed': int(len(closed)),
+            'per_city': {k: int(v) for k, v in
+                         active['city'].value_counts().items()},
+            'rated_hotels': int(active['overall_rating'].notna().sum()),
+            'priced_hotels': int(
+                active['price_pkr_snapshot'].notna().sum()),
+            'aspect_profiled_hotels': int(
+                len(aspect_ids & set(active['hotel_id']))),
+            'amenity_known_hotels': amenity_hotels,
+            'amenity_known_values': amenity_values,
+            'review_hotels': int(reviews['hotel_id'].nunique())
+                               if 'hotel_id' in reviews.columns else 0,
+            'review_count': int(len(reviews)),
+        },
+        'global': {'total_hotels': 0, 'per_country': {}},
+        'simulated_interactions': {
+            'sessions': CF_MODEL.n_sessions if CF_MODEL else 0,
+            'hotels': CF_MODEL.n_hotels if CF_MODEL else 0},
+    }
+    if global_data.available():
+        try:
+            g = global_data.load_global()
+            stats['global'] = {
+                'total_hotels': int(len(g)),
+                'per_country': {k: int(v) for k, v in
+                                g['country'].value_counts().items()}
+                               if 'country' in g.columns else {},
+            }
+        except Exception:
+            pass
+    return stats
+
+
 @app.get('/hotels')
 def list_hotels(city: Optional[str] = None,
                 hotel_type: Optional[str] = None,
@@ -141,7 +332,7 @@ def list_hotels(city: Optional[str] = None,
     cols = ['hotel_id', 'hotel_name', 'city', 'hotel_type', 'full_address',
             'latitude', 'longitude', 'overall_rating', 'price_pkr_snapshot',
             'price_tier']
-    return df[cols].head(limit).fillna('').to_dict('records')
+    return df[cols].head(limit).astype(object).fillna('').to_dict('records')
 
 
 @app.get('/hotels/{hotel_id}')
@@ -195,7 +386,7 @@ def recommend(req: RecommendRequest):
         return {'parsed': {'dataset': 'global', 'country': country},
                 'aspect_source': req.aspect_source, 'dataset': 'global',
                 'notice': notice,
-                'results': out.fillna('').to_dict('records')}
+                'results': out.astype(object).fillna('').to_dict('records')}
     # ---- pakistani dataset path (default) ----
     p = query_parser.parse(req.query or '')
     # Precedence rule: what the user typed in the query wins; the filter
@@ -217,7 +408,7 @@ def recommend(req: RecommendRequest):
             'dataset': 'pakistani', 'notice': out.attrs.get('notice'),
             'cf_applied': bool(cf_scores),
             'hybrid_alpha': HYBRID_ALPHA if cf_scores else None,
-            'results': out.fillna('').to_dict('records')}
+            'results': out.astype(object).fillna('').to_dict('records')}
 
 
 @app.get('/countries')
@@ -308,7 +499,7 @@ def search(req: SearchRequest):
                 min_rating=p['min_rating'], prefer_tier=p['prefer_tier'],
                 aspect_focus=p['aspect_focus'])
             return {'mode': 'hybrid', 'parsed': p,
-                    'results': out.fillna('').to_dict('records')}
+                    'results': out.astype(object).fillna('').to_dict('records')}
         res = rag.retrieve(req.query, k=req.k, collection=col)
     except rag.RetrievalUnavailable as e:
         raise HTTPException(status_code=503, detail=str(e))

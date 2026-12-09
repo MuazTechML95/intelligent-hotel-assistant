@@ -1,0 +1,21 @@
+country,bert,rank,hotel_name,score,relevant_proxy
+Netherlands,on,1,Hotel Esther a,0.9508,1
+Netherlands,on,2,Ambassade Hotel,0.9296,1
+Netherlands,on,3,The Hoxton Amsterdam,0.9252,1
+Netherlands,on,4,Jaz Amsterdam,0.9236,1
+Netherlands,on,5,The Toren,0.9227,1
+Netherlands,on,6,Hotel V Fizeaustraat,0.9198,1
+Netherlands,on,7,Hotel V Nesplein,0.9198,1
+Netherlands,on,8,WestCord Fashion Hotel Amsterdam,0.9184,1
+Netherlands,on,9,Best Western Premier Hotel Couture,0.9177,1
+Netherlands,on,10,Urban Lodge Hotel,0.9153,1
+Netherlands,off,1,Hotel Esther a,0.9477,1
+Netherlands,off,2,Ambassade Hotel,0.9238,1
+Netherlands,off,3,The Hoxton Amsterdam,0.9187,1
+Netherlands,off,4,Jaz Amsterdam,0.9176,1
+Netherlands,off,5,The Toren,0.9154,1
+Netherlands,off,6,Hotel V Nesplein,0.9139,1
+Netherlands,off,7,Best Western Premier Hotel Couture,0.9124,1
+Netherlands,off,8,WestCord Fashion Hotel Amsterdam,0.9122,1
+Netherlands,off,9,Hotel V Fizeaustraat,0.912,1
+Netherlands,off,10,Urban Lodge Hotel,0.909,1

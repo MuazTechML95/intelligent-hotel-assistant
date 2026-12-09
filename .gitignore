@@ -19,7 +19,12 @@ models/
 
 # repo keeps only the files needed to run the app + core docs
 colab/
-evaluation/
+evaluation/*
+# ...except the small results CSVs: GET /evaluation reads them live,
+# so the Model Lab dashboard can show verified numbers on Vercel too.
+!evaluation/results/
+!evaluation/results/*.csv
+evaluation/results/*.py
 scripts/
 data/amenities/
 *.bak-*
