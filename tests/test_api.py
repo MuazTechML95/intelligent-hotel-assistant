@@ -139,6 +139,13 @@ def test_evaluation_endpoint_reads_live_results():
     assert d['agent']['first_tool_accuracy'] == 1.0
     # honest labels: CF section must say the data is simulated
     assert 'SIMULATED' in d['collaborative_filtering']['note']
+    # evaluation dates come from the CSVs' stamped `date` column, not
+    # file mtime: on Vercel the packaged files carry a fixed
+    # 2018-10-20 mtime, which is wrong (caught live 2026-12-10)
+    for section in d.values():
+        if isinstance(section, dict) and section.get('evaluated'):
+            assert section['evaluated'].startswith('2026'), section
+    assert rec['evaluated'] == '2026-12-10'
 
 
 def test_dataset_stats_endpoint_is_live_not_hardcoded():

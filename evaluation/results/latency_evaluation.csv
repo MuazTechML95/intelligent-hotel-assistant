@@ -1,5 +1,5 @@
-endpoint,runs,mean_ms,p50_ms,p95_ms
-POST /recommend (pakistani),15,26.3,26.3,27.8
-POST /recommend (global),15,17.6,16.8,19.4
-POST /search (semantic),15,533.1,507.6,600.9
-POST /chat (rule-based),15,47.4,40.9,71.4
+endpoint,runs,mean_ms,p50_ms,p95_ms,date
+POST /recommend (pakistani),15,26.3,26.3,27.8,2026-12-10
+POST /recommend (global),15,17.6,16.8,19.4,2026-12-10
+POST /search (semantic),15,533.1,507.6,600.9,2026-12-10
+POST /chat (rule-based),15,47.4,40.9,71.4,2026-12-10

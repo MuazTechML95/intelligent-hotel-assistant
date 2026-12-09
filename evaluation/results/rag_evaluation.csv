@@ -1,31 +1,31 @@
-question,relevant_in_dataset,hit@5,mrr
-hotels in Murree,31,1,1.0
-best hotels in Bahawalpur,30,1,1.0
-places to stay in Multan,45,1,1.0
-hotels in Peshawar,76,1,1.0
-stay in Faisalabad,80,1,1.0
-hotels in Rawalpindi,140,1,1.0
-Islamabad hotels,293,1,1.0
-Karachi hotels,555,1,1.0
-Lahore hotels,232,1,1.0
-hotel with a swimming pool in Bahawalpur,1,0,0.0
-hotels with free wifi in Lahore,20,1,1.0
-Bahawalpur hotel with restaurant and breakfast,10,1,1.0
-top rated hotels in Lahore,13,0,0.125
-best rated hotels in Islamabad,1,1,0.2
-clean hotels in Lahore,1,1,1.0
-hotels with good food in Karachi,0,0,0.0
-friendly staff hotels in Rawalpindi,2,1,1.0
-Faletti's Grand Bahawalpur,2,1,1.0
-Pearl Continental Karachi,9,1,1.0
-Luxus Grand Lahore,2,1,1.0
-family hotel in Multan,45,1,1.0
-luxury hotels in Islamabad,2,1,0.25
-budget hotels in Lahore,1,0,0.0
-hotel near Mall Road Lahore,232,1,1.0
-guest house in Bahawalpur,1,1,1.0
-motel in Bahawalpur,0,0,0.0
-hotels with parking in Lahore,19,1,1.0
-hotel with gym in Lahore,17,1,1.0
-romantic stay in Murree,31,1,1.0
-business hotel in Karachi,555,1,0.5
+question,relevant_in_dataset,hit@5,mrr,date
+hotels in Murree,31,1,1.0,2026-12-10
+best hotels in Bahawalpur,30,1,1.0,2026-12-10
+places to stay in Multan,45,1,1.0,2026-12-10
+hotels in Peshawar,76,1,1.0,2026-12-10
+stay in Faisalabad,80,1,1.0,2026-12-10
+hotels in Rawalpindi,140,1,1.0,2026-12-10
+Islamabad hotels,293,1,1.0,2026-12-10
+Karachi hotels,555,1,1.0,2026-12-10
+Lahore hotels,232,1,1.0,2026-12-10
+hotel with a swimming pool in Bahawalpur,1,0,0.0,2026-12-10
+hotels with free wifi in Lahore,20,1,1.0,2026-12-10
+Bahawalpur hotel with restaurant and breakfast,10,1,1.0,2026-12-10
+top rated hotels in Lahore,13,0,0.125,2026-12-10
+best rated hotels in Islamabad,1,1,0.2,2026-12-10
+clean hotels in Lahore,1,1,1.0,2026-12-10
+hotels with good food in Karachi,0,0,0.0,2026-12-10
+friendly staff hotels in Rawalpindi,2,1,1.0,2026-12-10
+Faletti's Grand Bahawalpur,2,1,1.0,2026-12-10
+Pearl Continental Karachi,9,1,1.0,2026-12-10
+Luxus Grand Lahore,2,1,1.0,2026-12-10
+family hotel in Multan,45,1,1.0,2026-12-10
+luxury hotels in Islamabad,2,1,0.25,2026-12-10
+budget hotels in Lahore,1,0,0.0,2026-12-10
+hotel near Mall Road Lahore,232,1,1.0,2026-12-10
+guest house in Bahawalpur,1,1,1.0,2026-12-10
+motel in Bahawalpur,0,0,0.0,2026-12-10
+hotels with parking in Lahore,19,1,1.0,2026-12-10
+hotel with gym in Lahore,17,1,1.0,2026-12-10
+romantic stay in Murree,31,1,1.0,2026-12-10
+business hotel in Karachi,555,1,0.5,2026-12-10

@@ -1,37 +1,37 @@
-query_no,query,variant,n_results,P@5,P@10,NDCG@10,MRR
-1,hotels in Lahore under 30000,blend,10,1.0,1.0,0.818,1.0
-1,hotels in Lahore under 30000,transformer,10,1.0,1.0,0.818,1.0
-1,hotels in Lahore under 30000,baseline,10,1.0,1.0,0.818,1.0
-2,5 star hotel in Karachi,blend,5,1.0,0.5,0.748,1.0
-2,5 star hotel in Karachi,transformer,5,1.0,0.5,0.748,1.0
-2,5 star hotel in Karachi,baseline,5,1.0,0.5,0.748,1.0
-3,budget hotel in Bahawalpur,blend,10,1.0,0.9,0.877,1.0
-3,budget hotel in Bahawalpur,transformer,10,1.0,0.9,0.87,1.0
-3,budget hotel in Bahawalpur,baseline,10,1.0,0.9,0.902,1.0
-4,hotel with good food in Lahore,blend,10,1.0,1.0,0.954,1.0
-4,hotel with good food in Lahore,transformer,10,1.0,1.0,0.954,1.0
-4,hotel with good food in Lahore,baseline,10,1.0,1.0,0.954,1.0
-5,clean hotel in Islamabad,blend,10,1.0,0.5,1.0,1.0
-5,clean hotel in Islamabad,transformer,10,1.0,0.5,0.958,1.0
-5,clean hotel in Islamabad,baseline,10,1.0,0.5,1.0,1.0
-6,hotel in Murree,blend,10,0.6,0.3,1.0,1.0
-6,hotel in Murree,transformer,10,0.6,0.3,1.0,1.0
-6,hotel in Murree,baseline,10,0.6,0.3,0.951,1.0
-7,luxury hotel in Islamabad under 60000,blend,10,0.6,0.3,0.951,1.0
-7,luxury hotel in Islamabad under 60000,transformer,10,0.6,0.3,0.815,1.0
-7,luxury hotel in Islamabad under 60000,baseline,10,0.6,0.3,0.951,1.0
-8,hotel in Peshawar,blend,10,1.0,0.8,0.861,1.0
-8,hotel in Peshawar,transformer,10,1.0,0.8,0.861,1.0
-8,hotel in Peshawar,baseline,10,1.0,0.8,0.951,1.0
-9,family hotel in Multan,blend,10,0.8,0.4,1.0,1.0
-9,family hotel in Multan,transformer,10,0.8,0.4,0.838,1.0
-9,family hotel in Multan,baseline,10,0.8,0.4,1.0,1.0
-10,hotel with good staff in Karachi,blend,10,1.0,1.0,0.982,1.0
-10,hotel with good staff in Karachi,transformer,10,1.0,1.0,0.982,1.0
-10,hotel with good staff in Karachi,baseline,10,1.0,1.0,0.982,1.0
-11,cheap hotel in Faisalabad,blend,10,0.8,0.4,1.0,1.0
-11,cheap hotel in Faisalabad,transformer,10,0.8,0.4,1.0,1.0
-11,cheap hotel in Faisalabad,baseline,10,0.6,0.3,0.78,1.0
-12,hotel in Rawalpindi under 20000,blend,10,0.4,0.2,1.0,1.0
-12,hotel in Rawalpindi under 20000,transformer,10,0.4,0.2,1.0,1.0
-12,hotel in Rawalpindi under 20000,baseline,10,0.4,0.2,1.0,1.0
+query_no,query,variant,n_results,P@5,P@10,NDCG@10,MRR,date
+1,hotels in Lahore under 30000,blend,10,1.0,1.0,0.818,1.0,2026-12-10
+1,hotels in Lahore under 30000,transformer,10,1.0,1.0,0.818,1.0,2026-12-10
+1,hotels in Lahore under 30000,baseline,10,1.0,1.0,0.818,1.0,2026-12-10
+2,5 star hotel in Karachi,blend,5,1.0,0.5,0.748,1.0,2026-12-10
+2,5 star hotel in Karachi,transformer,5,1.0,0.5,0.748,1.0,2026-12-10
+2,5 star hotel in Karachi,baseline,5,1.0,0.5,0.748,1.0,2026-12-10
+3,budget hotel in Bahawalpur,blend,10,1.0,0.9,0.877,1.0,2026-12-10
+3,budget hotel in Bahawalpur,transformer,10,1.0,0.9,0.87,1.0,2026-12-10
+3,budget hotel in Bahawalpur,baseline,10,1.0,0.9,0.902,1.0,2026-12-10
+4,hotel with good food in Lahore,blend,10,1.0,1.0,0.954,1.0,2026-12-10
+4,hotel with good food in Lahore,transformer,10,1.0,1.0,0.954,1.0,2026-12-10
+4,hotel with good food in Lahore,baseline,10,1.0,1.0,0.954,1.0,2026-12-10
+5,clean hotel in Islamabad,blend,10,1.0,0.5,1.0,1.0,2026-12-10
+5,clean hotel in Islamabad,transformer,10,1.0,0.5,0.958,1.0,2026-12-10
+5,clean hotel in Islamabad,baseline,10,1.0,0.5,1.0,1.0,2026-12-10
+6,hotel in Murree,blend,10,0.6,0.3,1.0,1.0,2026-12-10
+6,hotel in Murree,transformer,10,0.6,0.3,1.0,1.0,2026-12-10
+6,hotel in Murree,baseline,10,0.6,0.3,0.951,1.0,2026-12-10
+7,luxury hotel in Islamabad under 60000,blend,10,0.6,0.3,0.951,1.0,2026-12-10
+7,luxury hotel in Islamabad under 60000,transformer,10,0.6,0.3,0.815,1.0,2026-12-10
+7,luxury hotel in Islamabad under 60000,baseline,10,0.6,0.3,0.951,1.0,2026-12-10
+8,hotel in Peshawar,blend,10,1.0,0.8,0.861,1.0,2026-12-10
+8,hotel in Peshawar,transformer,10,1.0,0.8,0.861,1.0,2026-12-10
+8,hotel in Peshawar,baseline,10,1.0,0.8,0.951,1.0,2026-12-10
+9,family hotel in Multan,blend,10,0.8,0.4,1.0,1.0,2026-12-10
+9,family hotel in Multan,transformer,10,0.8,0.4,0.838,1.0,2026-12-10
+9,family hotel in Multan,baseline,10,0.8,0.4,1.0,1.0,2026-12-10
+10,hotel with good staff in Karachi,blend,10,1.0,1.0,0.982,1.0,2026-12-10
+10,hotel with good staff in Karachi,transformer,10,1.0,1.0,0.982,1.0,2026-12-10
+10,hotel with good staff in Karachi,baseline,10,1.0,1.0,0.982,1.0,2026-12-10
+11,cheap hotel in Faisalabad,blend,10,0.8,0.4,1.0,1.0,2026-12-10
+11,cheap hotel in Faisalabad,transformer,10,0.8,0.4,1.0,1.0,2026-12-10
+11,cheap hotel in Faisalabad,baseline,10,0.6,0.3,0.78,1.0,2026-12-10
+12,hotel in Rawalpindi under 20000,blend,10,0.4,0.2,1.0,1.0,2026-12-10
+12,hotel in Rawalpindi under 20000,transformer,10,0.4,0.2,1.0,1.0,2026-12-10
+12,hotel in Rawalpindi under 20000,baseline,10,0.4,0.2,1.0,1.0,2026-12-10

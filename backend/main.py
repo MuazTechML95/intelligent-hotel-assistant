@@ -138,13 +138,22 @@ def _eval_csv(name):
     Returns (DataFrame, evaluated_date) or (None, None) when the file
     is missing or unreadable. A missing file is reported as
     "not available" — numbers are never invented.
+
+    The evaluation date comes from the CSV's own `date` column when
+    present (stamped by the evaluation scripts at run time). File
+    modification time is only a fallback: on Vercel the packaged
+    files carry a fixed 2018-10-20 mtime, which is wrong.
     """
     import pandas as pd
     path = os.path.join(_EVAL_DIR, name)
     try:
         df = pd.read_csv(path)
-        evaluated = datetime.datetime.fromtimestamp(
-            os.path.getmtime(path)).strftime('%Y-%m-%d')
+        if 'date' in df.columns and len(df):
+            evaluated = str(df['date'].iloc[0])
+            df = df.drop(columns=['date'])
+        else:
+            evaluated = datetime.datetime.fromtimestamp(
+                os.path.getmtime(path)).strftime('%Y-%m-%d')
         return df, evaluated
     except Exception:
         return None, None
@@ -158,7 +167,7 @@ def _mean_metrics(df, cols):
 def evaluation():
     """Verified evaluation numbers, read from evaluation/results/*.csv
     at request time. Each section carries its own evaluation date
-    (the file's modification date)."""
+    (stamped in the CSV at run time)."""
     out = {}
     df, when = _eval_csv('pakistani_eval_summary.csv')
     if df is not None:
