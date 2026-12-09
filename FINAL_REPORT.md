@@ -1,6 +1,6 @@
 # Intelligent Hotel Assistant: A Hybrid Approach using RAG and Personalized Recommendation Systems
 
-**Final Year Project — Final Report (draft, 2026-11-17)**
+**Final Year Project — Final Report (updated 2026-12-10; first draft 2026-11-17)**
 
 Student: Muhammad Muaz · Supervisor: Mr. Suhail Sajid
 Programme: BS Data Science, The Islamia University of Bahawalpur
@@ -53,9 +53,12 @@ similarity over aspect embeddings for hotel similarity.
 cities (Karachi 555, Islamabad 293, Lahore 232, Rawalpindi 140,
 Faisalabad 80, Peshawar 76, Multan 45, Bahawalpur 31, Murree 31),
 collected from OpenStreetMap and enriched with real Google Hotels /
-published web rates. 64 hotels carry exact PKR price snapshots and 76
-carry ratings, each with source and date provenance. 82 real reviews
-covering 29 hotels feed the ABSA profiles. Amenities were the weakest
+published web rates. **95 hotels carry ratings and 73 carry exact
+PKR price snapshots** (up from 76 / 64 after the December 2026
+enrichment round, which researched 24 well-known Karachi and
+Peshawar hotels with per-value source URLs — see
+`DATASET_QUALITY_REPORT.md`), each with source and date provenance.
+82 real reviews covering 29 hotels feed the ABSA profiles. Amenities were the weakest
 field; a gap-closing round (2026-11-17) researched all 31 Bahawalpur
 hotels and the top-20 rated Lahore hotels from Google/OTA listings:
 218 amenity values are now known with per-hotel provenance
@@ -81,11 +84,18 @@ Architecture and ER diagrams: `docs/architecture.png`,
 
 - **Frontend** — React + Vite, dark 3D theme; hotel search with filters,
   hotel detail with ABSA aspect bars and an OpenStreetMap/Leaflet map,
-  and a Model Lab (side ⋯ menu) showing the agent's tool-call trace,
-  evaluation scores, and the dataset evidence behind each chat answer.
+  and a Model Lab **dashboard tab** (restored 2026-12-10 at the owner's
+  order after a brief removal; it was a side ⋯ menu before, which is
+  gone) showing live evaluation scores from `GET /evaluation`, a
+  dataset dashboard from `GET /dataset-stats`, and a chat tab where
+  the agent's answer shows its evidence hotels, tool trace, backend
+  label and response time. Hotel cards show an expandable "Why this
+  hotel?" per-factor breakdown.
 - **Backend** — FastAPI. `POST /recommend`, `POST /search` (RAG),
   `POST /chat` (agent), `GET /hotels`, `GET /hotels/{id}`,
-  `GET /aspects/{hotel_id}`, `GET /health`. Data source is switchable:
+  `GET /aspects/{hotel_id}`, `GET /health`, plus `GET /evaluation`
+  (verified metrics read live from `evaluation/results/*.csv`) and
+  `GET /dataset-stats` (live coverage). Data source is switchable:
   CSV by default, PostgreSQL when `DATA_SOURCE=db` (schema in
   `database/schema.sql`, 6 tables, with automatic CSV fallback).
 - **Query understanding** — a deterministic parser extracts city, PKR
@@ -114,31 +124,41 @@ Architecture and ER diagrams: `docs/architecture.png`,
   into the global recommender as a fifth feature (weight 0.10).
 - **RAG + agent** — hotel documents (profile + aspect summary + review
   text) are embedded with all-MiniLM-L6-v2 (ONNX) in ChromaDB (cosine
-  space). The agent exposes four tools over the project's own data —
+  space). Retrieval fetches 3k semantic candidates and re-ranks them
+  as 0.7 × semantic + 0.3 × keyword overlap. The agent exposes four
+  tools over the project's own data —
   `recommend_hotels`, `search_hotels`, `get_hotel_aspects`,
   `get_hotel_details` — and runs either as a deterministic rule-based
   orchestrator (default, honestly labelled "not an LLM") or through a
   local Ollama LLM (qwen2.5:1.5b verified on the project PC). Answers
   are English-only, enforced by a language guard with template fallback.
+  The agent's prompts are version-controlled in `prompts/`
+  (system prompt + 9 templates with a Nine Elements mapping); the
+  system prompt is loaded from `prompts/ollama_system.md` at import,
+  with an inline fallback.
 
 ## 5. Results
 
-### 5.1 Recommender evaluation (formal, 2026-11-08)
+### 5.1 Recommender evaluation (formal, re-run 2026-12-10)
 
 12 test queries × 3 system variants, proxy relevance labels (disclosed
 in `evaluation/EVALUATION_RESULTS.md`), reproduced independently on the
-project PC:
+project PC, and re-measured after the December 2026 enrichment:
 
 | Variant | P@5 | P@10 | NDCG@10 | MRR |
 |---|---|---|---|---|
-| Blend (this system) | 0.617 | 0.425 | **0.758** | 0.778 |
-| Transformer ABSA only | 0.617 | 0.425 | 0.740 | 0.792 |
-| Lexicon baseline | 0.600 | 0.417 | 0.749 | 0.792 |
+| Blend (this system) | 0.850 | 0.608 | **0.933** | 1.000 |
+| Transformer ABSA only | 0.850 | 0.608 | 0.904 | 1.000 |
+| Lexicon baseline | 0.833 | 0.600 | 0.920 | 1.000 |
 
-NDCG@10 0.758 meets the SDD target of 0.65. P@10 0.425 does not meet
-the 0.70 target — the cause is data coverage, not ranking: Karachi
-(555 hotels) and Peshawar (76) have no rated hotels at all, so no
-result there can count as relevant under the proxy rule.
+The November 2026 run (before enrichment) gave blend 0.617 / 0.425 /
+0.758 / 0.778. The improvement is the data: Karachi and Peshawar,
+previously unrated, now have 11 and 8 rated hotels, so their queries
+can finally count as relevant (Q2 "5 star hotel in Karachi" now
+returns the 5 Karachi hotels rated ≥ 4.5). NDCG@10 0.933 meets the
+SDD target of 0.65. P@10 0.608 does not meet the 0.70 target — the
+cause is still data coverage, not ranking: only 95 of 1,483 hotels
+are rated.
 
 ### 5.2 CF vs CBF vs Hybrid (simulated interactions, 2026-11-17)
 
@@ -156,13 +176,20 @@ personas were generated from the same hotel features the CBF scores.
 The hybrid mechanism works end-to-end and is ready for real interaction
 data; **no claim is made that Hybrid beats CBF**.
 
-### 5.3 ABSA evaluation (2026-11-17)
+### 5.3 ABSA evaluation (2026-11-17 lexicon; 2026-12-10 hybrid)
 
 106 (clause, aspect) pairs hand-labelled from the real collected
 reviews (95 Positive / 7 Neutral / 4 Negative): lexicon ABSA accuracy
 **0.896**; Positive P/R/F1 = 0.967 / 0.916 / 0.941; Negative F1 = 1.000
 (support 4, indicative only); Neutral F1 = 0.421. Detail:
 `evaluation/ABSA_EVALUATION.md`.
+
+In December 2026 the production blend was measured independently on
+the same gold set with the same label rule: DeBERTa-v3 alone 0.962,
+**hybrid blend (0.4 lexicon + 0.6 DeBERTa) 0.972** (Positive F1
+0.985, Neutral F1 0.727, Negative F1 1.000). The 0.896 figure belongs
+to the lexicon-only system; the blend's measured accuracy is 0.972.
+Detail: `evaluation/ABSA_HYBRID_EVALUATION.md`.
 
 ### 5.4 Sentiment evaluation (2026-11-17)
 
@@ -173,30 +200,34 @@ cross-domain set. This is a small sanity check; BERT's headline metric
 remains 87.37% on its own 515K test split. Detail:
 `evaluation/SENTIMENT_EVALUATION.md`.
 
-### 5.5 RAG, agent and latency (2026-11-17)
+### 5.5 RAG, agent and latency (re-measured 2026-12-10)
 
-- RAG retrieval (30 questions, programmatic relevance): Hit@5 **0.667**,
-  MRR **0.584**.
+- RAG retrieval (30 questions, programmatic relevance): Hit@5 **0.833**,
+  MRR **0.769** (up from 0.667 / 0.584 after the keyword re-rank and
+  the enriched index rebuild).
 - Agent (rule-based backend, 30 queries): tool-selection accuracy
   **1.000**, parameter extraction **32/32**, sentiment-filter queries
   called the aspect tool in 100% of cases needing it.
-- Latency (in-process, warm): /recommend p50 31.6 ms, /chat p50
-  42.3 ms, /search p50 568.6 ms (embedding-bound).
+- Latency (in-process, warm): /recommend p50 26.3 ms, /chat p50
+  40.9 ms, /search p50 507.6 ms (embedding-bound).
 Detail: `evaluation/FULL_EVALUATION.md`.
 
 ### 5.6 Testing
 
-90 automated tests pass (pytest), covering the recommender, parser,
+92 automated tests pass (pytest), covering the recommender, parser,
 API, agent, database schema/CSV consistency, collaborative filtering,
 failure and edge cases, an API end-to-end flow, and a Playwright
-browser end-to-end test.
+browser end-to-end test — plus 2 tests for the new /evaluation and
+/dataset-stats endpoints.
 
 ## 6. Limitations and future work
 
-- **Rating/price coverage** is the binding constraint: only 76 of 1,483
-  Pakistani hotels are rated and 64 priced; Karachi and Peshawar have
-  no rated hotels. More verified enrichment rounds are the highest-value
-  future work.
+- **Rating/price coverage** is still the binding constraint: only 95
+  of 1,483 Pakistani hotels are rated and 73 priced (up from 76 / 64
+  in December 2026). Islamabad, Rawalpindi, Faisalabad and Multan are
+  still thin (5 / 5 / 4 / 4 rated). More verified enrichment rounds
+  are the highest-value future work; the audit's 1,200-rating target
+  is not achievable without a paid API.
 - **ABSA coverage**: aspect profiles exist for the 29 hotels that have
   collected review text. Collecting more real reviews (with provenance)
   extends this directly.
@@ -206,25 +237,30 @@ browser end-to-end test.
 - **Amenities** are known for a minority of hotels (218 values); the
   remaining `Unknown`s reflect absent public sources, not missing
   effort — all 31 Bahawalpur and the top-20 Lahore hotels were checked.
-- **Human spot-check** of recommendation relevance (15 hotels in
-  `evaluation/SPOT_CHECK.md`) is prepared but not yet filled in; the
-  proxy-vs-human agreement figure is therefore still open.
-- **Deployment**: Docker files are provided (`docker-compose.yml`) but
-  were not run-verified on the development machine (no Docker there);
-  the system is demonstrated locally. A live deployment (e.g. Render)
-  would run the rule-based backend only.
+- **Human spot-check** of recommendation relevance is 5/15 filled in
+  `evaluation/SPOT_CHECK.md`; the remaining 10 labels need the
+  student's own judgements, so the proxy-vs-human agreement figure is
+  still open.
+- **Deployment**: the system is live on Vercel since 2026-12-07
+  (https://intelligent-hotel-assistant.vercel.app, rule-based backend
+  only); Docker files are provided (`docker-compose.yml`) but were not
+  run-verified on the development machine (no Docker there).
 - The global dataset's prices are simulated (labelled) and must never
   be quoted as real rates.
 
 ## 7. Conclusion
 
 The delivered system is a working hybrid hotel assistant: a real,
-provenance-tracked Pakistani dataset; an explainable content-based
-recommender extended with cosine preference matching and collaborative
-filtering; lexicon + DeBERTa ABSA; a self-trained BERT sentiment model
-integrated into ranking; RAG retrieval; and a tool-calling agent with
-an optional local LLM — all covered by formal evaluation and 90
-automated tests, with limitations stated as plainly as the results.
+provenance-tracked Pakistani dataset (95 rated, 73 priced hotels);
+an explainable content-based recommender extended with cosine
+preference matching and collaborative filtering; lexicon + DeBERTa
+ABSA (blend accuracy 0.972 measured); a self-trained BERT sentiment
+model integrated into ranking; RAG retrieval (Hit@5 0.833); and a
+tool-calling agent with an optional local LLM — all covered by formal
+evaluation and 92 automated tests, with limitations stated as plainly
+as the results. The December 2026 audit programme raised the
+weighted completion score from ~64% to 84% (see
+`FINAL_COMPLETION_REPORT.md`).
 
 ---
 
@@ -242,9 +278,11 @@ automated tests, with limitations stated as plainly as the results.
    simulated data generated from CBF features, CBF has a structural
    advantage (circularity, disclosed). CF's value appears with real
    interaction data, which the system now collects in the right schema.
-4. **Why did P@10 miss its 0.70 target?** Coverage: Karachi and
-   Peshawar have zero rated hotels, so their results cannot be
-   "relevant" under the proxy rule. NDCG@10 (0.758) met its target.
+4. **Why did P@10 miss its 0.70 target?** Coverage: only 95 of 1,483
+   hotels are rated, so most results cannot be "relevant" under the
+   proxy rule. The December 2026 enrichment lifted P@10 from 0.425
+   to 0.608 and NDCG@10 from 0.758 to 0.933 (target 0.65 met) — the
+   same mechanism, more data.
 5. **Is your BERT model aspect-based?** No. It is a binary sentiment
    classifier (Reviewer_Score ≥ 7), 87.37% test accuracy. Aspect-level
    sentiment comes from the lexicon + DeBERTa-v3 blend. The distinction
@@ -270,12 +308,13 @@ automated tests, with limitations stated as plainly as the results.
     is session/preference-based. The SRS deviation is documented.
 12. **How would this scale?** The CSV/PostgreSQL switch already exists;
     ChromaDB persists its index; the backend is stateless per request.
-13. **What is your strongest result?** NDCG@10 0.758 against a 0.65
-    target, reproduced independently; and a BERT model trained on the
-    full 491K reviews integrated into live ranking.
-14. **What would you do with one more month?** Verified rating/price
-    enrichment for Karachi and Peshawar, real-user interaction
-    collection for CF, and the human spot-check to replace proxy labels.
+13. **What is your strongest result?** NDCG@10 0.933 against a 0.65
+    target, reproduced independently; MRR 1.000; and a BERT model
+    trained on the full 491K reviews integrated into live ranking.
+14. **What would you do with one more month?** A second verified
+    enrichment round (Islamabad, Rawalpindi, Faisalabad, Multan are
+    still thin), real-user interaction collection for CF, and the
+    human spot-check to replace proxy labels.
 15. **How are amenities handled?** Researched per hotel from public
     listings with provenance, stored both as columns and in a
     normalized `hotel_amenities` table, and applied as hard filters
@@ -289,7 +328,7 @@ cd backend && uvicorn main:app --reload        # http://127.0.0.1:8000/health
 # frontend (terminal 2)
 cd frontend && npm run dev                     # http://127.0.0.1:5173
 # tests
-python -m pytest tests/                        # 90 passed
+python -m pytest tests/                        # 92 passed
 # docker (optional)
 docker compose up --build
 ```
