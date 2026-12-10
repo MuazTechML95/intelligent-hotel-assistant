@@ -119,6 +119,8 @@ def test_search_semantic_and_hybrid():
     assert r.status_code == 200 and r.json()['results']
     closed = main._closed_ids()
     assert not any(x['hotel_id'] in closed for x in r.json()['results'])
+    dups = main._duplicate_ids()
+    assert not any(x['hotel_id'] in dups for x in r.json()['results'])
     h = client.post('/search', json={'query': 'family hotel Lahore',
                                      'mode': 'hybrid'})
     assert h.status_code == 200 and h.json()['results']
@@ -153,9 +155,15 @@ def test_dataset_stats_endpoint_is_live_not_hardcoded():
     assert r.status_code == 200
     pk = r.json()['pakistani']
     assert pk['total_hotels'] == 1483
-    assert pk['rated_hotels'] == 95  # 76 before the Dec 2026 enrichment
-    assert pk['priced_hotels'] == 73
-    assert pk['per_city']['Karachi'] == 555
-    assert pk['per_city']['Peshawar'] == 76
+    # batch 2 enrichment (2026-12-10): rated 95 -> 198 active, priced
+    # 73 -> 111 active; FSD-012's merged rating/price sit on a duplicate
+    # row, so they do not count toward the active totals
+    assert pk['rated_hotels'] == 198
+    assert pk['priced_hotels'] == 111
+    assert pk['active_hotels'] == 1478  # 1483 - 3 closed - 2 duplicates
+    assert pk['permanently_closed'] == 3
+    assert pk['duplicate_hotels'] == 2
+    assert pk['per_city']['Karachi'] == 554  # KHI-293 duplicate excluded
+    assert pk['per_city']['Peshawar'] == 75  # PEW-073 closed excluded
     assert pk['review_count'] == 82
     assert r.json()['global']['total_hotels'] == 1492

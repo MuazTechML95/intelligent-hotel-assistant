@@ -53,11 +53,19 @@ similarity over aspect embeddings for hotel similarity.
 cities (Karachi 555, Islamabad 293, Lahore 232, Rawalpindi 140,
 Faisalabad 80, Peshawar 76, Multan 45, Bahawalpur 31, Murree 31),
 collected from OpenStreetMap and enriched with real Google Hotels /
-published web rates. **95 hotels carry ratings and 73 carry exact
-PKR price snapshots** (up from 76 / 64 after the December 2026
-enrichment round, which researched 24 well-known Karachi and
-Peshawar hotels with per-value source URLs — see
-`DATASET_QUALITY_REPORT.md`), each with source and date provenance.
+published web rates. **199 hotels carry ratings (198 active; one
+rated row sits on a duplicate) and 112 carry exact PKR price
+snapshots (111 active)** — up from 95 / 73 after a second December
+2026 enrichment round, which researched 228 hotels in Bahawalpur,
+Murree, Multan, Faisalabad and Peshawar with per-value source URLs
+(see `DATASET_QUALITY_REPORT.md`), each with source and date
+provenance. Two duplicate rows (KHI-293 "Marriot Hotel", FSD-012
+Best Western) are now flagged `duplicate_of_*` and excluded from
+search, chat and recommendations; three hotels are flagged
+permanently closed (BWP-004 Grand Regency, MUR-008 Lady Roberts
+Mess, PEW-073 Khalil Comrade Hostel), so 1,478 of 1,483 hotels are
+active. The unnamed hotel BWP-003 was identified as Qatar Hotel
+Bahawalpur, so no hotel is unnamed anymore.
 82 real reviews covering 29 hotels feed the ABSA profiles. Amenities were the weakest
 field; a gap-closing round (2026-11-17) researched all 31 Bahawalpur
 hotels and the top-20 rated Lahore hotels from Google/OTA listings:
@@ -147,18 +155,18 @@ project PC, and re-measured after the December 2026 enrichment:
 
 | Variant | P@5 | P@10 | NDCG@10 | MRR |
 |---|---|---|---|---|
-| Blend (this system) | 0.850 | 0.608 | **0.933** | 1.000 |
-| Transformer ABSA only | 0.850 | 0.608 | 0.904 | 1.000 |
-| Lexicon baseline | 0.833 | 0.600 | 0.920 | 1.000 |
+| Blend (this system) | 0.917 | 0.783 | **0.905** | 1.000 |
+| Transformer ABSA only | 0.917 | 0.783 | 0.889 | 1.000 |
+| Lexicon baseline | 0.917 | 0.783 | 0.907 | 1.000 |
 
 The November 2026 run (before enrichment) gave blend 0.617 / 0.425 /
-0.758 / 0.778. The improvement is the data: Karachi and Peshawar,
-previously unrated, now have 11 and 8 rated hotels, so their queries
-can finally count as relevant (Q2 "5 star hotel in Karachi" now
-returns the 5 Karachi hotels rated ≥ 4.5). NDCG@10 0.933 meets the
-SDD target of 0.65. P@10 0.608 does not meet the 0.70 target — the
-cause is still data coverage, not ranking: only 95 of 1,483 hotels
-are rated.
+0.758 / 0.778. The first December 2026 enrichment round gave 0.850 /
+0.608 / 0.933 / 1.000; the second round (228 more hotels researched
+in five smaller cities) gives 0.917 / 0.783 / 0.905 / 1.000. **P@10
+0.783 now meets the SDD target of 0.70 — the first time it has done
+so.** NDCG@10 0.905 meets the 0.65 target. The remaining weak
+queries are budget-constrained ones (Q7 luxury Islamabad 0.3, Q12
+Rawalpindi under 20000 0.2), where missing prices still bind.
 
 ### 5.2 CF vs CBF vs Hybrid (simulated interactions, 2026-11-17)
 
@@ -208,8 +216,9 @@ remains 87.37% on its own 515K test split. Detail:
 - Agent (rule-based backend, 30 queries): tool-selection accuracy
   **1.000**, parameter extraction **32/32**, sentiment-filter queries
   called the aspect tool in 100% of cases needing it.
-- Latency (in-process, warm): /recommend p50 26.3 ms, /chat p50
-  40.9 ms, /search p50 507.6 ms (embedding-bound).
+- Latency (in-process, warm, re-measured 2026-12-10 after the second
+  enrichment round): /recommend p50 65.1 ms, /chat p50
+  88.8 ms, /search p50 746.9 ms (embedding-bound).
 Detail: `evaluation/FULL_EVALUATION.md`.
 
 ### 5.6 Testing
@@ -222,12 +231,15 @@ browser end-to-end test — plus 2 tests for the new /evaluation and
 
 ## 6. Limitations and future work
 
-- **Rating/price coverage** is still the binding constraint: only 95
-  of 1,483 Pakistani hotels are rated and 73 priced (up from 76 / 64
-  in December 2026). Islamabad, Rawalpindi, Faisalabad and Multan are
-  still thin (5 / 5 / 4 / 4 rated). More verified enrichment rounds
-  are the highest-value future work; the audit's 1,200-rating target
-  is not achievable without a paid API.
+- **Rating/price coverage** is still the binding constraint: 199
+  of 1,483 Pakistani hotels are rated (13.4%) and 112 priced (up
+  from 95 / 73 after the second December 2026 enrichment round).
+  Islamabad (5 rated) and Rawalpindi (5) are still thin; Faisalabad
+  (40) and Multan (27) are now covered. The remaining gap is the big
+  cities: Karachi 544, Islamabad 288, Lahore 193 and Rawalpindi 135
+  hotels still unrated — 1,160 in total. More verified enrichment
+  rounds are the highest-value future work; the audit's 1,200-rating
+  target is not achievable without a paid API.
 - **ABSA coverage**: aspect profiles exist for the 29 hotels that have
   collected review text. Collecting more real reviews (with provenance)
   extends this directly.
@@ -251,7 +263,7 @@ browser end-to-end test — plus 2 tests for the new /evaluation and
 ## 7. Conclusion
 
 The delivered system is a working hybrid hotel assistant: a real,
-provenance-tracked Pakistani dataset (95 rated, 73 priced hotels);
+provenance-tracked Pakistani dataset (199 rated, 112 priced hotels);
 an explainable content-based recommender extended with cosine
 preference matching and collaborative filtering; lexicon + DeBERTa
 ABSA (blend accuracy 0.972 measured); a self-trained BERT sentiment
@@ -259,7 +271,7 @@ model integrated into ranking; RAG retrieval (Hit@5 0.833); and a
 tool-calling agent with an optional local LLM — all covered by formal
 evaluation and 92 automated tests, with limitations stated as plainly
 as the results. The December 2026 audit programme raised the
-weighted completion score from ~64% to 84% (see
+weighted completion score from ~64% to 86% (see
 `FINAL_COMPLETION_REPORT.md`).
 
 ---
@@ -278,11 +290,11 @@ weighted completion score from ~64% to 84% (see
    simulated data generated from CBF features, CBF has a structural
    advantage (circularity, disclosed). CF's value appears with real
    interaction data, which the system now collects in the right schema.
-4. **Why did P@10 miss its 0.70 target?** Coverage: only 95 of 1,483
-   hotels are rated, so most results cannot be "relevant" under the
-   proxy rule. The December 2026 enrichment lifted P@10 from 0.425
-   to 0.608 and NDCG@10 from 0.758 to 0.933 (target 0.65 met) — the
-   same mechanism, more data.
+4. **Why did P@10 miss its 0.70 target?** It no longer misses: after
+   the second December 2026 enrichment round P@10 is 0.783 (was
+   0.608, then 0.425). The remaining weak queries are
+   budget-constrained ones (Q7 luxury Islamabad 0.3, Q12 Rawalpindi
+   under 20000 0.2), where missing prices — not ranking — still bind.
 5. **Is your BERT model aspect-based?** No. It is a binary sentiment
    classifier (Reviewer_Score ≥ 7), 87.37% test accuracy. Aspect-level
    sentiment comes from the lexicon + DeBERTa-v3 blend. The distinction
@@ -308,13 +320,14 @@ weighted completion score from ~64% to 84% (see
     is session/preference-based. The SRS deviation is documented.
 12. **How would this scale?** The CSV/PostgreSQL switch already exists;
     ChromaDB persists its index; the backend is stateless per request.
-13. **What is your strongest result?** NDCG@10 0.933 against a 0.65
-    target, reproduced independently; MRR 1.000; and a BERT model
+13. **What is your strongest result?** P@10 0.783 against a 0.70
+    target (met for the first time), NDCG@10 0.905 against 0.65,
+    reproduced independently; MRR 1.000; and a BERT model
     trained on the full 491K reviews integrated into live ranking.
-14. **What would you do with one more month?** A second verified
-    enrichment round (Islamabad, Rawalpindi, Faisalabad, Multan are
-    still thin), real-user interaction collection for CF, and the
-    human spot-check to replace proxy labels.
+14. **What would you do with one more month?** A third verified
+    enrichment round for the big cities (Karachi, Islamabad, Lahore,
+    Rawalpindi — 1,160 hotels still unrated), real-user interaction
+    collection for CF, and the human spot-check to replace proxy labels.
 15. **How are amenities handled?** Researched per hotel from public
     listings with provenance, stored both as columns and in a
     normalized `hotel_amenities` table, and applied as hard filters

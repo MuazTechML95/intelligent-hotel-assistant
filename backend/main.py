@@ -270,9 +270,12 @@ def evaluation():
 @app.get('/dataset-stats')
 def dataset_stats():
     """Live dataset coverage, computed from the loaded data — nothing
-    hardcoded. Counts exclude the permanently-closed hotel."""
+    hardcoded. Counts exclude permanently-closed and duplicate hotels."""
     closed = _closed_ids()
-    active = HOTELS[~HOTELS['hotel_id'].isin(closed)] if closed else HOTELS
+    duplicates = _duplicate_ids()
+    excluded = closed | duplicates
+    active = (HOTELS[~HOTELS['hotel_id'].isin(excluded)]
+              if excluded else HOTELS)
     aspect_ids = set()
     if 'hotel_id' in ASPECT_BLEND.columns:
         aspect_ids = set(ASPECT_BLEND['hotel_id'])
@@ -294,6 +297,7 @@ def dataset_stats():
             'total_hotels': int(len(HOTELS)),
             'active_hotels': int(len(active)),
             'permanently_closed': int(len(closed)),
+            'duplicate_hotels': int(len(duplicates)),
             'per_city': {k: int(v) for k, v in
                          active['city'].value_counts().items()},
             'rated_hotels': int(active['overall_rating'].notna().sum()),
@@ -333,7 +337,7 @@ def list_hotels(city: Optional[str] = None,
     df = HOTELS
     if 'verification_status' in df.columns:
         df = df[~df['verification_status'].fillna('').str.contains(
-            'permanently_closed', case=False, na=False)]
+            'permanently_closed|duplicate_of', case=False, na=False)]
     if city:
         df = df[df['city'].str.lower() == city.lower()]
     if hotel_type:
@@ -463,6 +467,20 @@ def _closed_ids():
     return set(HOTELS.loc[m, 'hotel_id'])
 
 
+def _duplicate_ids():
+    """hotel_ids flagged as duplicates of another row (never shown)."""
+    if 'verification_status' not in HOTELS.columns:
+        return set()
+    m = HOTELS['verification_status'].fillna('').str.contains(
+        'duplicate_of', case=False, na=False)
+    return set(HOTELS.loc[m, 'hotel_id'])
+
+
+def _excluded_ids():
+    """Closed or duplicate hotel_ids — never shown in search/chat."""
+    return _closed_ids() | _duplicate_ids()
+
+
 _AGENT_CTX = None
 
 
@@ -513,11 +531,11 @@ def search(req: SearchRequest):
     except rag.RetrievalUnavailable as e:
         raise HTTPException(status_code=503, detail=str(e))
     info = HOTELS.set_index('hotel_id')
-    closed = _closed_ids()
+    excluded = _excluded_ids()
     out = []
     for r in res:
         hid = r['hotel_id']
-        if hid in info.index and hid not in closed:
+        if hid in info.index and hid not in excluded:
             row = info.loc[hid]
             out.append({'hotel_id': hid,
                         'hotel_name': row['hotel_name'],

@@ -62,12 +62,18 @@ def test_top_n_respected_and_closed_hotels_excluded(data):
         'permanently_closed')]['hotel_id']
     full = recommender.recommend(h, a, top_n=5000)
     assert not set(closed) & set(full['hotel_id'])
+    dups = h[h['verification_status'].fillna('').str.contains(
+        'duplicate_of')]['hotel_id']
+    assert len(dups) == 2  # KHI-293 + FSD-012
+    assert not set(dups) & set(full['hotel_id'])
 
 
 def test_unnamed_hotel_gets_label_not_nan(data):
     h, _ = data
     assert h['hotel_name'].notna().all()
-    assert (h['hotel_name'] == data_loader.UNNAMED).sum() == 1
+    # was 1 (BWP-003) until the Dec 2026 batch-2 enrichment identified
+    # it as Qatar Hotel Bahawalpur; no hotel is unnamed anymore
+    assert (h['hotel_name'] == data_loader.UNNAMED).sum() == 0
 
 
 def _synthetic_pair():

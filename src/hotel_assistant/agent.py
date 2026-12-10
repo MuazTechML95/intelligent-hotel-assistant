@@ -105,10 +105,11 @@ def _to_num(v, cast=float, default=None):
 
 
 def _closed_hotel_ids(hotels):
+    """hotel_ids never shown: permanently closed or duplicate rows."""
     if 'verification_status' not in hotels.columns:
         return set()
     m = hotels['verification_status'].fillna('').str.contains(
-        'permanently_closed', case=False, na=False)
+        'permanently_closed|duplicate_of', case=False, na=False)
     return set(hotels.loc[m, 'hotel_id'])
 
 
@@ -226,11 +227,13 @@ class RuleBasedBackend:
                 have_asp = [h for h in have_asp if h in city_ids]
             ids = have_asp + [h for h in ids if h not in have_asp]
 
-        # Step 1c: NEVER recommend permanently closed hotels (Grand Regency)
+        # Step 1c: NEVER recommend permanently closed or duplicate hotels
+        # (Grand Regency closed; Marriot Hotel + Best Western FSD-012 dups)
         if 'verification_status' in ctx.hotels.columns:
             closed = set(ctx.hotels[ctx.hotels['verification_status']
                                     .fillna('').str.contains(
-                                        'permanently_closed', case=False,
+                                        'permanently_closed|duplicate_of',
+                                        case=False,
                                         na=False)]['hotel_id'])
             ids = [h for h in ids if h not in closed]
 

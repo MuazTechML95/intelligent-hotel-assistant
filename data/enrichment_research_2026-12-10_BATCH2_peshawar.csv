@@ -1,0 +1,69 @@
+hotel_id,hotel_name,overall_rating,total_review_count,source_platform,source_url,price_pkr_snapshot,price_source,notes
+PEW-001,A Q Manzil,,,,,,,Not found - Islamia College student hostel (Abdul Qayyum Manzil); no Google/Booking/Tripadvisor rating found
+PEW-002,Abdul Hostel,,,,,,,"Not found - MIH Abdul Hostel, coords confirmed via Mapcarta; page shows individual Google reviews but no aggregate rating; Rs 8,000/month on SmartTrade is a monthly rate, not per-night"
+PEW-003,Al-Ibadat Hotel,4.5,41,Google,https://www.top-rated.online/cities/Jaroba/place/p/15123900/Al+Ibadat+hotel,9500-16000,Staezy,"Google rating 4.5 (41 reviews) via top-rated.online; price is a nightly range PKR 9,500-16,000 from Staezy"
+PEW-004,Al-Mansoor,4.0,62,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/14472773/Al-Mansoor+Hotel,6000-10000,Staezy,"Coords confirmed via Mapcarta; price is a nightly range PKR 6,000-10,000 from Staezy"
+PEW-006,Ansari Hostel,,,,,,,Not found - location confirmed (Palosai Rd) but no rating on Google/Booking/Tripadvisor; other Ansari Hostel ratings found are in India
+PEW-007,Balahisar,3.7,38,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/3248152/Balahisar+Hall,,,"Balahisar Hall - wedding/banquet venue listed as Hotel on Google, not a lodging hotel"
+PEW-008,Batlery,,,,,,,Not found - name appears only in an accommodation directory list; no rating or price found
+PEW-009,Benazir Girls Hostel,4.4,52,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4019159/Benazir+Girls+Hostel,,,"University of Peshawar girls hostel; coords confirmed via uop.edu.pk; Staezy shows same 4.4 (54 reviews); student hostel, no per-night price"
+PEW-010,Benizir Hostel,,,,,,,"Not found - coords ~8m from Benazir Girls Hostel (PEW-009), likely a duplicate/misspelled listing of the same place; PEW-009 rating NOT copied"
+PEW-011,Blue Palace,5.0,1,Tripadvisor,https://www.tripadvisor.in/Hotel_Review-g295412-d9863801-Reviews-Shahi_Palace_Guest_House-Peshawar_Khyber_Pakhtunkhwa_Province.html,2500,Trekkso,"Listed as Shahi Palace Guest House, formerly known as Blue Palace Guest House; Tripadvisor 5.0 from only 1 review; price Rs 2,500/night is from a very old Trekkso listing (~2016)"
+PEW-012,Cant Hotel,,,,,,,Not found - location confirmed via Mapcarta (Peshawar Cantt) but no rating or price found
+PEW-013,Chelmsford,4.7,30,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4019173/Chelmsford+Hostel,,,"Historic Islamia College hostel; address Islamia College Library, Rahat Abad matches coords area"
+PEW-014,Chitral today,,,,,,,"Not found - Tripadvisor listing for Chitral Hotel & Guest House, Kohati Chowk states no reviews yet"
+PEW-015,CityStar,,,,,,,"Not found - pakistani.pk shows 1.0 based on 1 rating (not Google, not used); nearby City Star restaurant 3.9 is a restaurant, not the hotel"
+PEW-016,Cricket Stadium Hostal,,,,,,,"Not found - Mapcarta confirms location at exact coords, but no rating; stadium ratings are for the stadium, not the hostel"
+PEW-017,Doctor's Hostel,,,,,,,"Not found - multiple same-name Doctor's Hostels in Peshawar, none matched to these exact coords, so none attributed"
+PEW-018,Doctor's Hostel,,,,,,,Not found - same ambiguity as PEW-017; none matched to exact coords
+PEW-020,FoodCourt,,,,,,,"Not found - listed on gohalaltravel.com with no rating; coords ~10m from PEW-015 CityStar, likely a food court not a hotel"
+PEW-021,Golf Club (Home),,,,,,,"Not found as a hotel - coords fall inside PAF Golf Club (Google 4.4, 1.2K reviews) but that is the golf course, not this listing, so not attributed"
+PEW-023,Grandeur Lounge,4.3,989,Google,https://rentechdigital.com/smartscraper/business-report-details/pakistan/list-of-banquet-halls-in-khyber-pakhtunkhwa,,,"Google-derived rating via SmartScraper dataset (coords match); venue is a wedding/banquet hall, not a hotel; conflicting Instagram page shows 4.6 (221 reviews)"
+PEW-024,Grant Hostel,,,,,,,Not found - historic 1919 Islamia College hostel; pk.worldorgs shows 0 comments and no rating
+PEW-025,Haji Sahib Turangzai Hostel,4.5,49,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/9543278/Haji+Sahib+Turangzai+Hostel,,,"Islamia College hostel, Rahat Abad; Mapcarta coords match exactly"
+PEW-026,HAMAD BOYS HOSTEL & SHOPS,,,,,,,"Not found - Mapcarta confirms location at exact coords, but no rating; similarly-named hostels elsewhere are different places"
+PEW-027,Hidayat Hotel,3.6,198,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/8233855/Hidayat+hotel+Peshawar,,,Google rating via Top-Rated.Online; coords match Mapcarta; Tripadvisor also shows 5.0 (3 reviews) but Google used as primary; no PKR per-night price seen
+PEW-028,Hostel 2,4.5,285,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4019143/Rehman+Baba+Hostel+2,,,"Rehman Baba Hostel 2, University of Peshawar Hostel No.2; listed pin ~200m from given coords; no PKR per-night price seen"
+PEW-029,Hostel 3,4.3,455,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4019166/Shah+Wali+Ullah+Hostel+3+New%2C+UET+Peshawar,,,"Shah Wali Ullah Hostel 3 New, UET Peshawar; coords match; Staezy shows 4.3 (448 reviews); no PKR per-night price seen"
+PEW-030,Hostel 5,,,,,,,Not found - no rating for UET Hostel 5 (Syed Jamal-ud-Din Afghani Hostel) at given coords; Agriculture University Hostel 5 and Student House Hostel 5 are different places
+PEW-031,Hostel 8,4.4,290,Google,https://trek.pk/listings/peshawar/hotels,,,"Hostel 8, UET (Mehmood Ghaznavi Hostel No.8); coords match; Top-Rated.Online shows 4.40 (284 reviews); no PKR per-night price seen"
+PEW-032,Hostel Block D,,,,,,,"Not found - Hostel D Block / Dr Abdul Qadeer Hostel Block D, University of Peshawar, coords match, but no dedicated rating page found"
+PEW-033,hotel,,,,,,,"Not found - generic name 'hotel' only, no name to search"
+PEW-034,Hussain Hostel,,,,,,,Not found - location confirmed by Mapcarta at exact coords near Abasyn University; the 4.2 (67 reviews) Hussain Hostel is in Mardan and was NOT used
+PEW-035,im sciences girls hostel,,,,,,,"Not found - WorldOrgs lists IMSciences Girls Hostel 4.7 with 6 comments, not a Google rating, so not used"
+PEW-036,Im sciences Hostel 1,4.5,158,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4572420/IM%7CSciences+Hostel+1,,,"IM Sciences Hostel 1, Phase VII Sector E Hayatabad; no PKR per-night price seen"
+PEW-037,IM Sciences hostel 2,4.5,256,Google,https://www.top-rated.online/cities/Sarband/place/p/4572413/IM%7CSciences+Hostel+2,,,"IM Sciences Hostel 2, St 7 sector E-5 Phase 7 Hayatabad; no PKR per-night price seen"
+PEW-038,IM Sciences Hostel 3,4.3,231,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4572404/IM%7CSciences+Hostel+3,,,IM Sciences Hostel 3; coords match Mapcarta exactly; no PKR per-night price seen
+PEW-039,Inter Con Guest House,,,,,,,"Not found - only Mapcarta location listing matching coords, Rehman Baba Road"
+PEW-040,Karachi Hotel,,,,,,,Not found - only Mapcarta location listing matching coords
+PEW-041,Khyber,,,,,,,"Not found - PakBD lists KHYBER HOTEL, Near CNG Pump, Firdous, Peshawar as not rated yet with no reviews"
+PEW-042,KMC Girls Hostel,4.4,104,Google,http://wheretorest.com/pakistan/peshawar/kmc-girls-hostel,,,"WhereToRest shows 4.4 (104 reviews), sources OpenStreetMap/Google; Staezy corroborates 4.4 (103 reviews); KMC student girls hostel; monthly rent only, no per-night price"
+PEW-043,KTH New Doctor Hostel,,,,,,,Not found - only Mapcarta location listing matching coords; KTH site confirms doctor hostels exist but gives no rating
+PEW-044,KTH Nursing Hostel,,,,,,,Not found - only Mapcarta location listing matching coords; KTH site confirms nursing hostel exists but gives no rating
+PEW-045,Marhaba,4.5,123,BookQayam,https://www.bookqayam.com/hotels/b45c1100-ef19-44a9-9a9c-b878bd60a0e9,8000,BookQayam,"Rating is BookQayam (4.5 from 123 guest reviews), not Google; BookQayam shows no street address to confirm coords, only Peshawar; price is Standard Room Rs 8,000/night"
+PEW-046,Marwat Hostel,,,,,,,"Not found - only Mapcarta location listing, Nauthia Road; a different Marwat boys hostel at other coords was not used"
+PEW-048,Nishtar Hostel,3.9,207,Staezy,https://www.staezy.pk/hostel/sardar-abdur-rab-nishtar-hostel-no-12-uet-peshawar,,,"Staezy shows 3.9 based on 207 reviews for Sardar Abdur Rab Nishtar Hostel No 12 (UET Peshawar), coords match; Staezy says details collected from public sources like Google; Top-Rated shows 3.90 (201 reviews); rent is monthly, no per-night price"
+PEW-049,Nursing Hostel,,,,,,,Not found - only Mapcarta location listing near KTH Nephrology Block; HMC/LRH Nursing Hostels are different hospitals and were not used
+PEW-050,Old Tribal Girls Hostel of Jinnah College For Women,4.5,83,BookQayam,https://www.bookqayam.com/hotels/8af9a696-b3ed-449c-9ca0-0762d630f66c,8000,BookQayam,"Rating is BookQayam (4.5 from 83 guest reviews), not Google; address behind Homicnomics college and phone match other listings; price is Standard Room Rs 8,000/night (Deluxe Rs 13,000/night also shown)"
+PEW-051,Paramedics Hostel,,,,,,,Not found - only Mapcarta location listing matching coords; KTH site confirms 1 Paramedic Hostel exists but gives no rating
+PEW-052,Park Plaza Hotels,4.5,57,BookQayam,https://www.bookqayam.com/hotels/69a471f7-1cb2-44ff-9026-4edd3999d88e,8000,BookQayam,"BookQayam rating; price is From PKR 8,000 on BookQayam; no Google/Booking.com/Tripadvisor rating found"
+PEW-053,"Phase 4, Street 2.1",,,,,,,"Not found - only a Mapcarta/OpenStreetMap hostel listing at matching coords, no rating or price"
+PEW-054,Rahim Shah Hostel,,,,,,,"Not found - Islamia College Rahim Shah Ward hostel, Mapcarta coords match, no rating or price found"
+PEW-055,Revoli Guest House,2.5,,Maps.me,https://maps.me/maps/country-pkhstn/city-peshawar-294107164/,,,"Maps.me lists 2.5 with no review count shown; WorldOrgs shows 76 reviews with no aggregate rating; Staezy lists the same-address property as New Rivoli Guest House 3.8 - not used, to avoid name conflation"
+PEW-059,Shiraz Arena,3.9,99,BookQayam,https://www.bookqayam.com/hotels/6035c2e8-7b94-4ab8-93a3-57e2a2d0a965,8000,BookQayam,"BookQayam rating; price is From PKR 8,000 on BookQayam; primarily a banquet hall at Deans Trade Center; conflicting Google-derived figures elsewhere (4.4/45, 4.5/698) not used as primary"
+PEW-060,Tatara Girls Hostel,3.8,137,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4572380/Tatara+Girls+Hostel,,,"Google Maps reviews via Top-Rated.Online; student hostel, no per-night price found"
+PEW-061,TOCHI BOYS HOSTEL,,,,,,,"Not found - Mapcarta/Meta confirm location at matching coords, no rating or price"
+PEW-062,Tribal Children Hostel,,,,,,,"Not found - only a Mapcarta/OpenStreetMap hostel listing at matching coords, no rating or price"
+PEW-063,Tribal Engineering Hostel,4.3,368,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4572382/Engineering+Tribal+Hostel%2C+UET+Peshawar,,,"Google Maps reviews via Top-Rated.Online; Staezy independently shows 4.3/369; Staezy monthly rent Rs 18,750/mo, not a per-night price"
+PEW-064,Tribal Hostel,,,,,,,Not found - WorldOrgs shows 12 reviews for ICP Tribal Hostel with no aggregate rating; Engineering Tribal Hostel 4.3/368 is a different hostel and was not used
+PEW-065,UET Foreign Faculty Hostel,,,,,,,"Not found - only a Mapcarta/OpenStreetMap listing at matching coords, no rating or price"
+PEW-066,UET Girls Hostel,4.1,157,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4019117/UET+Girls+Hostel,,,"Google Maps reviews via Top-Rated.Online; Staezy shows same 4.1/157 and monthly rent PKR 26,250-37,500/month, not a per-night price"
+PEW-067,Umar Farooq Hostel,,,,,,,"Not found - listing only (Mapcarta, coords match), student hostel near Sarhad University, Ring Road"
+PEW-068,Usmania Hostel,4.7,55,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4019138/Usmania+Hostel,,,Islamia College hostel; coords match exactly; Google reviews via top-rated.online
+PEW-069,Wapda Guest House,,,,,,,"Not found for the Peshawar (Bashirabad) location; ratings for WAPDA Guest House No.1 in Ghazi (4.4, 159) and Besham (4.3, 95) are different places and were NOT used"
+PEW-070,Youth Hostel,4.0,133,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4019128/Youth+Hostel,,,"Address XCRQ+HGM, Phase 5 Hayatabad, matches coords area; live page shows 133 reviews (older listings showed 131)"
+PEW-071,ZAID HOSTEL,4.0,74,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4019116/Zaid+hostel,,,"Address XFVG+4VP, Academy Town / Rahat Abad area; reviews mention ~PKR 5,000-6,000/month (monthly rent, not per-night). Caution: a separate Mapcarta/Meta listing places a ZAID HOSTEL on Main Muzafar Road at different coords, so same-name ambiguity exists"
+PEW-073,خلیل کامریڈ ہاسٹل راحت آباد,4.3,62,Google,https://www.top-rated.online/cities/Peshawar+City+Tehsil/place/p/4019204/Khalil+Comrade+Hostel,,,Permanently closed per top-rated.online; address 2F8V+2G8 Rahat Abad matches coords. Another aggregator showed 4.0 based on 5 reviews; Google-based 62-review figure used
+PEW-074,ذوالفقار علی باباخیل ہاؤس,,,,,,,"Not found - listing only (Mapcarta, coords match), private house/hostel on Rahatabad Road"
+PEW-075,پشاور پریس کلب,,,,,,,"Not found - journalists' press club, not a hotel; worldorgs shows 54+ text reviews with no numeric aggregate; Mapcarta coords match"
+PEW-076,ہاسٹل لین,,,,,,,"Not found - listing only (Mapcarta, coords match)"

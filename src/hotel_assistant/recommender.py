@@ -136,10 +136,10 @@ def recommend(df_hotels, df_aspect, city=None, max_price=None,
     w = weights or DEFAULT_WEIGHTS
     pool = df_hotels.copy()
 
-    # never recommend permanently closed hotels
+    # never recommend permanently closed or duplicate hotels
     if 'verification_status' in pool.columns:
         pool = pool[~pool['verification_status'].fillna('').str.contains(
-            'permanently_closed', case=False, na=False)]
+            'permanently_closed|duplicate_of', case=False, na=False)]
 
     notices = []
     if city:

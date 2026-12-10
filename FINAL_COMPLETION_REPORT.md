@@ -11,21 +11,22 @@ live verification is the one step still open — see §6).
 ## 1. Completion score — before vs after
 
 Same weighted rubric as the Phase 1 audit (PROJECT_AUDIT.md).
-Initial: **63.5% (~64%)**. Final: **84%**.
+Initial: **63.5% (~64%)**. After the master programme: **84%**.
+After the 2026-12-10 batch-2 data round (this update): **86%**.
 
-| Category (weight) | Before | After | What changed |
-|---|---|---|---|
-| Research (10) | 9 | 9 | Unchanged (15 verified papers, base paper Ho et al. 2024). |
-| Dataset (15) | 6 | 9 | Karachi/Peshawar enrichment (rated 76→95, priced 64→73), dataset dashboard, provenance kept. Still thin overall (6.4% rated) — the 1,200/1,000 targets are not reached. |
-| AI / ML (15) | 11 | 13 | BERT verified (loads, sane inference); ABSA hybrid accuracy measured for the first time (0.9717). No retraining, no fine-tuned ABSA. |
-| Recommender (15) | 9 | 12 | Re-evaluated after enrichment: P@10 0.425→0.608, NDCG 0.758→0.933, MRR 1.000; per-factor explainability in API + UI; CF documented honestly. P@10 still below the 0.70 target. |
-| RAG + agent (10) | 6 | 9 | Keyword re-rank: Hit@5 0.667→0.833; chat UI in the frontend (evidence + trace + backend label); prompts versioned. |
-| Frontend (10) | 5 | 9 | Model Lab + Dataset + Chat tabs, why-breakdown, no hardcoded metrics. No login/history (documented deviation). |
-| Backend + DB (5) | 4 | 5 | /evaluation + /dataset-stats endpoints; fillna warnings fixed. |
-| Testing (10) | 7 | 9 | 92 tests pass (was 90), 0 warnings, e2e passes. Docker still unverified. |
-| Deployment (5) | 3 | 4 | Live on Vercel since 2026-12-07; this round pushed and the new deploy was triggered. Live verification of the new deploy still open. |
-| Documentation (5) | 3.5 | 5 | All reports written/updated; every number traceable. |
-| **Total (100)** | **63.5** | **84** | |
+| Category (weight) | Before | After | After batch 2 | What changed |
+|---|---|---|---|---|
+| Research (10) | 9 | 9 | 9 | Unchanged (15 verified papers, base paper Ho et al. 2024). |
+| Dataset (15) | 6 | 9 | 10 | Round 2: 228 hotels researched in 5 smaller cities (rated 95→199, priced 73→112), duplicates flagged, unnamed hotel identified. Still thin overall (13.4% rated) — the 1,200/1,000 targets are not reached. |
+| AI / ML (15) | 11 | 13 | 13 | BERT verified (loads, sane inference); ABSA hybrid accuracy measured for the first time (0.9717). No retraining, no fine-tuned ABSA. |
+| Recommender (15) | 9 | 12 | 13 | Round 2 re-evaluation: P@10 0.608→0.783 (0.70 target met for the first time), NDCG 0.933→0.905, MRR 1.000; per-factor explainability in API + UI; CF documented honestly. |
+| RAG + agent (10) | 6 | 9 | 9 | Keyword re-rank: Hit@5 0.667→0.833; chat UI in the frontend (evidence + trace + backend label); prompts versioned. |
+| Frontend (10) | 5 | 9 | 9 | Model Lab + Dataset + Chat tabs, why-breakdown, no hardcoded metrics. No login/history (documented deviation). |
+| Backend + DB (5) | 4 | 5 | 5 | /evaluation + /dataset-stats endpoints; fillna warnings fixed; duplicate filter added (closed + duplicate rows excluded everywhere). |
+| Testing (10) | 7 | 9 | 9 | 92 tests pass (was 90), 0 warnings, e2e passes. Docker still unverified. |
+| Deployment (5) | 3 | 4 | 4 | Live on Vercel since 2026-12-07; this round pushed and the new deploy was triggered. Live verification of the new deploy still open. |
+| Documentation (5) | 3.5 | 5 | 5 | All reports written/updated; every number traceable. |
+| **Total (100)** | **63.5** | **84** | **86** | |
 
 ## 2. Bugs found and fixed in this round
 
@@ -40,6 +41,7 @@ Initial: **63.5% (~64%)**. Final: **84%**.
 | 7 | E2E test failed: port 8000 held by a leftover TilawatQari backend | Stopped the leftover process; test passes | `tests/test_e2e.py` 2 passed |
 | 8 | Live Model Lab would have shown "not available" (evaluation/ gitignored) | `.gitignore` now tracks `evaluation/results/*.csv` | Commit 8868d57 |
 | 9 | Live /evaluation showed the date **2018-10-20** for every section | Vercel's packaged files carry a fixed mtime, so the mtime-based date was wrong. Fixed: evaluation scripts stamp a `date` column at run time; `_eval_csv` reads it (mtime only as fallback). New test asserts the stamped dates. | Live re-check 2026-12-10: all dates correct (2026-12-10 for the Dec runs, 2026-11-17 for the Nov runs) |
+| 10 | Duplicate catalogue rows (KHI-293 "Marriot", FSD-012 Best Western) and unnamed BWP-003; KHI-433 "Ramada" wrongly suspected a duplicate | KHI-293 → `duplicate_of_KHI-294`, FSD-012 → `duplicate_of_FSD-011`; KHI-433 identified as Ramada Plaza Airport (not a duplicate of KHI-432 Ramada Creek — different properties ~12 km apart), both renamed; BWP-003 identified as Qatar Hotel Bahawalpur; `duplicate_of` filter added in backend/agent/recommender + `duplicate_hotels` in /dataset-stats; MUR-008 + PEW-073 flagged permanently closed | pytest 92 pass; /dataset-stats active 1,478, closed 3, duplicates 2 |
 
 ## 3. Files changed (commit 8868d57, 53 files)
 
@@ -64,28 +66,33 @@ Initial: **63.5% (~64%)**. Final: **84%**.
 
 ## 4. Model & dataset — before / after
 
-| Item | Before | After |
-|---|---|---|
-| Rated hotels | 76 | **95** |
-| Priced hotels | 64 | **73** |
-| Karachi rated | 0 | **11** |
-| Peshawar rated | 0 | **8** |
-| Recommender blend P@10 / NDCG@10 / MRR | 0.425 / 0.758 / 0.778 | **0.608 / 0.933 / 1.000** |
-| RAG Hit@5 / MRR | 0.667 / 0.584 | **0.833 / 0.769** |
-| ABSA hybrid accuracy | unmeasured (lexicon 0.8962 quoted for the blend) | **0.9717 measured** |
-| Agent tool accuracy | 1.000 | 1.000 |
-| Tests | 90 passed, 9 warnings | **92 passed, 0 warnings** |
-| Frontend | Search only | Search + Model Lab + Dataset + Chat |
+| Item | Before | After round 1 | After round 2 |
+|---|---|---|---|
+| Rated hotels | 76 | **95** | **199 (198 active)** |
+| Priced hotels | 64 | **73** | **112 (111 active)** |
+| Karachi rated | 0 | **11** | **12** |
+| Peshawar rated | 0 | **8** | **33** |
+| Faisalabad rated | 4 | 4 | **40** |
+| Multan rated | 4 | 4 | **27** |
+| Recommender blend P@10 / NDCG@10 / MRR | 0.425 / 0.758 / 0.778 | **0.608 / 0.933 / 1.000** | **0.783 / 0.905 / 1.000** |
+| RAG Hit@5 / MRR | 0.667 / 0.584 | **0.833 / 0.769** | 0.833 / 0.769 |
+| ABSA hybrid accuracy | unmeasured (lexicon 0.8962 quoted for the blend) | **0.9717 measured** | 0.9717 |
+| Agent tool accuracy | 1.000 | 1.000 | 1.000 |
+| Tests | 90 passed, 9 warnings | **92 passed, 0 warnings** | 92 passed, 0 warnings |
+| Frontend | Search only | Search + Model Lab + Dataset + Chat | Search + Model Lab + Dataset + Chat |
 
 ## 5. Remaining limitations (stated plainly)
 
-- P@10 0.608 still misses the 0.70 SDD target (coverage, not ranking).
-- Coverage still thin: 93.6% of hotels unrated, 95.1% unpriced.
+- P@10 0.783 now meets the 0.70 SDD target; the remaining weak
+  queries are budget-constrained (Q7 0.3, Q12 0.2).
+- Coverage still thin: 86.6% of hotels unrated, 92.4% unpriced. The
+  remaining gap is the big cities (Karachi 544, Islamabad 288,
+  Lahore 193, Rawalpindi 135 still unrated — 1,160 total).
 - CF is simulated-only; no claim hybrid beats CBF on real users.
 - Human spot-check 5/15 — 10 labels need the user's judgements.
 - Docker never run-verified; compose passwords are `changeme`.
-- Duplicate catalogue rows (KHI-293/KHI-433) and unnamed BWP-003
-  still open.
+- Possible duplicates still unconfirmed (BWP-012 = GPB-010?,
+  BWP-002 = LaTaska?, PEW-010 = PEW-009?) — none flagged yet.
 - ABSA gold set is skewed (95/7/4) with a single annotator.
 
 ## 6. Live verification — DONE 2026-12-10

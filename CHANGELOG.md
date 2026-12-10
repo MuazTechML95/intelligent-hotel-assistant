@@ -1,5 +1,44 @@
 # Changelog — Intelligent Hotel Assistant
 
+## 2026-12-10 — Batch-2 data enrichment, five smaller cities
+
+### Data
+- 228 unrated hotels researched (Bahawalpur 16, Murree 27, Multan
+  41, Faisalabad 76, Peshawar 68) by five research agents, every
+  value with a source URL; a 10-hotel retry round added 2 more
+  ratings. Rated hotels 95 → **199** (198 active), priced 73 →
+  **112** (111 active). Research files:
+  `data/enrichment_research_2026-12-10_BATCH2_*.csv` (combined in
+  `..._BATCH2_combined.csv`).
+- Catalogue fixes (`scripts/fix_catalogue_issues_2026-12-10.py`):
+  KHI-293 "Marriot Hotel" → duplicate of KHI-294; FSD-012 →
+  duplicate of FSD-011; KHI-433 "Ramada" is **not** a duplicate of
+  KHI-432 — KHI-432 is Ramada by Wyndham Karachi Creek, KHI-433 is
+  Ramada Plaza by Wyndham Karachi Airport (both renamed, KHI-433
+  rated 3.9/5 Trip.com); BWP-003 identified as Qatar Hotel
+  Bahawalpur (4.0, PKR 4,950) — no hotel is unnamed anymore;
+  MUR-008 Lady Roberts Mess and PEW-073 Khalil Comrade Hostel
+  flagged permanently closed.
+- Excluded honestly: 12 rows dropped on quality grounds (6
+  Faisalabad CAUTION rows, 2 low-confidence maps.me ratings,
+  3 Peshawar banquet halls, 1 closed hostel); MUX-029's price
+  dropped (expired 30 Nov 2026); price ranges merged at their lower
+  bound with the full range in the notes.
+- `duplicate_of` filter added in `backend/main.py`,
+  `src/hotel_assistant/agent.py`, `src/hotel_assistant/recommender.py`
+  and `evaluation/run_full_evaluation.py`; `GET /dataset-stats` now
+  reports `duplicate_hotels` (2) and `permanently_closed` (3);
+  active hotels 1,478 of 1,483.
+
+### Models & evaluation
+- Recommender re-evaluated: blend P@5 0.850 → **0.917**, P@10 0.608
+  → **0.783 (SDD 0.70 target met for the first time)**, NDCG@10
+  0.933 → **0.905**, MRR 1.000. RAG unchanged (Hit@5 0.833,
+  MRR 0.769); agent 1.000. ChromaDB index rebuilt (1,483 docs).
+- Tests still **92 passed** (count assertions updated to the new
+  coverage: rated 198, priced 111, active 1,478; duplicate
+  exclusion tested).
+
 ## 2026-12-10 — Master audit improvements (commit 8868d57)
 
 ### Data
