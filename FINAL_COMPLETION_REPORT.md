@@ -25,7 +25,7 @@ batch-3 data round (this update): **88%**.
 | Frontend (10) | 5 | 9 | 9 | 9 | Model Lab + Dataset + Chat tabs, why-breakdown, no hardcoded metrics. No login/history (documented deviation). |
 | Backend + DB (5) | 4 | 5 | 5 | 5 | /evaluation + /dataset-stats endpoints; fillna warnings fixed; duplicate filter added (closed + duplicate rows excluded everywhere). |
 | Testing (10) | 7 | 9 | 9 | 9 | 92 tests pass (was 90), 0 warnings, e2e passes. Docker still unverified. |
-| Deployment (5) | 3 | 4 | 4 | 4 | Live on Vercel since 2026-12-07; this round pushed and the new deploy was triggered. Live verification of the new deploy still open. |
+| Deployment (5) | 3 | 4 | 4 | 4 | Live on Vercel since 2026-12-07; batch-3 deploy dpl_4ro2QuWzowzRsZzrLii2XTxyg8Vm (commit 897a546) READY and verified live. |
 | Documentation (5) | 3.5 | 5 | 5 | 5 | All reports written/updated; every number traceable. |
 | **Total (100)** | **63.5** | **84** | **86** | **88** | |
 
@@ -129,6 +129,17 @@ Two production deployments were verified live:
    blend P@5 0.9167, P@10 0.7833, NDCG 0.9049, MRR 1.000,
    evaluated 2026-12-10; POST `/api/recommend` Faisalabad returns
    no duplicate row (FSD-012 absent).
+4. **dpl_4ro2QuWzowzRsZzrLii2XTxyg8Vm** (commit 897a546, READY):
+   the batch-3 data round. Live re-check: homepage 200;
+   `/api/health` 200 (1,483 hotels, csv); `/api/dataset-stats`
+   total 1,483, active 1,461, closed 14, duplicates 8, rated 503,
+   priced 210, Karachi active 549, Islamabad active 284;
+   `/api/evaluation` blend P@5 1.000, P@10 0.9667, NDCG 0.9243,
+   MRR 1.000, evaluated 2026-12-10; POST `/api/recommend`
+   Karachi excludes duplicates KHI-435 and KHI-124; Islamabad
+   excludes ISB-015, ISB-128, ISB-135, ISB-183. No 500 anywhere
+   checked. Drive zip replaced under the same file ID (245 files,
+   8,171,883 bytes, md5 85f406b770a753d90761f5519f61c08d).
 
 The programme is complete as far as it can go without the user:
 the one thing still open is the human spot-check (10 labels).
