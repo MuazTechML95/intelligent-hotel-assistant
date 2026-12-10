@@ -44,9 +44,12 @@ def test_recommend_empty_body_and_no_match():
 
 
 def test_recommend_rating_relax_returns_notice():
-    # Gap 5: "5 star in Karachi" must not be a silent empty list any more.
-    d = client.post('/recommend', json={'city': 'Karachi',
-                                        'min_rating': 4.99}).json()
+    # Gap 5: no Multan hotel is rated 5.0, so a 5.0 rating filter used
+    # to return a silent empty list. Now it must relax and say so.
+    # (Was Karachi + 4.99 until batch 3 rated KHI-465 Sea Shell Inn
+    # 5.0, so Karachi no longer triggers the relax path.)
+    d = client.post('/recommend', json={'city': 'Multan',
+                                        'min_rating': 5.0}).json()
     assert len(d['results']) > 0
     assert d['notice'] and 'rating filter' in d['notice']
 
@@ -155,15 +158,15 @@ def test_dataset_stats_endpoint_is_live_not_hardcoded():
     assert r.status_code == 200
     pk = r.json()['pakistani']
     assert pk['total_hotels'] == 1483
-    # batch 2 enrichment (2026-12-10): rated 95 -> 198 active, priced
-    # 73 -> 111 active; FSD-012's merged rating/price sit on a duplicate
-    # row, so they do not count toward the active totals
-    assert pk['rated_hotels'] == 198
-    assert pk['priced_hotels'] == 111
-    assert pk['active_hotels'] == 1478  # 1483 - 3 closed - 2 duplicates
-    assert pk['permanently_closed'] == 3
-    assert pk['duplicate_hotels'] == 2
-    assert pk['per_city']['Karachi'] == 554  # KHI-293 duplicate excluded
+    # batch 3 enrichment (2026-12-10): rated 198 -> 503 active, priced
+    # 111 -> 210 active; 7 rated rows sit on duplicate rows, so they do
+    # not count toward the active totals
+    assert pk['rated_hotels'] == 503
+    assert pk['priced_hotels'] == 210
+    assert pk['active_hotels'] == 1461  # 1483 - 14 closed - 8 duplicates
+    assert pk['permanently_closed'] == 14
+    assert pk['duplicate_hotels'] == 8
+    assert pk['per_city']['Karachi'] == 549  # 3 closed + 3 duplicates out
     assert pk['per_city']['Peshawar'] == 75  # PEW-073 closed excluded
     assert pk['review_count'] == 82
     assert r.json()['global']['total_hotels'] == 1492

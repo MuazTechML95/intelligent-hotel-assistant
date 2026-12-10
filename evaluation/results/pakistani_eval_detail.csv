@@ -1,49 +1,64 @@
 query_no,query,variant,rank,hotel_id,hotel_name,city,score,grade,label_reason,date
 1,hotels in Lahore under 30000,blend,1,GPL-015,Royal Swiss Lahore,Lahore,0.762,2,rating 1.00 of scale,2026-12-10
 1,hotels in Lahore under 30000,blend,2,GPL-016,Four Points by Sheraton Lahore,Lahore,0.729,2,rating 0.92 of scale,2026-12-10
-1,hotels in Lahore under 30000,blend,3,LHR-021,Crown Hotel,Lahore,0.712,2,rating 0.88 of scale,2026-12-10
-1,hotels in Lahore under 30000,blend,4,LHR-080,Panoramic Hotel Lahore,Lahore,0.706,2,rating 0.88 of scale,2026-12-10
-1,hotels in Lahore under 30000,blend,5,LHR-066,Lawrence view Hotel,Lahore,0.704,2,rating 0.90 of scale,2026-12-10
-1,hotels in Lahore under 30000,blend,6,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.702,2,rating 0.89 of scale,2026-12-10
-1,hotels in Lahore under 30000,blend,7,LHR-082,Park View Hotel,Lahore,0.689,1,rating 0.82 of scale,2026-12-10
-1,hotels in Lahore under 30000,blend,8,LHR-056,Hotel Tourist Inn Lahore,Lahore,0.687,1,rating 0.82 of scale,2026-12-10
-1,hotels in Lahore under 30000,blend,9,LHR-016,Chancery,Lahore,0.671,1,rating 0.76 of scale,2026-12-10
-1,hotels in Lahore under 30000,blend,10,LHR-018,City View Hotel,Lahore,0.669,1,rating 0.74 of scale,2026-12-10
+1,hotels in Lahore under 30000,blend,3,LHRX-048,PTCL Guest House Lahore,Lahore,0.728,2,rating 0.94 of scale,2026-12-10
+1,hotels in Lahore under 30000,blend,4,LHRX-058,Walton Guest Rooms,Lahore,0.724,2,rating 0.94 of scale,2026-12-10
+1,hotels in Lahore under 30000,blend,5,LHRY-018,Five Giants Homestay,Lahore,0.724,2,rating 0.98 of scale,2026-12-10
+1,hotels in Lahore under 30000,blend,6,LHR-001,12th Avenue,Lahore,0.72,2,rating 1.00 of scale,2026-12-10
+1,hotels in Lahore under 30000,blend,7,LHR-053,Hotel Rose One Lahore,Lahore,0.718,2,rating 0.90 of scale,2026-12-10
+1,hotels in Lahore under 30000,blend,8,LHR-021,Crown Hotel,Lahore,0.712,2,rating 0.88 of scale,2026-12-10
+1,hotels in Lahore under 30000,blend,9,LHR-080,Panoramic Hotel Lahore,Lahore,0.706,2,rating 0.88 of scale,2026-12-10
+1,hotels in Lahore under 30000,blend,10,LHR-066,Lawrence view Hotel,Lahore,0.704,2,rating 0.90 of scale,2026-12-10
 1,hotels in Lahore under 30000,transformer,1,GPL-015,Royal Swiss Lahore,Lahore,0.776,2,rating 1.00 of scale,2026-12-10
 1,hotels in Lahore under 30000,transformer,2,GPL-016,Four Points by Sheraton Lahore,Lahore,0.744,2,rating 0.92 of scale,2026-12-10
-1,hotels in Lahore under 30000,transformer,3,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.72,2,rating 0.89 of scale,2026-12-10
-1,hotels in Lahore under 30000,transformer,4,LHR-021,Crown Hotel,Lahore,0.712,2,rating 0.88 of scale,2026-12-10
-1,hotels in Lahore under 30000,transformer,5,LHR-080,Panoramic Hotel Lahore,Lahore,0.706,2,rating 0.88 of scale,2026-12-10
-1,hotels in Lahore under 30000,transformer,6,LHR-066,Lawrence view Hotel,Lahore,0.704,2,rating 0.90 of scale,2026-12-10
-1,hotels in Lahore under 30000,transformer,7,LHR-082,Park View Hotel,Lahore,0.689,1,rating 0.82 of scale,2026-12-10
-1,hotels in Lahore under 30000,transformer,8,LHR-056,Hotel Tourist Inn Lahore,Lahore,0.687,1,rating 0.82 of scale,2026-12-10
-1,hotels in Lahore under 30000,transformer,9,LHR-016,Chancery,Lahore,0.671,1,rating 0.76 of scale,2026-12-10
-1,hotels in Lahore under 30000,transformer,10,LHR-018,City View Hotel,Lahore,0.669,1,rating 0.74 of scale,2026-12-10
+1,hotels in Lahore under 30000,transformer,3,LHRX-048,PTCL Guest House Lahore,Lahore,0.728,2,rating 0.94 of scale,2026-12-10
+1,hotels in Lahore under 30000,transformer,4,LHRX-058,Walton Guest Rooms,Lahore,0.724,2,rating 0.94 of scale,2026-12-10
+1,hotels in Lahore under 30000,transformer,5,LHRY-018,Five Giants Homestay,Lahore,0.724,2,rating 0.98 of scale,2026-12-10
+1,hotels in Lahore under 30000,transformer,6,LHR-001,12th Avenue,Lahore,0.72,2,rating 1.00 of scale,2026-12-10
+1,hotels in Lahore under 30000,transformer,7,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.72,2,rating 0.89 of scale,2026-12-10
+1,hotels in Lahore under 30000,transformer,8,LHR-053,Hotel Rose One Lahore,Lahore,0.718,2,rating 0.90 of scale,2026-12-10
+1,hotels in Lahore under 30000,transformer,9,LHR-021,Crown Hotel,Lahore,0.712,2,rating 0.88 of scale,2026-12-10
+1,hotels in Lahore under 30000,transformer,10,LHR-080,Panoramic Hotel Lahore,Lahore,0.706,2,rating 0.88 of scale,2026-12-10
 1,hotels in Lahore under 30000,baseline,1,GPL-015,Royal Swiss Lahore,Lahore,0.741,2,rating 1.00 of scale,2026-12-10
-1,hotels in Lahore under 30000,baseline,2,LHR-021,Crown Hotel,Lahore,0.712,2,rating 0.88 of scale,2026-12-10
-1,hotels in Lahore under 30000,baseline,3,GPL-016,Four Points by Sheraton Lahore,Lahore,0.706,2,rating 0.92 of scale,2026-12-10
-1,hotels in Lahore under 30000,baseline,4,LHR-080,Panoramic Hotel Lahore,Lahore,0.706,2,rating 0.88 of scale,2026-12-10
-1,hotels in Lahore under 30000,baseline,5,LHR-066,Lawrence view Hotel,Lahore,0.704,2,rating 0.90 of scale,2026-12-10
-1,hotels in Lahore under 30000,baseline,6,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.698,2,rating 0.89 of scale,2026-12-10
-1,hotels in Lahore under 30000,baseline,7,LHR-082,Park View Hotel,Lahore,0.689,1,rating 0.82 of scale,2026-12-10
-1,hotels in Lahore under 30000,baseline,8,LHR-056,Hotel Tourist Inn Lahore,Lahore,0.687,1,rating 0.82 of scale,2026-12-10
-1,hotels in Lahore under 30000,baseline,9,LHR-016,Chancery,Lahore,0.671,1,rating 0.76 of scale,2026-12-10
-1,hotels in Lahore under 30000,baseline,10,LHR-018,City View Hotel,Lahore,0.669,1,rating 0.74 of scale,2026-12-10
+1,hotels in Lahore under 30000,baseline,2,LHRX-048,PTCL Guest House Lahore,Lahore,0.728,2,rating 0.94 of scale,2026-12-10
+1,hotels in Lahore under 30000,baseline,3,LHRY-018,Five Giants Homestay,Lahore,0.724,2,rating 0.98 of scale,2026-12-10
+1,hotels in Lahore under 30000,baseline,4,LHRX-058,Walton Guest Rooms,Lahore,0.724,2,rating 0.94 of scale,2026-12-10
+1,hotels in Lahore under 30000,baseline,5,LHR-001,12th Avenue,Lahore,0.72,2,rating 1.00 of scale,2026-12-10
+1,hotels in Lahore under 30000,baseline,6,LHR-053,Hotel Rose One Lahore,Lahore,0.718,2,rating 0.90 of scale,2026-12-10
+1,hotels in Lahore under 30000,baseline,7,LHR-021,Crown Hotel,Lahore,0.712,2,rating 0.88 of scale,2026-12-10
+1,hotels in Lahore under 30000,baseline,8,LHR-080,Panoramic Hotel Lahore,Lahore,0.706,2,rating 0.88 of scale,2026-12-10
+1,hotels in Lahore under 30000,baseline,9,GPL-016,Four Points by Sheraton Lahore,Lahore,0.706,2,rating 0.92 of scale,2026-12-10
+1,hotels in Lahore under 30000,baseline,10,LHR-066,Lawrence view Hotel,Lahore,0.704,2,rating 0.90 of scale,2026-12-10
 2,5 star hotel in Karachi,blend,1,KHI-384,Pearl Continental Hotel,Karachi,0.679,2,rating 0.90 of scale,2026-12-10
 2,5 star hotel in Karachi,blend,2,KHI-068,Avari Towers,Karachi,0.676,2,rating 0.94 of scale,2026-12-10
-2,5 star hotel in Karachi,blend,3,KHI-432,Ramada by Wyndham Karachi Creek,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
-2,5 star hotel in Karachi,blend,4,KHI-067,Avari Beach Luxury Hotel,Karachi,0.591,2,rating 0.90 of scale,2026-12-10
-2,5 star hotel in Karachi,blend,5,KHI-321,Mövenpick Hotel Karachi,Karachi,0.586,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,blend,3,KHI-035,Al Rahman Day & Night Hotel,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,blend,4,KHI-432,Ramada by Wyndham Karachi Creek,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,blend,5,KHI-535,بیچ لگژری ہوٹل,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,blend,6,KHI-121,Converge Rooftop Guesthouse,Karachi,0.634,2,rating 0.98 of scale,2026-12-10
+2,5 star hotel in Karachi,blend,7,KHI-465,Sea Shell Inn Hotel,Karachi,0.634,2,rating 1.00 of scale,2026-12-10
+2,5 star hotel in Karachi,blend,8,KHI-519,Welcome Guest House,Karachi,0.615,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,blend,9,KHI-499,Stayinn Rooms & Apartments,Karachi,0.61,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,blend,10,KHI-491,Sohni Resort,Karachi,0.61,2,rating 0.90 of scale,2026-12-10
 2,5 star hotel in Karachi,transformer,1,KHI-384,Pearl Continental Hotel,Karachi,0.644,2,rating 0.90 of scale,2026-12-10
-2,5 star hotel in Karachi,transformer,2,KHI-432,Ramada by Wyndham Karachi Creek,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
-2,5 star hotel in Karachi,transformer,3,KHI-068,Avari Towers,Karachi,0.618,2,rating 0.94 of scale,2026-12-10
-2,5 star hotel in Karachi,transformer,4,KHI-067,Avari Beach Luxury Hotel,Karachi,0.591,2,rating 0.90 of scale,2026-12-10
-2,5 star hotel in Karachi,transformer,5,KHI-321,Mövenpick Hotel Karachi,Karachi,0.586,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,transformer,2,KHI-035,Al Rahman Day & Night Hotel,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,transformer,3,KHI-535,بیچ لگژری ہوٹل,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,transformer,4,KHI-432,Ramada by Wyndham Karachi Creek,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,transformer,5,KHI-121,Converge Rooftop Guesthouse,Karachi,0.634,2,rating 0.98 of scale,2026-12-10
+2,5 star hotel in Karachi,transformer,6,KHI-465,Sea Shell Inn Hotel,Karachi,0.634,2,rating 1.00 of scale,2026-12-10
+2,5 star hotel in Karachi,transformer,7,KHI-068,Avari Towers,Karachi,0.618,2,rating 0.94 of scale,2026-12-10
+2,5 star hotel in Karachi,transformer,8,KHI-519,Welcome Guest House,Karachi,0.615,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,transformer,9,KHI-499,Stayinn Rooms & Apartments,Karachi,0.61,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,transformer,10,KHI-491,Sohni Resort,Karachi,0.61,2,rating 0.90 of scale,2026-12-10
 2,5 star hotel in Karachi,baseline,1,KHI-384,Pearl Continental Hotel,Karachi,0.732,2,rating 0.90 of scale,2026-12-10
 2,5 star hotel in Karachi,baseline,2,KHI-068,Avari Towers,Karachi,0.698,2,rating 0.94 of scale,2026-12-10
-2,5 star hotel in Karachi,baseline,3,KHI-432,Ramada by Wyndham Karachi Creek,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
-2,5 star hotel in Karachi,baseline,4,KHI-067,Avari Beach Luxury Hotel,Karachi,0.591,2,rating 0.90 of scale,2026-12-10
-2,5 star hotel in Karachi,baseline,5,KHI-321,Mövenpick Hotel Karachi,Karachi,0.586,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,baseline,3,KHI-035,Al Rahman Day & Night Hotel,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,baseline,4,KHI-432,Ramada by Wyndham Karachi Creek,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,baseline,5,KHI-535,بیچ لگژری ہوٹل,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,baseline,6,KHI-121,Converge Rooftop Guesthouse,Karachi,0.634,2,rating 0.98 of scale,2026-12-10
+2,5 star hotel in Karachi,baseline,7,KHI-465,Sea Shell Inn Hotel,Karachi,0.634,2,rating 1.00 of scale,2026-12-10
+2,5 star hotel in Karachi,baseline,8,KHI-519,Welcome Guest House,Karachi,0.615,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,baseline,9,KHI-499,Stayinn Rooms & Apartments,Karachi,0.61,2,rating 0.90 of scale,2026-12-10
+2,5 star hotel in Karachi,baseline,10,KHI-491,Sohni Resort,Karachi,0.61,2,rating 0.90 of scale,2026-12-10
 3,budget hotel in Bahawalpur,blend,1,GPB-011,Motel Paradise Inn Bahawalpur,Bahawalpur,0.89,2,rating 1.00 of scale,2026-12-10
 3,budget hotel in Bahawalpur,blend,2,GPB-010,Pak Continental Hotel Bahawalpur,Bahawalpur,0.81,1,rating 0.82 of scale,2026-12-10
 3,budget hotel in Bahawalpur,blend,3,GPB-006,5th Avenue Hotel Bahawalpur,Bahawalpur,0.785,2,rating 0.90 of scale,2026-12-10
@@ -76,64 +91,64 @@ query_no,query,variant,rank,hotel_id,hotel_name,city,score,grade,label_reason,da
 3,budget hotel in Bahawalpur,baseline,10,GPB-008,New Premier Hotel Bahawalpur,Bahawalpur,0.605,1,rating 0.80 of scale,2026-12-10
 4,hotel with good food in Lahore,blend,1,GPL-015,Royal Swiss Lahore,Lahore,0.755,2,rating 1.00 of scale,2026-12-10
 4,hotel with good food in Lahore,blend,2,GPL-016,Four Points by Sheraton Lahore,Lahore,0.747,2,rating 0.92 of scale,2026-12-10
-4,hotel with good food in Lahore,blend,3,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.661,2,rating 0.89 of scale,2026-12-10
-4,hotel with good food in Lahore,blend,4,LHR-011,Avari Hotel,Lahore,0.613,2,rating 0.96 of scale,2026-12-10
-4,hotel with good food in Lahore,blend,5,LHR-021,Crown Hotel,Lahore,0.611,2,rating 0.88 of scale,2026-12-10
-4,hotel with good food in Lahore,blend,6,LHR-066,Lawrence view Hotel,Lahore,0.61,2,rating 0.90 of scale,2026-12-10
-4,hotel with good food in Lahore,blend,7,LHR-080,Panoramic Hotel Lahore,Lahore,0.608,2,rating 0.88 of scale,2026-12-10
-4,hotel with good food in Lahore,blend,8,GPL-005,Ambassador Hotel Lahore,Lahore,0.6,1,rating 0.79 of scale,2026-12-10
-4,hotel with good food in Lahore,blend,9,LHR-070,Luxus Grand Hotel,Lahore,0.595,2,rating 0.88 of scale,2026-12-10
-4,hotel with good food in Lahore,blend,10,LHR-039,Heritage Luxury Suites,Lahore,0.594,2,rating 0.90 of scale,2026-12-10
+4,hotel with good food in Lahore,blend,3,LHR-078,New Pakeeza Hotel,Lahore,0.675,2,rating 1.00 of scale,2026-12-10
+4,hotel with good food in Lahore,blend,4,LHRY-026,Lahore Hostel Girls Branch Johar Town,Lahore,0.668,2,rating 0.98 of scale,2026-12-10
+4,hotel with good food in Lahore,blend,5,LHRX-010,Empire Boys Hostel,Lahore,0.661,2,rating 0.96 of scale,2026-12-10
+4,hotel with good food in Lahore,blend,6,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.661,2,rating 0.89 of scale,2026-12-10
+4,hotel with good food in Lahore,blend,7,LHRX-018,FFC Guest House Lahore,Lahore,0.647,2,rating 0.92 of scale,2026-12-10
+4,hotel with good food in Lahore,blend,8,LHRX-029,Iqbal Hostel,Lahore,0.647,2,rating 0.92 of scale,2026-12-10
+4,hotel with good food in Lahore,blend,9,LHRX-004,Army Aviation Mess,Lahore,0.64,2,rating 0.90 of scale,2026-12-10
+4,hotel with good food in Lahore,blend,10,LHR-068,Lotus Hotel and Cafe Zain,Lahore,0.64,2,rating 0.90 of scale,2026-12-10
 4,hotel with good food in Lahore,transformer,1,GPL-015,Royal Swiss Lahore,Lahore,0.767,2,rating 1.00 of scale,2026-12-10
 4,hotel with good food in Lahore,transformer,2,GPL-016,Four Points by Sheraton Lahore,Lahore,0.761,2,rating 0.92 of scale,2026-12-10
 4,hotel with good food in Lahore,transformer,3,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.68,2,rating 0.89 of scale,2026-12-10
-4,hotel with good food in Lahore,transformer,4,LHR-011,Avari Hotel,Lahore,0.613,2,rating 0.96 of scale,2026-12-10
-4,hotel with good food in Lahore,transformer,5,LHR-021,Crown Hotel,Lahore,0.611,2,rating 0.88 of scale,2026-12-10
-4,hotel with good food in Lahore,transformer,6,LHR-066,Lawrence view Hotel,Lahore,0.61,2,rating 0.90 of scale,2026-12-10
-4,hotel with good food in Lahore,transformer,7,LHR-080,Panoramic Hotel Lahore,Lahore,0.608,2,rating 0.88 of scale,2026-12-10
-4,hotel with good food in Lahore,transformer,8,GPL-005,Ambassador Hotel Lahore,Lahore,0.6,1,rating 0.79 of scale,2026-12-10
-4,hotel with good food in Lahore,transformer,9,LHR-070,Luxus Grand Hotel,Lahore,0.595,2,rating 0.88 of scale,2026-12-10
-4,hotel with good food in Lahore,transformer,10,LHR-039,Heritage Luxury Suites,Lahore,0.594,2,rating 0.90 of scale,2026-12-10
+4,hotel with good food in Lahore,transformer,4,LHR-078,New Pakeeza Hotel,Lahore,0.675,2,rating 1.00 of scale,2026-12-10
+4,hotel with good food in Lahore,transformer,5,LHRY-026,Lahore Hostel Girls Branch Johar Town,Lahore,0.668,2,rating 0.98 of scale,2026-12-10
+4,hotel with good food in Lahore,transformer,6,LHRX-010,Empire Boys Hostel,Lahore,0.661,2,rating 0.96 of scale,2026-12-10
+4,hotel with good food in Lahore,transformer,7,LHRX-018,FFC Guest House Lahore,Lahore,0.647,2,rating 0.92 of scale,2026-12-10
+4,hotel with good food in Lahore,transformer,8,LHRX-029,Iqbal Hostel,Lahore,0.647,2,rating 0.92 of scale,2026-12-10
+4,hotel with good food in Lahore,transformer,9,LHRX-004,Army Aviation Mess,Lahore,0.64,2,rating 0.90 of scale,2026-12-10
+4,hotel with good food in Lahore,transformer,10,LHR-068,Lotus Hotel and Cafe Zain,Lahore,0.64,2,rating 0.90 of scale,2026-12-10
 4,hotel with good food in Lahore,baseline,1,GPL-015,Royal Swiss Lahore,Lahore,0.733,2,rating 1.00 of scale,2026-12-10
 4,hotel with good food in Lahore,baseline,2,GPL-016,Four Points by Sheraton Lahore,Lahore,0.727,2,rating 0.92 of scale,2026-12-10
-4,hotel with good food in Lahore,baseline,3,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.654,2,rating 0.89 of scale,2026-12-10
-4,hotel with good food in Lahore,baseline,4,LHR-011,Avari Hotel,Lahore,0.613,2,rating 0.96 of scale,2026-12-10
-4,hotel with good food in Lahore,baseline,5,LHR-021,Crown Hotel,Lahore,0.611,2,rating 0.88 of scale,2026-12-10
-4,hotel with good food in Lahore,baseline,6,LHR-066,Lawrence view Hotel,Lahore,0.61,2,rating 0.90 of scale,2026-12-10
-4,hotel with good food in Lahore,baseline,7,LHR-080,Panoramic Hotel Lahore,Lahore,0.608,2,rating 0.88 of scale,2026-12-10
-4,hotel with good food in Lahore,baseline,8,GPL-005,Ambassador Hotel Lahore,Lahore,0.6,1,rating 0.79 of scale,2026-12-10
-4,hotel with good food in Lahore,baseline,9,LHR-070,Luxus Grand Hotel,Lahore,0.595,2,rating 0.88 of scale,2026-12-10
-4,hotel with good food in Lahore,baseline,10,LHR-039,Heritage Luxury Suites,Lahore,0.594,2,rating 0.90 of scale,2026-12-10
+4,hotel with good food in Lahore,baseline,3,LHR-078,New Pakeeza Hotel,Lahore,0.675,2,rating 1.00 of scale,2026-12-10
+4,hotel with good food in Lahore,baseline,4,LHRY-026,Lahore Hostel Girls Branch Johar Town,Lahore,0.668,2,rating 0.98 of scale,2026-12-10
+4,hotel with good food in Lahore,baseline,5,LHRX-010,Empire Boys Hostel,Lahore,0.661,2,rating 0.96 of scale,2026-12-10
+4,hotel with good food in Lahore,baseline,6,GPL-001,Luxus Grand Hotel Lahore,Lahore,0.654,2,rating 0.89 of scale,2026-12-10
+4,hotel with good food in Lahore,baseline,7,LHRX-018,FFC Guest House Lahore,Lahore,0.647,2,rating 0.92 of scale,2026-12-10
+4,hotel with good food in Lahore,baseline,8,LHRX-029,Iqbal Hostel,Lahore,0.647,2,rating 0.92 of scale,2026-12-10
+4,hotel with good food in Lahore,baseline,9,LHRX-004,Army Aviation Mess,Lahore,0.64,2,rating 0.90 of scale,2026-12-10
+4,hotel with good food in Lahore,baseline,10,LHR-068,Lotus Hotel and Cafe Zain,Lahore,0.64,2,rating 0.90 of scale,2026-12-10
 5,clean hotel in Islamabad,blend,1,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.705,2,rating 0.86 of scale,2026-12-10
 5,clean hotel in Islamabad,blend,2,GIS-007,Islamabad Marriott Hotel,Islamabad,0.704,2,rating 0.91 of scale,2026-12-10
-5,clean hotel in Islamabad,blend,3,GIS-006,Islamabad Regalia Hotel,Islamabad,0.674,1,rating 0.84 of scale,2026-12-10
-5,clean hotel in Islamabad,blend,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.614,1,rating 0.83 of scale,2026-12-10
-5,clean hotel in Islamabad,blend,5,GIS-008,Envoy Continental Hotel,Islamabad,0.59,1,rating 0.76 of scale,2026-12-10
-5,clean hotel in Islamabad,blend,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,blend,7,ISB-196,New Days Inn,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,blend,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,blend,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,blend,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
+5,clean hotel in Islamabad,blend,3,ISB-003,Al Feroz Hotel,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,blend,4,ISB-173,Maidi Backpacker,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,blend,5,ISB-131,Hotel Move n Pick,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,blend,6,ISB-076,Eman's Girls Hostel,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,blend,7,ISB-065,Coyote Den Travellers Hostel,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,blend,8,ISB-177,Marina Residency,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,blend,9,ISB-049,CHASNUPP hostel,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,blend,10,ISB-149,Islamabad Inn,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
 5,clean hotel in Islamabad,transformer,1,GIS-007,Islamabad Marriott Hotel,Islamabad,0.716,2,rating 0.91 of scale,2026-12-10
 5,clean hotel in Islamabad,transformer,2,GIS-006,Islamabad Regalia Hotel,Islamabad,0.7,1,rating 0.84 of scale,2026-12-10
 5,clean hotel in Islamabad,transformer,3,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.696,2,rating 0.86 of scale,2026-12-10
-5,clean hotel in Islamabad,transformer,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.614,1,rating 0.83 of scale,2026-12-10
-5,clean hotel in Islamabad,transformer,5,GIS-008,Envoy Continental Hotel,Islamabad,0.59,1,rating 0.76 of scale,2026-12-10
-5,clean hotel in Islamabad,transformer,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,transformer,7,ISB-196,New Days Inn,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,transformer,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,transformer,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,transformer,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
+5,clean hotel in Islamabad,transformer,4,ISB-003,Al Feroz Hotel,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,transformer,5,ISB-173,Maidi Backpacker,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,transformer,6,ISB-076,Eman's Girls Hostel,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,transformer,7,ISB-065,Coyote Den Travellers Hostel,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,transformer,8,ISB-177,Marina Residency,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,transformer,9,ISB-131,Hotel Move n Pick,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,transformer,10,ISB-149,Islamabad Inn,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
 5,clean hotel in Islamabad,baseline,1,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.716,2,rating 0.86 of scale,2026-12-10
 5,clean hotel in Islamabad,baseline,2,GIS-007,Islamabad Marriott Hotel,Islamabad,0.686,2,rating 0.91 of scale,2026-12-10
 5,clean hotel in Islamabad,baseline,3,GIS-006,Islamabad Regalia Hotel,Islamabad,0.68,1,rating 0.84 of scale,2026-12-10
-5,clean hotel in Islamabad,baseline,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.614,1,rating 0.83 of scale,2026-12-10
-5,clean hotel in Islamabad,baseline,5,GIS-008,Envoy Continental Hotel,Islamabad,0.59,1,rating 0.76 of scale,2026-12-10
-5,clean hotel in Islamabad,baseline,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,baseline,7,ISB-196,New Days Inn,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,baseline,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,baseline,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
-5,clean hotel in Islamabad,baseline,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,below quality threshold / no data,2026-12-10
+5,clean hotel in Islamabad,baseline,4,ISB-003,Al Feroz Hotel,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,baseline,5,ISB-173,Maidi Backpacker,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,baseline,6,ISB-076,Eman's Girls Hostel,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,baseline,7,ISB-065,Coyote Den Travellers Hostel,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,baseline,8,ISB-177,Marina Residency,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,baseline,9,ISB-131,Hotel Move n Pick,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
+5,clean hotel in Islamabad,baseline,10,ISB-149,Islamabad Inn,Islamabad,0.675,2,rating 1.00 of scale,2026-12-10
 6,hotel in Murree,blend,1,GMR-001,Pearl Continental Hotel Bhurban,Murree,0.719,2,rating 1.00 of scale,2026-12-10
 6,hotel in Murree,blend,2,GMR-013,Lockwood Hotel Murree,Murree,0.663,2,rating 0.87 of scale,2026-12-10
 6,hotel in Murree,blend,3,MUR-014,Rest-Inn Guest House,Murree,0.661,2,rating 0.96 of scale,2026-12-10
@@ -165,35 +180,35 @@ query_no,query,variant,rank,hotel_id,hotel_name,city,score,grade,label_reason,da
 6,hotel in Murree,baseline,9,MUR-013,Reina Boutique Hotel,Murree,0.605,1,rating 0.80 of scale,2026-12-10
 6,hotel in Murree,baseline,10,MUR-009,Lala Zar,Murree,0.591,1,rating 0.76 of scale,2026-12-10
 7,luxury hotel in Islamabad under 60000,blend,1,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.76,2,rating 0.86 of scale,2026-12-10
-7,luxury hotel in Islamabad under 60000,blend,2,GIS-006,Islamabad Regalia Hotel,Islamabad,0.753,1,rating 0.84 of scale,2026-12-10
-7,luxury hotel in Islamabad under 60000,blend,3,GIS-007,Islamabad Marriott Hotel,Islamabad,0.717,2,rating 0.91 of scale,2026-12-10
-7,luxury hotel in Islamabad under 60000,blend,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.639,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,blend,5,GIS-008,Envoy Continental Hotel,Islamabad,0.565,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,blend,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,blend,7,ISB-196,New Days Inn,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,blend,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,blend,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,blend,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
+7,luxury hotel in Islamabad under 60000,blend,2,ISB-152,Jan's Palace,Islamabad,0.756,2,rating 1.00 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,blend,3,GIS-006,Islamabad Regalia Hotel,Islamabad,0.753,1,rating 0.84 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,blend,4,ISB-190,Naval Guest House,Islamabad,0.74,2,rating 0.94 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,blend,5,ISB-105,Hayat Grand Guest House,Islamabad,0.732,2,rating 0.94 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,blend,6,ISB-087,Fusion Lodge 3 Star Hotel,Islamabad,0.731,2,rating 0.94 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,blend,7,ISB-209,Pakistan Youth Hostel,Islamabad,0.725,2,rating 0.86 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,blend,8,ISB-167,Le Royal Guest House,Islamabad,0.719,2,rating 0.88 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,blend,9,GIS-007,Islamabad Marriott Hotel,Islamabad,0.717,2,rating 0.91 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,blend,10,GIS-011,The Gateway Islamabad,Islamabad,0.712,2,rating 0.86 of scale,2026-12-10
 7,luxury hotel in Islamabad under 60000,transformer,1,GIS-006,Islamabad Regalia Hotel,Islamabad,0.781,1,rating 0.84 of scale,2026-12-10
-7,luxury hotel in Islamabad under 60000,transformer,2,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.75,2,rating 0.86 of scale,2026-12-10
-7,luxury hotel in Islamabad under 60000,transformer,3,GIS-007,Islamabad Marriott Hotel,Islamabad,0.73,2,rating 0.91 of scale,2026-12-10
-7,luxury hotel in Islamabad under 60000,transformer,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.639,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,transformer,5,GIS-008,Envoy Continental Hotel,Islamabad,0.565,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,transformer,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,transformer,7,ISB-196,New Days Inn,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,transformer,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,transformer,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,transformer,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
+7,luxury hotel in Islamabad under 60000,transformer,2,ISB-152,Jan's Palace,Islamabad,0.756,2,rating 1.00 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,transformer,3,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.75,2,rating 0.86 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,transformer,4,ISB-190,Naval Guest House,Islamabad,0.74,2,rating 0.94 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,transformer,5,ISB-105,Hayat Grand Guest House,Islamabad,0.732,2,rating 0.94 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,transformer,6,ISB-087,Fusion Lodge 3 Star Hotel,Islamabad,0.731,2,rating 0.94 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,transformer,7,GIS-007,Islamabad Marriott Hotel,Islamabad,0.73,2,rating 0.91 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,transformer,8,ISB-209,Pakistan Youth Hostel,Islamabad,0.725,2,rating 0.86 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,transformer,9,ISB-167,Le Royal Guest House,Islamabad,0.719,2,rating 0.88 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,transformer,10,GIS-011,The Gateway Islamabad,Islamabad,0.712,2,rating 0.86 of scale,2026-12-10
 7,luxury hotel in Islamabad under 60000,baseline,1,GIS-005,Hotel Islamabad Premiere Inn,Islamabad,0.771,2,rating 0.86 of scale,2026-12-10
 7,luxury hotel in Islamabad under 60000,baseline,2,GIS-006,Islamabad Regalia Hotel,Islamabad,0.759,1,rating 0.84 of scale,2026-12-10
-7,luxury hotel in Islamabad under 60000,baseline,3,GIS-007,Islamabad Marriott Hotel,Islamabad,0.697,2,rating 0.91 of scale,2026-12-10
-7,luxury hotel in Islamabad under 60000,baseline,4,GIS-001,Best Western Premier Islamabad,Islamabad,0.639,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,baseline,5,GIS-008,Envoy Continental Hotel,Islamabad,0.565,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,baseline,6,ISB-197,New Heavens Boys Hostel,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,baseline,7,ISB-196,New Days Inn,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,baseline,8,ISB-195,New Cape Grace Guest House,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,baseline,9,ISB-194,Nescom G-11 Guesthouse,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
-7,luxury hotel in Islamabad under 60000,baseline,10,ISB-193,near Nescom G-11 Resthouse,Islamabad,0.5,0,budget unverifiable (no price data),2026-12-10
+7,luxury hotel in Islamabad under 60000,baseline,3,ISB-152,Jan's Palace,Islamabad,0.756,2,rating 1.00 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,baseline,4,ISB-190,Naval Guest House,Islamabad,0.74,2,rating 0.94 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,baseline,5,ISB-105,Hayat Grand Guest House,Islamabad,0.732,2,rating 0.94 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,baseline,6,ISB-087,Fusion Lodge 3 Star Hotel,Islamabad,0.731,2,rating 0.94 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,baseline,7,ISB-209,Pakistan Youth Hostel,Islamabad,0.725,2,rating 0.86 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,baseline,8,ISB-167,Le Royal Guest House,Islamabad,0.719,2,rating 0.88 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,baseline,9,GIS-011,The Gateway Islamabad,Islamabad,0.712,2,rating 0.86 of scale,2026-12-10
+7,luxury hotel in Islamabad under 60000,baseline,10,ISB-017,Avari Xpress,Islamabad,0.703,2,rating 0.92 of scale,2026-12-10
 8,hotel in Peshawar,blend,1,PEW-072,Zaver Pearl Continental Hotel,Peshawar,0.728,1,rating 0.84 of scale,2026-12-10
 8,hotel in Peshawar,blend,2,PEW-057,Serena Hotel Peshawar,Peshawar,0.684,2,rating 0.86 of scale,2026-12-10
 8,hotel in Peshawar,blend,3,PEW-011,Blue Palace,Peshawar,0.662,2,rating 1.00 of scale,2026-12-10
@@ -258,32 +273,32 @@ query_no,query,variant,rank,hotel_id,hotel_name,city,score,grade,label_reason,da
 10,hotel with good staff in Karachi,blend,2,KHI-068,Avari Towers,Karachi,0.705,2,rating 0.94 of scale,2026-12-10
 10,hotel with good staff in Karachi,blend,3,KHI-294,Marriott Hotel,Karachi,0.684,2,rating 0.88 of scale,2026-12-10
 10,hotel with good staff in Karachi,blend,4,KHI-432,Ramada by Wyndham Karachi Creek,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
-10,hotel with good staff in Karachi,blend,5,KHI-434,Ramada Creek Inn,Karachi,0.612,1,rating 0.82 of scale,2026-12-10
-10,hotel with good staff in Karachi,blend,6,KHI-433,Ramada Plaza by Wyndham Karachi Airport,Karachi,0.598,1,rating 0.78 of scale,2026-12-10
-10,hotel with good staff in Karachi,blend,7,KHI-067,Avari Beach Luxury Hotel,Karachi,0.591,2,rating 0.90 of scale,2026-12-10
-10,hotel with good staff in Karachi,blend,8,KHI-207,Hotel Al Harmain Tower,Karachi,0.591,1,rating 0.76 of scale,2026-12-10
-10,hotel with good staff in Karachi,blend,9,KHI-220,Hotel Excelsior,Karachi,0.588,2,rating 0.86 of scale,2026-12-10
-10,hotel with good staff in Karachi,blend,10,KHI-321,Mövenpick Hotel Karachi,Karachi,0.586,2,rating 0.90 of scale,2026-12-10
+10,hotel with good staff in Karachi,blend,5,KHI-035,Al Rahman Day & Night Hotel,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+10,hotel with good staff in Karachi,blend,6,KHI-535,بیچ لگژری ہوٹل,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+10,hotel with good staff in Karachi,blend,7,KHI-465,Sea Shell Inn Hotel,Karachi,0.634,2,rating 1.00 of scale,2026-12-10
+10,hotel with good staff in Karachi,blend,8,KHI-121,Converge Rooftop Guesthouse,Karachi,0.634,2,rating 0.98 of scale,2026-12-10
+10,hotel with good staff in Karachi,blend,9,KHI-238,Hum Karachi Hotel,Karachi,0.633,2,rating 0.88 of scale,2026-12-10
+10,hotel with good staff in Karachi,blend,10,KHI-292,Mariners Base Guest House,Karachi,0.633,2,rating 0.88 of scale,2026-12-10
 10,hotel with good staff in Karachi,transformer,1,KHI-384,Pearl Continental Hotel,Karachi,0.679,2,rating 0.90 of scale,2026-12-10
 10,hotel with good staff in Karachi,transformer,2,KHI-068,Avari Towers,Karachi,0.655,2,rating 0.94 of scale,2026-12-10
 10,hotel with good staff in Karachi,transformer,3,KHI-294,Marriott Hotel,Karachi,0.648,2,rating 0.88 of scale,2026-12-10
 10,hotel with good staff in Karachi,transformer,4,KHI-432,Ramada by Wyndham Karachi Creek,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
-10,hotel with good staff in Karachi,transformer,5,KHI-434,Ramada Creek Inn,Karachi,0.612,1,rating 0.82 of scale,2026-12-10
-10,hotel with good staff in Karachi,transformer,6,KHI-433,Ramada Plaza by Wyndham Karachi Airport,Karachi,0.598,1,rating 0.78 of scale,2026-12-10
-10,hotel with good staff in Karachi,transformer,7,KHI-067,Avari Beach Luxury Hotel,Karachi,0.591,2,rating 0.90 of scale,2026-12-10
-10,hotel with good staff in Karachi,transformer,8,KHI-207,Hotel Al Harmain Tower,Karachi,0.591,1,rating 0.76 of scale,2026-12-10
-10,hotel with good staff in Karachi,transformer,9,KHI-220,Hotel Excelsior,Karachi,0.588,2,rating 0.86 of scale,2026-12-10
-10,hotel with good staff in Karachi,transformer,10,KHI-321,Mövenpick Hotel Karachi,Karachi,0.586,2,rating 0.90 of scale,2026-12-10
+10,hotel with good staff in Karachi,transformer,5,KHI-035,Al Rahman Day & Night Hotel,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+10,hotel with good staff in Karachi,transformer,6,KHI-535,بیچ لگژری ہوٹل,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+10,hotel with good staff in Karachi,transformer,7,KHI-465,Sea Shell Inn Hotel,Karachi,0.634,2,rating 1.00 of scale,2026-12-10
+10,hotel with good staff in Karachi,transformer,8,KHI-121,Converge Rooftop Guesthouse,Karachi,0.634,2,rating 0.98 of scale,2026-12-10
+10,hotel with good staff in Karachi,transformer,9,KHI-238,Hum Karachi Hotel,Karachi,0.633,2,rating 0.88 of scale,2026-12-10
+10,hotel with good staff in Karachi,transformer,10,KHI-292,Mariners Base Guest House,Karachi,0.633,2,rating 0.88 of scale,2026-12-10
 10,hotel with good staff in Karachi,baseline,1,KHI-384,Pearl Continental Hotel,Karachi,0.759,2,rating 0.90 of scale,2026-12-10
 10,hotel with good staff in Karachi,baseline,2,KHI-294,Marriott Hotel,Karachi,0.739,2,rating 0.88 of scale,2026-12-10
 10,hotel with good staff in Karachi,baseline,3,KHI-068,Avari Towers,Karachi,0.725,2,rating 0.94 of scale,2026-12-10
 10,hotel with good staff in Karachi,baseline,4,KHI-432,Ramada by Wyndham Karachi Creek,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
-10,hotel with good staff in Karachi,baseline,5,KHI-434,Ramada Creek Inn,Karachi,0.612,1,rating 0.82 of scale,2026-12-10
-10,hotel with good staff in Karachi,baseline,6,KHI-433,Ramada Plaza by Wyndham Karachi Airport,Karachi,0.598,1,rating 0.78 of scale,2026-12-10
-10,hotel with good staff in Karachi,baseline,7,KHI-067,Avari Beach Luxury Hotel,Karachi,0.591,2,rating 0.90 of scale,2026-12-10
-10,hotel with good staff in Karachi,baseline,8,KHI-207,Hotel Al Harmain Tower,Karachi,0.591,1,rating 0.76 of scale,2026-12-10
-10,hotel with good staff in Karachi,baseline,9,KHI-220,Hotel Excelsior,Karachi,0.588,2,rating 0.86 of scale,2026-12-10
-10,hotel with good staff in Karachi,baseline,10,KHI-321,Mövenpick Hotel Karachi,Karachi,0.586,2,rating 0.90 of scale,2026-12-10
+10,hotel with good staff in Karachi,baseline,5,KHI-035,Al Rahman Day & Night Hotel,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+10,hotel with good staff in Karachi,baseline,6,KHI-535,بیچ لگژری ہوٹل,Karachi,0.64,2,rating 0.90 of scale,2026-12-10
+10,hotel with good staff in Karachi,baseline,7,KHI-465,Sea Shell Inn Hotel,Karachi,0.634,2,rating 1.00 of scale,2026-12-10
+10,hotel with good staff in Karachi,baseline,8,KHI-121,Converge Rooftop Guesthouse,Karachi,0.634,2,rating 0.98 of scale,2026-12-10
+10,hotel with good staff in Karachi,baseline,9,KHI-238,Hum Karachi Hotel,Karachi,0.633,2,rating 0.88 of scale,2026-12-10
+10,hotel with good staff in Karachi,baseline,10,KHI-292,Mariners Base Guest House,Karachi,0.633,2,rating 0.88 of scale,2026-12-10
 11,cheap hotel in Faisalabad,blend,1,GFD-008,Sandal Bar Hotel,Faisalabad,0.788,2,rating 0.96 of scale,2026-12-10
 11,cheap hotel in Faisalabad,blend,2,FSD-026,Fatima Girls Hostel,Faisalabad,0.675,2,rating 1.00 of scale,2026-12-10
 11,cheap hotel in Faisalabad,blend,3,GFD-002,Avari Xpress Faisalabad,Faisalabad,0.666,2,rating 0.88 of scale,2026-12-10
@@ -316,31 +331,31 @@ query_no,query,variant,rank,hotel_id,hotel_name,city,score,grade,label_reason,da
 11,cheap hotel in Faisalabad,baseline,10,FSD-021,Doctors Hostel FIC,Faisalabad,0.612,1,rating 0.82 of scale,2026-12-10
 12,hotel in Rawalpindi under 20000,blend,1,GRW-010,Hotel Al Baddar,Rawalpindi,0.859,2,rating 1.00 of scale,2026-12-10
 12,hotel in Rawalpindi under 20000,blend,2,GRW-001,Royalton Hotel Rawalpindi,Rawalpindi,0.741,1,rating 0.84 of scale,2026-12-10
-12,hotel in Rawalpindi under 20000,blend,3,GRW-007,Flashman Hotel,Rawalpindi,0.595,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,blend,4,GRW-002,The Shalimar Grand Hotel Rawalpindi,Rawalpindi,0.569,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,blend,5,RWP-005,ABC,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,blend,6,RWP-006,Abu Mamu Home,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,blend,7,RWP-007,Airmen Mess Nur Khan,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,blend,8,RWP-004,A-Paragon Girls Hostel(2)Gulberg greens campus,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,blend,9,RWP-001,2 St 14 Sec G,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,blend,10,RWP-002,22 No,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
+12,hotel in Rawalpindi under 20000,blend,3,GRW-005,Bambino Hotel,Rawalpindi,0.711,2,rating 0.88 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,blend,4,GRW-009,Hotel Sky Inn,Rawalpindi,0.691,1,rating 0.82 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,blend,5,GRW-011,Marhaba Hotel,Rawalpindi,0.687,1,rating 0.80 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,blend,6,RWP-030,CITY INN HOTEL,Rawalpindi,0.675,1,rating 0.78 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,blend,7,RWP-127,Heaven Girls Hostel (Gulberg Green),Rawalpindi,0.675,0,budget unverifiable (no price data),2026-12-10
+12,hotel in Rawalpindi under 20000,blend,8,RWP-104,Rumi II,Rawalpindi,0.668,0,budget unverifiable (no price data),2026-12-10
+12,hotel in Rawalpindi under 20000,blend,9,RWP-086,Noor Lodge,Rawalpindi,0.659,1,rating 0.80 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,blend,10,RWP-103,Rumi I,Rawalpindi,0.654,0,budget unverifiable (no price data),2026-12-10
 12,hotel in Rawalpindi under 20000,transformer,1,GRW-010,Hotel Al Baddar,Rawalpindi,0.872,2,rating 1.00 of scale,2026-12-10
 12,hotel in Rawalpindi under 20000,transformer,2,GRW-001,Royalton Hotel Rawalpindi,Rawalpindi,0.721,1,rating 0.84 of scale,2026-12-10
-12,hotel in Rawalpindi under 20000,transformer,3,GRW-007,Flashman Hotel,Rawalpindi,0.595,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,transformer,4,GRW-002,The Shalimar Grand Hotel Rawalpindi,Rawalpindi,0.569,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,transformer,5,RWP-005,ABC,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,transformer,6,RWP-006,Abu Mamu Home,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,transformer,7,RWP-007,Airmen Mess Nur Khan,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,transformer,8,RWP-004,A-Paragon Girls Hostel(2)Gulberg greens campus,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,transformer,9,RWP-001,2 St 14 Sec G,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,transformer,10,RWP-002,22 No,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
+12,hotel in Rawalpindi under 20000,transformer,3,GRW-005,Bambino Hotel,Rawalpindi,0.711,2,rating 0.88 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,transformer,4,GRW-009,Hotel Sky Inn,Rawalpindi,0.691,1,rating 0.82 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,transformer,5,GRW-011,Marhaba Hotel,Rawalpindi,0.687,1,rating 0.80 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,transformer,6,RWP-030,CITY INN HOTEL,Rawalpindi,0.675,1,rating 0.78 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,transformer,7,RWP-127,Heaven Girls Hostel (Gulberg Green),Rawalpindi,0.675,0,budget unverifiable (no price data),2026-12-10
+12,hotel in Rawalpindi under 20000,transformer,8,RWP-104,Rumi II,Rawalpindi,0.668,0,budget unverifiable (no price data),2026-12-10
+12,hotel in Rawalpindi under 20000,transformer,9,RWP-086,Noor Lodge,Rawalpindi,0.659,1,rating 0.80 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,transformer,10,RWP-103,Rumi I,Rawalpindi,0.654,0,budget unverifiable (no price data),2026-12-10
 12,hotel in Rawalpindi under 20000,baseline,1,GRW-010,Hotel Al Baddar,Rawalpindi,0.846,2,rating 1.00 of scale,2026-12-10
 12,hotel in Rawalpindi under 20000,baseline,2,GRW-001,Royalton Hotel Rawalpindi,Rawalpindi,0.771,1,rating 0.84 of scale,2026-12-10
-12,hotel in Rawalpindi under 20000,baseline,3,GRW-007,Flashman Hotel,Rawalpindi,0.595,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,baseline,4,GRW-002,The Shalimar Grand Hotel Rawalpindi,Rawalpindi,0.569,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,baseline,5,RWP-005,ABC,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,baseline,6,RWP-006,Abu Mamu Home,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,baseline,7,RWP-007,Airmen Mess Nur Khan,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,baseline,8,RWP-004,A-Paragon Girls Hostel(2)Gulberg greens campus,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,baseline,9,RWP-001,2 St 14 Sec G,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
-12,hotel in Rawalpindi under 20000,baseline,10,RWP-002,22 No,Rawalpindi,0.5,0,budget unverifiable (no price data),2026-12-10
+12,hotel in Rawalpindi under 20000,baseline,3,GRW-005,Bambino Hotel,Rawalpindi,0.711,2,rating 0.88 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,baseline,4,GRW-009,Hotel Sky Inn,Rawalpindi,0.691,1,rating 0.82 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,baseline,5,GRW-011,Marhaba Hotel,Rawalpindi,0.687,1,rating 0.80 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,baseline,6,RWP-030,CITY INN HOTEL,Rawalpindi,0.675,1,rating 0.78 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,baseline,7,RWP-127,Heaven Girls Hostel (Gulberg Green),Rawalpindi,0.675,0,budget unverifiable (no price data),2026-12-10
+12,hotel in Rawalpindi under 20000,baseline,8,RWP-104,Rumi II,Rawalpindi,0.668,0,budget unverifiable (no price data),2026-12-10
+12,hotel in Rawalpindi under 20000,baseline,9,RWP-086,Noor Lodge,Rawalpindi,0.659,1,rating 0.80 of scale,2026-12-10
+12,hotel in Rawalpindi under 20000,baseline,10,RWP-103,Rumi I,Rawalpindi,0.654,0,budget unverifiable (no price data),2026-12-10

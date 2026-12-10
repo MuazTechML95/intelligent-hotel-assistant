@@ -1,0 +1,69 @@
+hotel_id,hotel_name,city,overall_rating,rating_scale,total_review_count,source_platform,source_url,date_collected,verification_status,price_pkr_snapshot,price_source,notes
+KHI-278,Lund Tea Hotel,Karachi,,,,,,2026-12-10,manual_research,,,Confirmed hotel at 3 Jamshed Road; no public rating found
+KHI-279,M Ayaz chaply kabab,Karachi,,,,,,2026-12-10,manual_research,,,"Kebab restaurant, not a stay hotel; skipped"
+KHI-280,M.H Center,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed guest house at BS-1, Federal B Area Block 13 Gulberg Town; no public rating found"
+KHI-281,Ma Sha Allah Gulshan Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel, Block 5 Gulshan-e-Iqbal; no public rating found"
+KHI-282,Madani Lajpal lashari hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Madani Hotel found is a BBQ restaurant, not a stay hotel; skipped"
+KHI-283,Madina Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel at Plot 172, C Area Qayyumabad; no public rating found"
+KHI-284,Makkah Classic,Karachi,,,,,,2026-12-10,manual_research,,,Confirmed motel on Shaheed-e-Millat Road; no public rating found
+KHI-285,Makkah Hotel And Restaurant,Karachi,,,,,,2026-12-10,manual_research,,,"Listed as accommodation on Ghosia Road; the Al Makkah Hotel Saddar (4.7-4.8) is a different hotel, do not attribute; no rating found"
+KHI-286,Malang Hotel,Karachi,,,,,,2026-12-10,manual_research,,,Korangi listing is a restaurant/dhaba; no confirmed stay-hotel rating found
+KHI-287,Malik Ghalib Hussain S/O Malik Talib Hussain,Karachi,,,,,,2026-12-10,manual_research,,,"A person's name, not a hotel; skipped"
+KHI-288,Mama peshawari hotel (Javed khan),Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel, FB Area Block 12; no public rating found"
+KHI-289,Mamu Halwa Puri,Karachi,,,,,,2026-12-10,manual_research,,,"Food (halwa puri) eatery, not a stay hotel; skipped"
+KHI-290,Marhaba sheermaal house,Karachi,,,,,,2026-12-10,manual_research,,,"Bakery, not a stay hotel; skipped"
+KHI-291,Mariam's Hostel,Karachi,,,,,,2026-12-10,manual_research,,,"Student hostel, no public rating for this listing (Plot R 29, Defence View Phase 1); Staezy 4.7 rating is for a different plot (Plot A 19 A, Phase 2), do not attribute"
+KHI-292,Mariners Base Apartments,Karachi,4.4,5,9,Tripadvisor,https://www.tripadvisor.co.nz/ShowUserReviews-g295414-d8869736-r464434246-Mariners_Base_Apartments-Karachi_Sindh_Province.html,2026-12-10,manual_research,,,"Tripadvisor lists as Mariners Base Apartments (input name: Mariners Base Guest House); 7 Excellent, 1 Very good, 1 Terrible; no price found"
+KHI-295,Marwat Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel, Sector 15A/1 Gulzar-e-Hijri Scheme 33; no public rating found"
+KHI-296,Maryam palace,Karachi,,,,,,2026-12-10,manual_research,,,Name suggests banquet/marriage-hall use; not confirmed as a stay hotel; no public rating found
+KHI-297,Masha Allah Muhammad Asif hotel Main Road Labour Square S.I.T.E,Karachi,,,,,,2026-12-10,manual_research,,,No matching listing found in search
+KHI-298,Masha Allah Quetta Hotel,Karachi,,,,,,2026-12-10,manual_research,,,Maps.me lists 2.5 with no review count (too thin); other listings are cafes/restaurants elsewhere; no verifiable Google rating
+KHI-299,MashabAllah Nana,Karachi,,,,,,2026-12-10,manual_research,,,"No matching listing found; likely a small food eatery, not confirmed as a stay hotel"
+KHI-300,MashAllah Hotel,Karachi,,,,,,2026-12-10,manual_research,,,Listed in Garden West Area; reviews mention food/sadqa packages (eatery); no rating value found
+KHI-301,Maymar Guest House,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed guest house at 2nd Lane, Gulshan-e-Maymar; no public rating found"
+KHI-302,Maymar Staff Hostel,Karachi,,,,,,2026-12-10,manual_research,,,"Residential staff hostel at Quaid Avenue, Sector ZA Gulshan-e-Maymar; reviews exist on worldorgs but no numeric rating shown; flats advertised for sale"
+KHI-303,MB Hotel,Karachi,,,,,,2026-12-10,manual_research,,,Listed as hotel on Shah Muhammad Road; no public rating found
+KHI-304,Mehran banquet,Karachi,,,,,,2026-12-10,manual_research,,,"Banquet hall, not a stay hotel; skipped"
+KHI-305,Mehran Guest-House,Karachi,,,,,,2026-12-10,manual_research,,,"Hotel Mehran (Shahrah-e-Faisal, 4.1 Google, 8697 reviews) is a different property/address; no rating found for this Fatima Jinnah Road guest house listing"
+KHI-307,memories of hotel,Karachi,,,,,,2026-12-10,manual_research,,,Confirmed hotel at Artillery Maidan; no public rating found
+KHI-308,MJM,Karachi,,,,,,2026-12-10,manual_research,,,"No matching listing found; name appears to be a map abbreviation, not a verifiable hotel name"
+KHI-309,MMP Guest House,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed guest house at 31st Street, Khayaban-e-Seher, DHA Phase 6; no public rating found"
+KHI-310,MNBV,Karachi,,,,,,2026-12-10,manual_research,,,"No matching listing found; name appears to be a map abbreviation, not a verifiable hotel name"
+KHI-311,Model coloney karachi,Karachi,,,,,,2026-12-10,manual_research,,,"A neighbourhood (Model Colony), not a hotel; skipped"
+KHI-312,Monnoo House,Karachi,,,,,,2026-12-10,manual_research,,,"Guest house, Darul Aman Street 1; no public rating found"
+KHI-313,Motel Inn,Karachi,,,,BestHotel.net,https://besthotel.net/hotel/motelinn,2026-12-10,manual_research,6639,BestHotel.net,"Only 10-point ratings found (trivago 8.1/10, Priceline 7.6/10) - rejected per 0-5 rule; rooms from PKR 6639 per night; address SS 9 Khayaban-e-Jami, DHA confirmed"
+KHI-314,Muhammad Arif House,Karachi,,,,,,2026-12-10,manual_research,,,"Private residence, not a stay hotel; skipped"
+KHI-315,Mujahid Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel, Akhtar Colony Sector B; the 3.80 (12 reviews) found is Mujahid Hotel Resturent in Haripur, a different place, do not attribute; no rating found"
+KHI-316,Munawar Niazi,Karachi,,,,,,2026-12-10,manual_research,,,"Private residence, not a stay hotel; skipped"
+KHI-317,Murtaza Villa,Karachi,,,,,,2026-12-10,manual_research,,,"Private residence (villa), not a stay hotel; skipped"
+KHI-318,Musa khan manzal,Karachi,,,,,,2026-12-10,manual_research,,,"Private residence, not a stay hotel; skipped"
+KHI-319,Muslim Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel, Badshahi Rd, Dhobi Ghat Usmanabad; The Muslim Guest House Clifton (9.7/10) is a different property and 10-point scale anyway; no rating found"
+KHI-320,My Home,Karachi,,,,,,2026-12-10,manual_research,,,"Private residence, not a stay hotel; skipped"
+KHI-322,Nadeem Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Restaurant/eatery on Moinabad Rd (Wanderlog 3.9, 447 reviews is for the eatery), not a stay hotel; skipped"
+KHI-323,Nadeem Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"BookQayam lists Nadeem Hotel Karachi 3.7 (178 reviews) with no address, cannot confirm as the Khokhrapar Dak khana Road listing; no Google rating found"
+KHI-324,Nagar Educational complex,Karachi,,,,,,2026-12-10,manual_research,,,"School/educational complex, not a stay hotel; skipped"
+KHI-325,Nan Shop,Karachi,,,,,,2026-12-10,manual_research,,,"Naan bakery, not a stay hotel; skipped"
+KHI-326,Nan Shop,Karachi,,,,,,2026-12-10,manual_research,,,"Naan bakery, not a stay hotel; skipped"
+KHI-327,Nan Shop,Karachi,,,,,,2026-12-10,manual_research,,,"Naan bakery, not a stay hotel; skipped"
+KHI-328,Nan Shop,Karachi,,,,,,2026-12-10,manual_research,,,"Naan bakery, not a stay hotel; skipped"
+KHI-329,Nan Shop,Karachi,,,,,,2026-12-10,manual_research,,,"Naan bakery, not a stay hotel; skipped"
+KHI-330,Nani House,Karachi,,,,,,2026-12-10,manual_research,,,"Guest house/private house, Korangi No.2.5 Road (L 245); no public rating found"
+KHI-331,National Highway Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel on National Highway (N5, Malir); no public rating found"
+KHI-332,Naveed boys Hostel,Karachi,4.0,5,73,Staezy,https://www.staezy.pk/hostel/naveed-boys-hostel,2026-12-10,manual_research,,,"Staezy (Google data) 4.0 rated based on 73 reviews; top-rated.online lists 4.10 (75 reviews); monthly rent PKR 42,500-55,000 per month, not a nightly price"
+KHI-333,Nescom guest house,Karachi,,,,,,2026-12-10,manual_research,,,"Institutional guest house (NESCOM), 29th Street; no public rating found"
+KHI-334,New Al Makka Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel, Kausar Niazi Colony; no public rating found"
+KHI-335,New Galiyat Hazara Hotel,Karachi,,,,,,2026-12-10,manual_research,,,Conflicting thin signals only: Instagram 4.0 (1 review) vs Maps.me 2.0 (no count); primary category Restaurant; no reliable public rating
+KHI-336,New Grace Inn,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed guest house, House 24-B/1 Circular Street, DHA Phase II; only 10-point ratings found (6.0/10, 7 reviews) - rejected per 0-5 rule; no Google rating found"
+KHI-337,New Imtiaz Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel, Ghazi Salahuddin Rd; meta.ai categorises it as Restaurant; no public rating found"
+KHI-338,New Indus Hotel,Karachi,4.10,5,341,top-rated.online,https://www.top-rated.online/cities/Karachi/place/p/2795463/New+Indus+Hotel,2026-12-10,manual_research,,,"One reviewer reported PKR 7,000/night (unverified anecdote, not a listed price)"
+KHI-339,New Karachi Guest House,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed guest house at 19-c Street 4, Khalid Commercial Area Phase 7 Ext; no public rating found; Karachi Guest House University Rd (4.9, 10 reviews) is a different property in Gulshan-e-Iqbal, do not attribute"
+KHI-340,New Lucky Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Chai/paratha eatery (Plot R 361, Block 15 Naseerabad), not a stay hotel; skipped"
+KHI-341,New Mansoor Hotel,Karachi,,,,,,2026-12-10,manual_research,,,Only Maps.me 1.5 with no review count and citysearch 0.0/0 votes; no verifiable Google rating
+KHI-342,New Mashallah Hazara Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel, Plot LS 5, Block 5 Gulberg Town; no public rating found"
+KHI-343,New Master Biryani,Karachi,,,,,,2026-12-10,manual_research,,,"Biryani restaurant / BBQ eatery, not a stay hotel; skipped"
+KHI-344,New Pakistan Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Restaurant, permanently closed; skipped"
+KHI-345,New Palace Hotel,Karachi,3.90,5,560,top-rated.online,https://www.top-rated.online/cities/Karachi/place/p/2795458/New+Palace+Hotel,2026-12-10,manual_research,,,No price found
+KHI-346,New Queeta Lucky Star Hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel, Plot CS 6, FB Area Block 7; Facebook Quetta Lucky Star Hotel is a tea eatery (Bhains Colony), different/ambiguous; no public rating found"
+KHI-347,New quetta agha payala hotel,Karachi,,,,,,2026-12-10,manual_research,,,"Confirmed hotel, C 4, Gul Housing Society Block 9A; no public rating found"
+KHI-348,New Quetta Ahmeduallah Hasmi Hotel,Karachi,,,,,,2026-12-10,manual_research,,,No direct result found in search
+KHI-349,New Quetta Al Makka Hotel,Karachi,,,,,,2026-12-10,manual_research,,,meta.ai New Quetta Al-Makkah Hotel is in Baldia Town at different coordinates; Facebook shows a New Quetta Makkah Hotel as a restaurant/eatery; no rating found

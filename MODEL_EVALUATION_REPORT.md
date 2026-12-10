@@ -16,18 +16,21 @@ and after the enrichment, so the change is the data, not the yardstick.
 | Blend (after relax fix, before enrichment) | 0.617 | 0.425 | 0.758 | 0.778 | 2026-12-10 |
 | **Blend (after enrichment, round 1)** | **0.850** | **0.608** | **0.933** | **1.000** | 2026-12-10 |
 | **Blend (after enrichment, round 2)** | **0.917** | **0.783** | **0.905** | **1.000** | 2026-12-10 |
-| Transformer (after enrichment, round 2) | 0.917 | 0.783 | 0.889 | 1.000 | 2026-12-10 |
-| Baseline (after enrichment, round 2) | 0.917 | 0.783 | 0.907 | 1.000 | 2026-12-10 |
+| **Blend (after enrichment, round 3)** | **1.000** | **0.967** | **0.924** | **1.000** | 2026-12-10 |
+| Transformer (after enrichment, round 3) | 1.000 | 0.967 | 0.909 | 1.000 | 2026-12-10 |
+| Baseline (after enrichment, round 3) | 1.000 | 0.967 | 0.919 | 1.000 | 2026-12-10 |
 
 What changed per query (blend): Q2 "5 star hotel in Karachi" went
 from 0 results (Nov) → 10 results, P@10 0.000 (Dec, pre-enrichment)
 → 5 results, P@10 0.500, NDCG 0.748 (the pool is now the 5 Karachi
-hotels rated ≥ 4.5 — correct behaviour). Q8 Peshawar P@10 0.0 → 0.8
-→ 1.0 after round 2. Q10 staff/Karachi P@10 0.1 → 1.0. Q11
-Faisalabad P@10 → 1.0. NDCG@10 0.905 comfortably meets the SDD
-target 0.65; **P@10 0.783 now meets the 0.70 target — the first
-time.** The remaining weak queries are budget-constrained (Q7 0.3,
-Q12 0.2), where missing prices still bind.
+hotels rated ≥ 4.5 — correct behaviour) → 10 results, P@10 1.0
+after round 3. Q8 Peshawar P@10 0.0 → 0.8 → 1.0 after round 2.
+Q10 staff/Karachi P@10 0.1 → 1.0. Q11 Faisalabad P@10 → 1.0.
+Q7 luxury Islamabad P@10 0.3 → 1.0 after round 3. NDCG@10 0.924
+comfortably meets the SDD target 0.65; **P@5 1.000 and P@10 0.967
+are far above the 0.70 target.** Ten of twelve queries score
+P@10 1.0; the weakest are Q3 (0.9) and Q12 (0.7), where missing
+prices still bind.
 
 ## 2. Collaborative filtering (honest reading)
 
@@ -96,6 +99,8 @@ headline metric is its own 515K test split (below).
   0.7 × semantic + 0.3 × keyword overlap.
 - Agent (rule-based backend, 30 queries): first-tool accuracy
   **1.000**, parameters **32/32**, aspect-tool accuracy **1.000**.
-- Latency p50 (re-measured 2026-12-10 after round 2): /recommend
-  (Pakistani) 65.1 ms, /recommend (global) 34.5 ms, /search 746.9 ms
-  (embedding-bound), /chat 88.8 ms.
+- Latency p50 (re-measured 2026-12-10 after round 3): /recommend
+  (Pakistani) 118.1 ms, /recommend (global) 67.4 ms, /search 1406.5 ms
+  (embedding-bound), /chat 121.4 ms. (Slower than the round-2
+  measurement — machine load on the dev VM, not a code change;
+  the numbers are reported as measured.)

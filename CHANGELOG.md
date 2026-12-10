@@ -1,5 +1,43 @@
 # Changelog — Intelligent Hotel Assistant
 
+## 2026-12-10 — Batch-3 data enrichment, four big cities
+
+### Data
+- 1,158 unrated hotels researched (Karachi 542, Islamabad 288,
+  Lahore 193, Rawalpindi 135) by four city coordinators (17 chunk
+  researchers), every value with a source URL; a 13-hotel retry
+  round added 2 more ratings. Rated hotels 199 → **510**
+  (503 active), priced 112 → **213** (210 active). Research files:
+  `data/enrichment_research_2026-12-10_BATCH3_*.csv` (combined in
+  `..._BATCH3_combined.csv`).
+- Catalogue fixes (`scripts/fix_catalogue_issues_2026-12-10_BATCH3.py`):
+  6 new duplicate pairs flagged (KHI-435 → KHI-433, KHI-124 →
+  KHI-123, ISB-015 → ISB-017, ISB-128 → ISB-109, ISB-135 → ISB-134,
+  ISB-183 → ISB-182); 11 hotels flagged permanently closed;
+  KHI-433 upgraded to the stronger source — 3.9/5 (49 reviews,
+  Trip.com) → 4.5/5 (22,709 reviews, Google) + PKR 32,351.
+- Merge bug found and fixed: a pandas round-trip wrote counts and
+  prices as floats ("134.0"), which the merge script's integer
+  check rejected (first dry run: only 4 rows). Rebuilt the
+  combined file with the csv module; rolled back a premature
+  4-row apply from the script's backup; correct apply merged
+  318 rows.
+- Excluded honestly: 840 hotels with no rating and no price found;
+  2 ratings dropped (RWP-071, GRW-012 — Staezy unverified, no
+  review count); 3 prices dropped (no source URL recorded).
+- Tests updated: dataset-stats counts (rated 503, priced 210,
+  active 1,461, closed 14, duplicates 8) and the rating-relax
+  test (Karachi + 4.99 no longer triggers it — KHI-465 Sea Shell
+  Inn is rated 5.0 — so the test now uses Multan + 5.0).
+
+### Models & evaluation
+- Recommender re-evaluated: blend P@5 0.917 → **1.000**, P@10 0.783
+  → **0.967**, NDCG@10 0.905 → **0.924**, MRR 1.000. Ten of twelve
+  queries now score P@10 1.0 (weakest Q3 0.9, Q12 0.7). RAG
+  unchanged (Hit@5 0.833, MRR 0.771); agent 1.000. ChromaDB index
+  rebuilt (1,483 docs).
+- Tests still **92 passed**.
+
 ## 2026-12-10 — Batch-2 data enrichment, five smaller cities
 
 ### Data

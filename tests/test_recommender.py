@@ -25,10 +25,12 @@ def test_no_match_returns_empty_frame_with_columns(data):
 
 
 def test_rating_filter_relaxes_instead_of_empty(data):
-    # Gap 5: Karachi has no rated hotels, so a 4.99 rating filter used to
-    # return a silent empty list. Now it must relax and say so.
+    # Gap 5: no Multan hotel is rated 5.0, so a 5.0 rating filter used
+    # to return a silent empty list. Now it must relax and say so.
+    # (Was Karachi + 4.99 until batch 3 rated KHI-465 Sea Shell Inn
+    # 5.0, so Karachi no longer triggers the relax path.)
     h, a = data
-    out = recommender.recommend(h, a, city='Karachi', min_rating=4.99)
+    out = recommender.recommend(h, a, city='Multan', min_rating=5.0)
     assert not out.empty
     assert 'rating filter' in (out.attrs.get('notice') or '')
 
@@ -64,7 +66,7 @@ def test_top_n_respected_and_closed_hotels_excluded(data):
     assert not set(closed) & set(full['hotel_id'])
     dups = h[h['verification_status'].fillna('').str.contains(
         'duplicate_of')]['hotel_id']
-    assert len(dups) == 2  # KHI-293 + FSD-012
+    assert len(dups) == 8  # batch 2: KHI-293 + FSD-012; batch 3: 6 more
     assert not set(dups) & set(full['hotel_id'])
 
 
