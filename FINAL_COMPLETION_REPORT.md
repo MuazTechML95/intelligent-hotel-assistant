@@ -114,6 +114,14 @@ Two production deployments were verified live:
    (2026-12-10 for the December runs, 2026-11-17 for the November
    runs); blend P@10 0.6083, RAG Hit@5 0.8333, `/api/health` ok,
    homepage 200.
+3. **dpl_8b7rrg5mvLfZpiUt5sjSZXHsA6Bi** (commit 289d3cc, READY):
+   the batch-2 data round. Live re-check: homepage 200;
+   `/api/health` 200 (1,483 hotels); `/api/dataset-stats` total
+   1,483, active 1,478, closed 3, duplicates 2, rated 198, priced
+   111, Karachi 554, Peshawar 75, Faisalabad 79; `/api/evaluation`
+   blend P@5 0.9167, P@10 0.7833, NDCG 0.9049, MRR 1.000,
+   evaluated 2026-12-10; POST `/api/recommend` Faisalabad returns
+   no duplicate row (FSD-012 absent).
 
 The programme is complete as far as it can go without the user:
 the one thing still open is the human spot-check (10 labels).
