@@ -7,7 +7,7 @@
 | Total Pakistani hotels | 1,483 | 1,483 | 1,483 | 1,483 |
 | Active hotels (excl. closed + duplicates) | 1,482 | 1,482 | 1,478 | **1,461** |
 | Rated hotels | 76 (5.1%) | 95 (6.4%) | 199 (13.4%) | **510 (34.4%)** |
-| Priced hotels (PKR) | 64 (4.3%) | 73 (4.9%) | 112 (7.6%) | **213 (14.4%)** |
+| Priced hotels (PKR) | 64 (4.3%) | 73 (4.9%) | 112 (7.6%) | **214 (14.4%)** |
 | Karachi rated | 0 | 11 | 12 | **91** |
 | Islamabad rated | 5 | 5 | 5 | **134** |
 | Lahore rated | 39 | 39 | 39 | **110** |
@@ -152,7 +152,7 @@ are active.
   gave 4.5/5 (22,709 reviews, Google via Wanderlog) + PKR 32,351.
   The stronger source replaces the weaker one, with the old value
   logged in the fix script.
-- **Effect**: rated 199 → 510, priced 112 → 213; blend P@5 1.000,
+- **Effect**: rated 199 → 510, priced 112 → 214; blend P@5 1.000,
   P@10 0.783 → **0.967**, NDCG@10 0.905 → 0.924, MRR 1.000; RAG
   unchanged (Hit@5 0.833, MRR 0.771).
 
@@ -175,6 +175,13 @@ are active.
    are **not reached** and are not achievable without a paid API.
 4. **Review text is thin**: 82 reviews across 29 hotels feed ABSA;
    the gold set (106 pairs) is skewed 95/7/4 Positive/Neutral/Negative.
+5. **One legacy rating lacks a source URL**: GPB-003 Lataska Hotel
+   Bahawalpur (4.6/5, 108 reviews, Google, collected 2026-10-16,
+   `api_sourced`) has no recorded `source_url` — the only such row
+   among the 510 rated hotels (all 427 `manual_research` ratings
+   carry URLs). The value is kept as collected; attaching a
+   present-day URL would misrepresent its provenance, so the gap
+   is documented here instead of papered over.
 
 ## Provenance rules (standing)
 

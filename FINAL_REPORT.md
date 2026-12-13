@@ -54,7 +54,7 @@ cities (Karachi 555, Islamabad 293, Lahore 232, Rawalpindi 140,
 Faisalabad 80, Peshawar 76, Multan 45, Bahawalpur 31, Murree 31),
 collected from OpenStreetMap and enriched with real Google Hotels /
 published web rates. **510 hotels carry ratings (503 active; seven
-rated rows sit on duplicate rows) and 213 carry exact PKR price
+rated rows sit on duplicate rows) and 214 carry exact PKR price
 snapshots (210 active)** — up from 199 / 112 after a third December
 2026 enrichment round, which researched 1,158 hotels in Karachi,
 Islamabad, Lahore and Rawalpindi with per-value source URLs (see
@@ -233,7 +233,7 @@ browser end-to-end test — plus 2 tests for the new /evaluation and
 ## 6. Limitations and future work
 
 - **Rating/price coverage** is still the binding constraint: 510
-  of 1,483 Pakistani hotels are rated (34.4%) and 213 priced (up
+  of 1,483 Pakistani hotels are rated (34.4%) and 214 priced (up
   from 199 / 112 after the third December 2026 enrichment round).
   Every city now has real coverage (Islamabad 130, Karachi 89,
   Lahore 110, Rawalpindi 37 rated). The remaining gap is the
@@ -265,7 +265,7 @@ browser end-to-end test — plus 2 tests for the new /evaluation and
 ## 7. Conclusion
 
 The delivered system is a working hybrid hotel assistant: a real,
-provenance-tracked Pakistani dataset (510 rated, 213 priced hotels);
+provenance-tracked Pakistani dataset (510 rated, 214 priced hotels);
 an explainable content-based recommender extended with cosine
 preference matching and collaborative filtering; lexicon + DeBERTa
 ABSA (blend accuracy 0.972 measured); a self-trained BERT sentiment

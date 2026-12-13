@@ -7,7 +7,7 @@
   Lahore 193, Rawalpindi 135) by four city coordinators (17 chunk
   researchers), every value with a source URL; a 13-hotel retry
   round added 2 more ratings. Rated hotels 199 → **510**
-  (503 active), priced 112 → **213** (210 active). Research files:
+  (503 active), priced 112 → **214** (210 active). Research files:
   `data/enrichment_research_2026-12-10_BATCH3_*.csv` (combined in
   `..._BATCH3_combined.csv`).
 - Catalogue fixes (`scripts/fix_catalogue_issues_2026-12-10_BATCH3.py`):

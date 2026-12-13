@@ -18,7 +18,7 @@ batch-3 data round (this update): **88%**.
 | Category (weight) | Before | After | After batch 2 | After batch 3 | What changed |
 |---|---|---|---|---|---|
 | Research (10) | 9 | 9 | 9 | 9 | Unchanged (15 verified papers, base paper Ho et al. 2024). |
-| Dataset (15) | 6 | 9 | 10 | 11 | Round 3: 1,158 hotels researched in the 4 big cities (rated 199→510, priced 112→213), 6 duplicates flagged, 11 closed, KHI-433 upgraded to the stronger source. Still thin in the long tail (34.4% rated) — the 1,200/1,000 targets are not reached. |
+| Dataset (15) | 6 | 9 | 10 | 11 | Round 3: 1,158 hotels researched in the 4 big cities (rated 199→510, priced 112→214), 6 duplicates flagged, 11 closed, KHI-433 upgraded to the stronger source. Still thin in the long tail (34.4% rated) — the 1,200/1,000 targets are not reached. |
 | AI / ML (15) | 11 | 13 | 13 | 13 | BERT verified (loads, sane inference); ABSA hybrid accuracy measured for the first time (0.9717). No retraining, no fine-tuned ABSA. |
 | Recommender (15) | 9 | 12 | 13 | 14 | Round 3 re-evaluation: P@5 1.000, P@10 0.783→0.967, NDCG 0.905→0.924, MRR 1.000; per-factor explainability in API + UI; CF documented honestly. |
 | RAG + agent (10) | 6 | 9 | 9 | 9 | Keyword re-rank: Hit@5 0.667→0.833; chat UI in the frontend (evidence + trace + backend label); prompts versioned. |
@@ -43,7 +43,7 @@ batch-3 data round (this update): **88%**.
 | 8 | Live Model Lab would have shown "not available" (evaluation/ gitignored) | `.gitignore` now tracks `evaluation/results/*.csv` | Commit 8868d57 |
 | 9 | Live /evaluation showed the date **2018-10-20** for every section | Vercel's packaged files carry a fixed mtime, so the mtime-based date was wrong. Fixed: evaluation scripts stamp a `date` column at run time; `_eval_csv` reads it (mtime only as fallback). New test asserts the stamped dates. | Live re-check 2026-12-10: all dates correct (2026-12-10 for the Dec runs, 2026-11-17 for the Nov runs) |
 | 10 | Duplicate catalogue rows (KHI-293 "Marriot", FSD-012 Best Western) and unnamed BWP-003; KHI-433 "Ramada" wrongly suspected a duplicate | KHI-293 → `duplicate_of_KHI-294`, FSD-012 → `duplicate_of_FSD-011`; KHI-433 identified as Ramada Plaza Airport (not a duplicate of KHI-432 Ramada Creek — different properties ~12 km apart), both renamed; BWP-003 identified as Qatar Hotel Bahawalpur; `duplicate_of` filter added in backend/agent/recommender + `duplicate_hotels` in /dataset-stats; MUR-008 + PEW-073 flagged permanently closed | pytest 92 pass; /dataset-stats active 1,478, closed 3, duplicates 2 |
-| 11 | Batch-3 combined CSV built with pandas wrote counts/prices as floats ("134.0"), so the merge script's integer check skipped all but 4 rows; a premature `--apply` merged those 4 | Rebuilt the combined file with the csv module (integers as "134"/"6500"); rolled the catalogue back from the script's own backup; correct `--apply` merged 318 rows | Dry run 318 to merge; rated 199 → 510, priced 112 → 213; pytest 92 pass |
+| 11 | Batch-3 combined CSV built with pandas wrote counts/prices as floats ("134.0"), so the merge script's integer check skipped all but 4 rows; a premature `--apply` merged those 4 | Rebuilt the combined file with the csv module (integers as "134"/"6500"); rolled the catalogue back from the script's own backup; correct `--apply` merged 318 rows | Dry run 318 to merge; rated 199 → 510, priced 112 → 214; pytest 92 pass |
 
 ## 3. Files changed (commit 8868d57, 53 files)
 
@@ -71,7 +71,7 @@ batch-3 data round (this update): **88%**.
 | Item | Before | After round 1 | After round 2 | After round 3 |
 |---|---|---|---|---|
 | Rated hotels | 76 | **95** | **199 (198 active)** | **510 (503 active)** |
-| Priced hotels | 64 | **73** | **112 (111 active)** | **213 (210 active)** |
+| Priced hotels | 64 | **73** | **112 (111 active)** | **214 (210 active)** |
 | Karachi rated | 0 | **11** | **12** | **91 (89 active)** |
 | Islamabad rated | 5 | 5 | 5 | **134 (130 active)** |
 | Lahore rated | 39 | 39 | 39 | **110** |
