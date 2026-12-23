@@ -115,7 +115,7 @@ def _ensure_writable_home():
 _HF_BASE = ('https://huggingface.co/sentence-transformers/'
             'all-MiniLM-L6-v2/resolve/main/')
 _QUANT_FILES = {'model_quint8_avx2.onnx': _HF_BASE + 'onnx/model_quint8_avx2.onnx',
-                'tokenizer.json': _HF_BASE + 'tokenizer.json'}
+                'vocab.txt': _HF_BASE + 'vocab.txt'}
 _EMBEDDER = None
 
 
@@ -138,7 +138,13 @@ def _download(url, dest):
 
 
 def _get_embedder():
-    """Lazy (onnxruntime session, tokenizer) for quantized MiniLM."""
+    """Lazy (onnxruntime session, vocab) for quantized MiniLM.
+
+    Tokenization is a small built-in BERT WordPiece implementation:
+    the `tokenizers` library changed its API between versions
+    (enable_truncation / encode_batch removed), which broke semantic
+    search on Vercel while working locally. vocab.txt never changes.
+    """
     global _EMBEDDER
     if _EMBEDDER is not None:
         return _EMBEDDER
@@ -150,33 +156,61 @@ def _get_embedder():
         if not os.path.exists(dest):
             _download(url, dest)
     import onnxruntime as ort
-    from tokenizers import Tokenizer
-    tok = Tokenizer.from_file(os.path.join(base, 'tokenizer.json'))
+    with open(os.path.join(base, 'vocab.txt'), encoding='utf-8') as fh:
+        vocab = {tok.strip(): i for i, tok in enumerate(fh)}
     sess = ort.InferenceSession(
         os.path.join(base, 'model_quint8_avx2.onnx'),
         providers=['CPUExecutionProvider'])
-    _EMBEDDER = (sess, tok)
+    _EMBEDDER = (sess, vocab)
     return _EMBEDDER
+
+
+def _wordpiece_ids(text, vocab, max_len=256):
+    """BERT uncased basic tokenization + WordPiece, [CLS]/[SEP] wrapped."""
+    import unicodedata
+    text = unicodedata.normalize('NFD', str(text).lower())
+    text = ''.join(c for c in text
+                   if unicodedata.category(c) != 'Mn')
+    tokens = []
+    for word in re.findall(r"[a-z0-9]+|[^\sa-z0-9]", text):
+        if word in vocab:
+            tokens.append(word)
+            continue
+        start, pieces, bad = 0, [], False
+        while start < len(word):
+            end = len(word)
+            cur = None
+            while start < end:
+                sub = word[start:end]
+                if start > 0:
+                    sub = '##' + sub
+                if sub in vocab:
+                    cur = sub
+                    break
+                end -= 1
+            if cur is None:
+                bad = True
+                break
+            pieces.append(cur)
+            start = end
+        tokens.extend(['[UNK]'] if bad else pieces)
+    ids = [vocab['[CLS]']] + [vocab[t] for t in tokens[:max_len - 2]] \
+        + [vocab['[SEP]']]
+    return ids
 
 
 def embed_texts(texts):
     """Mean-pooled, L2-normalized MiniLM embeddings (list of lists)."""
     import numpy as np
-    sess, tok = _get_embedder()
-    texts = [str(t) for t in texts]
-    encs = tok.encode_batch(texts)
-    # Manual 256-token truncation (tokenizers versions differ
-    # on enable_truncation availability).
-    encs = [(e.ids[:256], e.attention_mask[:256],
-             e.type_ids[:256]) for e in encs]
-    maxlen = max(1, max(len(e[0]) for e in encs))
-    ids = np.zeros((len(texts), maxlen), dtype=np.int64)
+    sess, vocab = _get_embedder()
+    encs = [_wordpiece_ids(t, vocab) for t in texts]
+    maxlen = max(1, max(len(e) for e in encs))
+    ids = np.zeros((len(encs), maxlen), dtype=np.int64)
     mask = np.zeros_like(ids)
     types = np.zeros_like(ids)
-    for i, (e_ids, e_mask, e_types) in enumerate(encs):
-        ids[i, :len(e_ids)] = e_ids
-        mask[i, :len(e_mask)] = e_mask
-        types[i, :len(e_types)] = e_types
+    for i, e in enumerate(encs):
+        ids[i, :len(e)] = e
+        mask[i, :len(e)] = 1
     out = sess.run(None, {'input_ids': ids, 'attention_mask': mask,
                           'token_type_ids': types})[0]
     m = mask[..., None].astype(np.float32)

@@ -12,4 +12,3 @@ python-dotenv>=1.0
 psycopg2-binary>=2.9      # only used when DATA_SOURCE=db
 chromadb>=1.0,<2          # RAG index (data/chroma_db was built with 1.x)
 onnxruntime>=1.17    # quantized MiniLM embeddings (rag.py)
-tokenizers>=0.15     # MiniLM tokenizer (rag.py)
