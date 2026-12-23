@@ -122,7 +122,9 @@ def execute_tool(name, args, ctx):
             res = rag.retrieve(str(args.get('query', '')),
                                k=_to_num(args.get('k'), int, 5),
                                collection=ctx.collection)
-        except RetrievalUnavailable:
+        except RetrievalUnavailable as e:
+            print(f'search_hotels: semantic unavailable, keyword '
+                  f'fallback ({e})')
             # Semantic search cannot load on this host (e.g. Vercel
             # read-only HOME blocked the ONNX model cache): fall back
             # to keyword search so chat still answers, never a 503.

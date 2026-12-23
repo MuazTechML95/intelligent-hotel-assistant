@@ -512,7 +512,8 @@ def chat(req: ChatRequest):
         return agent.chat(req.message, ctx, backend=be)
     except agent.BackendUnavailable as e:
         raise HTTPException(status_code=503, detail=str(e))
-    except rag.RetrievalUnavailable:
+    except rag.RetrievalUnavailable as e:
+        print(f'/chat: semantic unavailable, keyword fallback ({e})')
         # Semantic search unavailable: answer from keyword search
         # instead of returning a raw 503 to the user.
         res = rag.keyword_retrieve(req.message, HOTELS, k=5)
@@ -542,6 +543,7 @@ def chat(req: ChatRequest):
 def search(req: SearchRequest):
     """RAG retrieval: semantic search, or hybrid (semantic + recommender)."""
     from hotel_assistant import rag
+    mode = 'semantic'
     try:
         col = get_rag_collection()
         if req.mode == 'hybrid':
@@ -556,10 +558,12 @@ def search(req: SearchRequest):
             return {'mode': 'hybrid', 'parsed': p,
                     'results': out.astype(object).fillna('').to_dict('records')}
         res = rag.retrieve(req.query, k=req.k, collection=col)
-    except rag.RetrievalUnavailable:
+    except rag.RetrievalUnavailable as e:
         # Semantic search unavailable on this host: keyword fallback,
         # never a raw 503 for search.
+        print(f'/search: semantic unavailable, keyword fallback ({e})')
         res = rag.keyword_retrieve(req.query, HOTELS, k=req.k)
+        mode = 'keyword-fallback'
     info = HOTELS.set_index('hotel_id')
     excluded = _excluded_ids()
     out = []
@@ -572,4 +576,4 @@ def search(req: SearchRequest):
                         'city': row['city'],
                         'distance': round(r['distance'], 4),
                         'snippet': r['text'][:220]})
-    return {'mode': 'semantic', 'results': out}
+    return {'mode': mode, 'results': out}
