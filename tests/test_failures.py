@@ -68,3 +68,26 @@ def test_chat_endpoint_reports_ollama_down_as_503():
     # Either Ollama is genuinely running on this machine (200) or the API
     # must surface the failure as a clean 503, never a 500 crash.
     assert r.status_code in (200, 503)
+
+
+def test_chat_falls_back_to_keyword_when_semantic_unavailable(monkeypatch):
+    # Live bug 2026-12-23: on Vercel the ONNX embedding model could not
+    # be cached (read-only HOME) and chat returned HTTP 503. Chat must
+    # fall back to keyword search and still answer.
+    def _boom(*a, **kw):
+        raise rag.RetrievalUnavailable("embedding model unavailable")
+    monkeypatch.setattr(rag, "retrieve", _boom)
+    ctx = agent.AgentContext(data_loader.load_hotels(),
+                             data_loader.load_aspect_blend())
+    out = agent.chat("3 sa kam wali rating ka hotel ka name", ctx)
+    assert out["answer"]
+    assert "503" not in out["answer"]
+
+
+def test_search_endpoint_falls_back_to_keyword(monkeypatch):
+    def _boom():
+        raise rag.RetrievalUnavailable("embedding model unavailable")
+    monkeypatch.setattr(main, "get_rag_collection", _boom)
+    r = client.post("/search", json={"query": "hotel in Lahore", "k": 5})
+    assert r.status_code == 200
+    assert r.json()["results"]

@@ -15,6 +15,11 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(_HERE, "..")
 
 # Writable cache dirs (Vercel serverless fs is read-only except /tmp).
+# HOME must be forced to /tmp BEFORE chromadb is imported: ChromaDB's
+# DefaultEmbeddingFunction caches its ONNX model under
+# Path.home()/.cache/chroma/... and Vercel's real HOME is read-only
+# (live bug 2026-12-23: HTTP 503 "[Errno 30] Read-only file system").
+os.environ["HOME"] = "/tmp"
 os.environ.setdefault("HF_HOME", "/tmp/hf_cache")
 os.environ.setdefault("XDG_CACHE_HOME", "/tmp")
 

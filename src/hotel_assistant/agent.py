@@ -118,9 +118,17 @@ def execute_tool(name, args, ctx):
     args = args if isinstance(args, dict) else {}
     if name == 'search_hotels':
         from . import rag
-        res = rag.retrieve(str(args.get('query', '')),
-                           k=_to_num(args.get('k'), int, 5),
-                           collection=ctx.collection)
+        try:
+            res = rag.retrieve(str(args.get('query', '')),
+                               k=_to_num(args.get('k'), int, 5),
+                               collection=ctx.collection)
+        except RetrievalUnavailable:
+            # Semantic search cannot load on this host (e.g. Vercel
+            # read-only HOME blocked the ONNX model cache): fall back
+            # to keyword search so chat still answers, never a 503.
+            res = rag.keyword_retrieve(str(args.get('query', '')),
+                                       ctx.hotels,
+                                       k=_to_num(args.get('k'), int, 5))
         closed = _closed_hotel_ids(ctx.hotels)
         out = []
         for r in res:
@@ -472,8 +480,11 @@ class OllamaBackend:
             args = call.get('args', {})
             try:
                 res = execute_tool(call['tool'], args, ctx)
-            except RetrievalUnavailable:
-                raise  # infrastructure problem -> surfaced as HTTP 503
+            except RetrievalUnavailable as e:
+                # search_hotels already falls back to keyword search;
+                # anything still raising here is reported to the LLM
+                # as a tool error, not surfaced to the user as a 503.
+                res = {'error': f'retrieval unavailable: {e}'}
             except Exception as e:  # tell the LLM, don't crash the request
                 res = {'error': f'{type(e).__name__}: {e}'}
             last_res = res

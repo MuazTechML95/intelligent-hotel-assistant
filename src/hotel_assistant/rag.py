@@ -93,8 +93,20 @@ def build_documents(df_hotels, df_aspect=None, df_reviews=None):
     return docs
 
 
+def _ensure_writable_home():
+    """ChromaDB caches its ONNX embedding model under
+    Path.home()/.cache/chroma/... (evaluated when chromadb is imported).
+    On serverless hosts (Vercel) HOME is read-only, so point HOME at the
+    temp dir first. Locally HOME is writable and nothing changes."""
+    import tempfile
+    home = os.path.expanduser('~')
+    if not (os.path.isdir(home) and os.access(home, os.W_OK)):
+        os.environ['HOME'] = tempfile.gettempdir()
+
+
 def get_collection(persist_dir=None):
     """ChromaDB with its built-in ONNX MiniLM-L6-v2 embeddings (no torch needed)."""
+    _ensure_writable_home()
     import chromadb
     from chromadb.utils import embedding_functions
     client = chromadb.PersistentClient(path=persist_dir or CHROMA_DIR)
@@ -155,8 +167,11 @@ def retrieve(query, k=10, collection=None):
     ranked below the top-k (e.g. "hotel with gym in Lahore").
     Returns [{hotel_id, text, distance, metadata, keyword_overlap}].
     """
-    col = collection or get_collection()
-    n = col.count()
+    try:
+        col = collection or get_collection()
+        n = col.count()
+    except Exception as e:
+        raise RetrievalUnavailable(f'{_EMBED_HELP} ({e})') from e
     if n == 0 or not (query or '').strip():
         return []
     fetch = max(1, min(int(k) * 3, n))
@@ -184,6 +199,48 @@ def retrieve(query, k=10, collection=None):
     return out[:max(1, int(k))]
 
 
+def keyword_retrieve(query, df_hotels, k=10):
+    """Keyword fallback when semantic search cannot load (e.g. the ONNX
+    embedding model cannot be downloaded/cached on the host).
+
+    Scores hotels by signal-token overlap with name/city/type/address,
+    tie-broken by rating. If nothing overlaps, returns the top-rated
+    hotels so the user still gets a real answer instead of an error.
+    Same result shape as retrieve(); distance is 1 - overlap.
+    """
+    if df_hotels is None or len(df_hotels) == 0:
+        return []
+    df = df_hotels
+    if 'verification_status' in df.columns:
+        df = df[~df['verification_status'].fillna('').str.contains(
+            'permanently_closed|duplicate_of', case=False, na=False)]
+    q_toks = _signal_tokens(query)
+    scored = []
+    for _, row in df.iterrows():
+        text = ' '.join(str(row.get(c, '')) for c in
+                        ('hotel_name', 'city', 'hotel_type',
+                         'full_address'))
+        overlap = (len(q_toks & _signal_tokens(text)) / len(q_toks)
+                   if q_toks else 0.0)
+        try:
+            rating = float(row.get('overall_rating'))
+        except (TypeError, ValueError):
+            rating = 0.0
+        if rating != rating:  # NaN
+            rating = 0.0
+        scored.append((overlap, rating, row, text))
+    scored.sort(key=lambda t: (t[0], t[1]), reverse=True)
+    out = []
+    for overlap, _rating, row, text in scored[:max(1, int(k))]:
+        out.append({'hotel_id': str(row['hotel_id']),
+                    'text': text,
+                    'distance': round(1.0 - overlap, 4),
+                    'metadata': {'hotel_id': str(row['hotel_id']),
+                                 'city': str(row.get('city', ''))},
+                    'keyword_overlap': round(overlap, 3)})
+    return out
+
+
 def hybrid_search(query, df_hotels, df_aspect, k_retrieve=30, top_n=5,
                   w_semantic=0.4, collection=None, **rec_kwargs):
     """Hybrid: semantic candidates re-ranked with the recommender score.
@@ -196,7 +253,12 @@ def hybrid_search(query, df_hotels, df_aspect, k_retrieve=30, top_n=5,
                                    top_n=len(df_hotels))
     if rec_df.empty:
         return rec_df
-    sem = retrieve(query, k=k_retrieve, collection=collection)
+    try:
+        sem = retrieve(query, k=k_retrieve, collection=collection)
+    except RetrievalUnavailable:
+        # Embedding model unavailable on this host: keyword fallback,
+        # never surface a 503 for search.
+        sem = keyword_retrieve(query, df_hotels, k=k_retrieve)
     sem_score = {r['hotel_id']: 1.0 / (1.0 + r['distance']) for r in sem}
     rec_df = rec_df.copy()
     rec_df['semantic_score'] = rec_df['hotel_id'].map(sem_score).fillna(0.0)

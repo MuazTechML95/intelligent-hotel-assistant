@@ -487,10 +487,16 @@ _AGENT_CTX = None
 def get_agent_ctx():
     global _AGENT_CTX
     if _AGENT_CTX is None:
-        from hotel_assistant import agent
+        from hotel_assistant import agent, rag
+        try:
+            collection = get_rag_collection()
+        except rag.RetrievalUnavailable:
+            # Semantic index unavailable on this host: chat still works
+            # via the agent's keyword-search fallback (never a 503).
+            collection = None
         _AGENT_CTX = agent.AgentContext(
             HOTELS, ASPECT_BLEND,
-            chroma_collection=get_rag_collection())
+            chroma_collection=collection)
     return _AGENT_CTX
 
 
@@ -506,8 +512,30 @@ def chat(req: ChatRequest):
         return agent.chat(req.message, ctx, backend=be)
     except agent.BackendUnavailable as e:
         raise HTTPException(status_code=503, detail=str(e))
-    except rag.RetrievalUnavailable as e:
-        raise HTTPException(status_code=503, detail=str(e))
+    except rag.RetrievalUnavailable:
+        # Semantic search unavailable: answer from keyword search
+        # instead of returning a raw 503 to the user.
+        res = rag.keyword_retrieve(req.message, HOTELS, k=5)
+        info = HOTELS.set_index('hotel_id')
+        lines, evidence = [], []
+        for r in res:
+            hid = r['hotel_id']
+            if hid in info.index and hid not in _excluded_ids():
+                row = info.loc[hid]
+                lines.append(f"- {row['hotel_name']} ({row['city']})")
+                evidence.append({'hotel_id': hid,
+                                 'hotel_name': row['hotel_name'],
+                                 'city': row['city']})
+        return {'answer': ('Found %d hotels:\n' % len(lines)
+                           + '\n'.join(lines)) if lines else
+                'No hotel found — try relaxing the filters.',
+                'trace': [{'tool': 'search_hotels',
+                           'args': {'query': req.message},
+                           'result_count': len(lines)}],
+                'backend': 'keyword fallback (semantic search '
+                           'unavailable)',
+                'evidence': evidence,
+                'tools_available': list(agent.TOOLS)}
 
 
 @app.post('/search')
@@ -528,8 +556,10 @@ def search(req: SearchRequest):
             return {'mode': 'hybrid', 'parsed': p,
                     'results': out.astype(object).fillna('').to_dict('records')}
         res = rag.retrieve(req.query, k=req.k, collection=col)
-    except rag.RetrievalUnavailable as e:
-        raise HTTPException(status_code=503, detail=str(e))
+    except rag.RetrievalUnavailable:
+        # Semantic search unavailable on this host: keyword fallback,
+        # never a raw 503 for search.
+        res = rag.keyword_retrieve(req.query, HOTELS, k=req.k)
     info = HOTELS.set_index('hotel_id')
     excluded = _excluded_ids()
     out = []
