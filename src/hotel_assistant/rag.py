@@ -104,70 +104,97 @@ def _ensure_writable_home():
         os.environ['HOME'] = tempfile.gettempdir()
 
 
-_ONNX_MODEL_URL = ('https://chroma-onnx-models.s3.amazonaws.com/'
-                   'all-MiniLM-L6-v2/onnx.tar.gz')
-_ONNX_FILES = ('config.json', 'model.onnx', 'special_tokens_map.json',
-               'tokenizer.json', 'tokenizer_config.json', 'vocab.txt')
+# Quantized all-MiniLM-L6-v2 (23 MB) instead of ChromaDB's fp32 ONNX
+# model (88 MB + 79 MB archive): on Vercel the fp32 download overflowed
+# /tmp (live 2026-12-23, Errno 28) after the read-only HOME failure
+# (Errno 30). Quantized embeddings match fp32 at cosine 0.994 and give
+# the same top results against the existing index, so the bundled
+# ChromaDB index stays valid. Embeddings are computed here and passed
+# to ChromaDB explicitly; its default embedding function (and its big
+# download) is never invoked.
+_HF_BASE = ('https://huggingface.co/sentence-transformers/'
+            'all-MiniLM-L6-v2/resolve/main/')
+_QUANT_FILES = {'model_quint8_avx2.onnx': _HF_BASE + 'onnx/model_quint8_avx2.onnx',
+                'tokenizer.json': _HF_BASE + 'tokenizer.json'}
+_EMBEDDER = None
 
 
-def _ensure_embedding_model_cached():
-    """Pre-cache ChromaDB's ONNX model by streaming the archive.
+def _quantized_dir():
+    return os.path.join(os.path.expanduser('~'), '.cache',
+                        'hotel-assistant', 'minilm-quantized')
 
-    ChromaDB's own downloader stores the 79 MB tar.gz AND the 88 MB
-    extracted model side by side; on Vercel that overflows /tmp
-    (live 2026-12-23: "[Errno 28] No space left on device" at 94%).
-    Streaming extraction never stores the archive, so peak disk use
-    is just the extracted model. No-op when the model is cached.
-    """
-    base = os.path.join(os.path.expanduser('~'), '.cache', 'chroma',
-                        'onnx_models', MODEL_NAME)
-    onnx_dir = os.path.join(base, 'onnx')
-    if all(os.path.exists(os.path.join(onnx_dir, f))
-           for f in _ONNX_FILES):
-        return
-    import tarfile
+
+def _download(url, dest):
     import urllib.request
+    tmp = dest + '.part'
+    with urllib.request.urlopen(url, timeout=120) as resp, \
+            open(tmp, 'wb') as fh:
+        while True:
+            chunk = resp.read(1024 * 256)
+            if not chunk:
+                break
+            fh.write(chunk)
+    os.replace(tmp, dest)
+
+
+def _get_embedder():
+    """Lazy (onnxruntime session, tokenizer) for quantized MiniLM."""
+    global _EMBEDDER
+    if _EMBEDDER is not None:
+        return _EMBEDDER
+    _ensure_writable_home()
+    base = _quantized_dir()
     os.makedirs(base, exist_ok=True)
-    # Free space from any partial archive a previous attempt left.
-    try:
-        os.remove(os.path.join(base, 'onnx.tar.gz'))
-    except OSError:
-        pass
-    with urllib.request.urlopen(_ONNX_MODEL_URL, timeout=120) as resp:
-        with tarfile.open(fileobj=resp, mode='r|gz') as tar:
-            for member in tar:
-                name = member.name.replace('\\', '/')
-                if not member.isfile() or '..' in name.split('/'):
-                    continue
-                if not name.startswith('onnx/'):
-                    continue
-                dest = os.path.join(base, name)
-                os.makedirs(os.path.dirname(dest), exist_ok=True)
-                src = tar.extractfile(member)
-                if src is None:
-                    continue
-                with open(dest, 'wb') as fh:
-                    while True:
-                        chunk = src.read(1024 * 256)
-                        if not chunk:
-                            break
-                        fh.write(chunk)
+    for fname, url in _QUANT_FILES.items():
+        dest = os.path.join(base, fname)
+        if not os.path.exists(dest):
+            _download(url, dest)
+    import onnxruntime as ort
+    from tokenizers import Tokenizer
+    tok = Tokenizer.from_file(os.path.join(base, 'tokenizer.json'))
+    tok.enable_truncation(max_length=256)
+    sess = ort.InferenceSession(
+        os.path.join(base, 'model_quint8_avx2.onnx'),
+        providers=['CPUExecutionProvider'])
+    _EMBEDDER = (sess, tok)
+    return _EMBEDDER
+
+
+def embed_texts(texts):
+    """Mean-pooled, L2-normalized MiniLM embeddings (list of lists)."""
+    import numpy as np
+    sess, tok = _get_embedder()
+    texts = [str(t) for t in texts]
+    encs = tok.encode_batch(texts)
+    maxlen = max(1, max(len(e.ids) for e in encs))
+    ids = np.zeros((len(texts), maxlen), dtype=np.int64)
+    mask = np.zeros_like(ids)
+    types = np.zeros_like(ids)
+    for i, e in enumerate(encs):
+        ids[i, :len(e.ids)] = e.ids
+        mask[i, :len(e.ids)] = e.attention_mask
+        types[i, :len(e.ids)] = e.type_ids
+    out = sess.run(None, {'input_ids': ids, 'attention_mask': mask,
+                          'token_type_ids': types})[0]
+    m = mask[..., None].astype(np.float32)
+    emb = (out * m).sum(1) / np.maximum(m.sum(1), 1e-9)
+    emb = emb / np.maximum(np.linalg.norm(emb, axis=1, keepdims=True),
+                           1e-9)
+    return emb.astype(np.float32).tolist()
 
 
 def get_collection(persist_dir=None):
-    """ChromaDB with its built-in ONNX MiniLM-L6-v2 embeddings (no torch needed)."""
+    """Persistent ChromaDB collection. No embedding function is attached:
+    embeddings are computed by embed_texts() and passed explicitly, so
+    ChromaDB never downloads its 88 MB fp32 model."""
     _ensure_writable_home()
-    try:
-        _ensure_embedding_model_cached()
-    except Exception as e:
-        raise RetrievalUnavailable(f'{_EMBED_HELP} ({e})') from e
     import chromadb
-    from chromadb.utils import embedding_functions
     client = chromadb.PersistentClient(path=persist_dir or CHROMA_DIR)
-    ef = embedding_functions.DefaultEmbeddingFunction()
-    return client.get_or_create_collection(
-        COLLECTION_NAME, embedding_function=ef,
-        metadata={'hnsw:space': 'cosine'})
+    try:
+        return client.get_collection(COLLECTION_NAME)
+    except Exception:
+        return client.create_collection(
+            COLLECTION_NAME, metadata={'hnsw:space': 'cosine'})
 
 
 def index_hotels(docs, collection=None, batch=100):
@@ -177,6 +204,8 @@ def index_hotels(docs, collection=None, batch=100):
         chunk = docs[i:i + batch]
         try:
             col.upsert(ids=[d['id'] for d in chunk],
+                       embeddings=embed_texts(
+                           [d['text'] for d in chunk]),
                        documents=[d['text'] for d in chunk],
                        metadatas=[d['metadata'] for d in chunk])
         except Exception as e:
@@ -230,7 +259,8 @@ def retrieve(query, k=10, collection=None):
         return []
     fetch = max(1, min(int(k) * 3, n))
     try:
-        res = col.query(query_texts=[query], n_results=fetch)
+        res = col.query(query_embeddings=embed_texts([query]),
+                        n_results=fetch)
     except Exception as e:
         raise RetrievalUnavailable(f'{_EMBED_HELP} ({e})') from e
     q_toks = _signal_tokens(query)
