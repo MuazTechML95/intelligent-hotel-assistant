@@ -104,9 +104,63 @@ def _ensure_writable_home():
         os.environ['HOME'] = tempfile.gettempdir()
 
 
+_ONNX_MODEL_URL = ('https://chroma-onnx-models.s3.amazonaws.com/'
+                   'all-MiniLM-L6-v2/onnx.tar.gz')
+_ONNX_FILES = ('config.json', 'model.onnx', 'special_tokens_map.json',
+               'tokenizer.json', 'tokenizer_config.json', 'vocab.txt')
+
+
+def _ensure_embedding_model_cached():
+    """Pre-cache ChromaDB's ONNX model by streaming the archive.
+
+    ChromaDB's own downloader stores the 79 MB tar.gz AND the 88 MB
+    extracted model side by side; on Vercel that overflows /tmp
+    (live 2026-12-23: "[Errno 28] No space left on device" at 94%).
+    Streaming extraction never stores the archive, so peak disk use
+    is just the extracted model. No-op when the model is cached.
+    """
+    base = os.path.join(os.path.expanduser('~'), '.cache', 'chroma',
+                        'onnx_models', MODEL_NAME)
+    onnx_dir = os.path.join(base, 'onnx')
+    if all(os.path.exists(os.path.join(onnx_dir, f))
+           for f in _ONNX_FILES):
+        return
+    import tarfile
+    import urllib.request
+    os.makedirs(base, exist_ok=True)
+    # Free space from any partial archive a previous attempt left.
+    try:
+        os.remove(os.path.join(base, 'onnx.tar.gz'))
+    except OSError:
+        pass
+    with urllib.request.urlopen(_ONNX_MODEL_URL, timeout=120) as resp:
+        with tarfile.open(fileobj=resp, mode='r|gz') as tar:
+            for member in tar:
+                name = member.name.replace('\\', '/')
+                if not member.isfile() or '..' in name.split('/'):
+                    continue
+                if not name.startswith('onnx/'):
+                    continue
+                dest = os.path.join(base, name)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                src = tar.extractfile(member)
+                if src is None:
+                    continue
+                with open(dest, 'wb') as fh:
+                    while True:
+                        chunk = src.read(1024 * 256)
+                        if not chunk:
+                            break
+                        fh.write(chunk)
+
+
 def get_collection(persist_dir=None):
     """ChromaDB with its built-in ONNX MiniLM-L6-v2 embeddings (no torch needed)."""
     _ensure_writable_home()
+    try:
+        _ensure_embedding_model_cached()
+    except Exception as e:
+        raise RetrievalUnavailable(f'{_EMBED_HELP} ({e})') from e
     import chromadb
     from chromadb.utils import embedding_functions
     client = chromadb.PersistentClient(path=persist_dir or CHROMA_DIR)
