@@ -118,7 +118,8 @@ def _empty_result():
 
 
 def recommend(df_hotels, df_aspect, city=None, max_price=None,
-              min_rating=None, prefer_tier=None, aspect_focus=None,
+              min_rating=None, max_rating=None, prefer_tier=None,
+              aspect_focus=None,
               top_n=5, strict_price=False, weights=None, min_price=None,
               cosine_weight=0.10, amenities=None, cf_scores=None,
               alpha=None):
@@ -155,6 +156,13 @@ def recommend(df_hotels, df_aspect, city=None, max_price=None,
             notices.append(
                 'No hotels matched the rating filter, so it was relaxed; '
                 'showing the best matches without a rating filter.')
+    if max_rating is not None:
+        # Strict, never relaxed and never padded: "less than 3 rating"
+        # must return only hotels verifiably rated below 3 (unknown
+        # rating cannot be verified, so it is excluded). Live bug
+        # 2026-12-23 returned 3.9-5.0 hotels for this query.
+        pool = pool[pool['overall_rating'].notna()
+                    & (pool['overall_rating'] < max_rating)]
     price = pool['price_pkr_snapshot']
     has_price = price.notna()
     if max_price:

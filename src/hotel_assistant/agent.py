@@ -69,7 +69,11 @@ TOOLS = {
         'description': ('Ranked hotel recommendations with filters. Use when '
                         'the user gives city, budget, rating or hotel type.'),
         'parameters': {'city': 'city name', 'max_price': 'PKR number',
-                       'min_rating': 'min rating', 'top_n': 'how many'},
+                       'min_rating': 'min rating',
+                       'max_rating': 'rating strictly below this',
+                       'aspect_focus': 'food/cleanliness/staff/location/'
+                                       'room/value',
+                       'top_n': 'how many'},
     },
     'get_hotel_aspects': {
         'description': ('ABSA aspect sentiment scores (0-100) for one hotel: '
@@ -149,7 +153,11 @@ def execute_tool(name, args, ctx):
             ctx.hotels, ctx.aspects,
             city=args.get('city') or None,
             max_price=_to_num(args.get('max_price')),
+            min_price=_to_num(args.get('min_price')),
             min_rating=_to_num(args.get('min_rating')),
+            max_rating=_to_num(args.get('max_rating')),
+            prefer_tier=_to_num(args.get('prefer_tier'), int),
+            aspect_focus=args.get('aspect_focus') or None,
             top_n=max(1, _to_num(args.get('top_n'), int, 5)),
             amenities=args.get('amenities') or None)
         if out.empty:  # no match: recommender returns the unfiltered schema
@@ -213,6 +221,7 @@ class RuleBasedBackend:
 
         # Step 1: candidates (semantic if vague, recommender if filters)
         vague = not (p['city'] or p['max_price'] or p['min_rating']
+                     or p.get('max_rating') is not None
                      or p['amenities'])
         if vague:
             cands = call('search_hotels',
@@ -221,13 +230,22 @@ class RuleBasedBackend:
         else:
             recs = call('recommend_hotels',
                         {'city': p['city'], 'max_price': p['max_price'],
-                         'min_rating': p['min_rating'], 'top_n': 10,
+                         'min_price': p.get('min_price'),
+                         'min_rating': p['min_rating'],
+                         'max_rating': p.get('max_rating'),
+                         'prefer_tier': p.get('prefer_tier'),
+                         'aspect_focus': p.get('aspect_focus'),
+                         'top_n': 10,
                          'amenities': p['amenities']})
             ids = [r['hotel_id'] for r in recs]
 
         # Step 1b: sentiment filter needs hotels WITH aspect data —
         # seed them into the pool (city-filtered if city known)
-        wants_clean = bool(NEG_WORDS.search(user_message or ''))
+        # A max-rating request ("bad rating hotels") explicitly wants
+        # low-rated hotels; the no-negative-reviews filter must not
+        # override it and seed high-rated aspect hotels into the pool.
+        wants_clean = bool(NEG_WORDS.search(user_message or '')) \
+            and p.get('max_rating') is None
         if wants_clean and ctx.aspects is not None:
             have_asp = list(ctx.aspects['hotel_id'].unique())
             if p['city']:
@@ -284,8 +302,11 @@ class RuleBasedBackend:
                               reverse=True)[:2]
                 asp_s = ' | ' + ', '.join(f"{a} {s:.0f}/100"
                                           for a, s in best)
+            rating = d.get('overall_rating', '')
+            rating_s = (f" — rating {float(rating):.1f}/5"
+                        if rating not in ('', None) else '')
             lines.append(f"- {d['hotel_name']} ({d['city']}) — {price_s}"
-                         f"{asp_s}")
+                         f"{rating_s}{asp_s}")
         filt_note = (' (hotels with negative reviews were removed)'
                      if wants_clean else '')
         unchecked_note = (f"\n{len(unchecked_ids)} hotels had no review "

@@ -220,18 +220,68 @@ def embed_texts(texts):
     return emb.astype(np.float32).tolist()
 
 
+_COLLECTION_LOCK = None
+
+
+def _writable_chroma_dir():
+    """Directory ChromaDB can actually open read-write.
+
+    The bundled index lives in the repo (data/chroma_db). On Vercel
+    that tree is read-only, and PersistentClient there fails
+    intermittently with "Could not connect to tenant default_tenant"
+    (masked by an AttributeError in ChromaDB's cleanup) — live
+    2026-12-23 this turned normal /chat queries into HTTP 500s on
+    some instances. Copy the small (~7 MB) bundled index to the temp
+    dir once and open the copy; locally the repo dir is writable and
+    is used as before."""
+    if os.path.isdir(CHROMA_DIR) and os.access(CHROMA_DIR, os.W_OK):
+        return CHROMA_DIR
+    import shutil
+    import tempfile
+    dest = os.path.join(tempfile.gettempdir(),
+                        'hotel-assistant-chroma_db')
+    marker = os.path.join(dest, 'chroma.sqlite3')
+    if not os.path.exists(marker):
+        tmp = dest + '.tmp-%d' % os.getpid()
+        shutil.rmtree(tmp, ignore_errors=True)
+        if os.path.isdir(CHROMA_DIR):
+            shutil.copytree(CHROMA_DIR, tmp)
+        else:
+            os.makedirs(tmp)
+        try:
+            os.replace(tmp, dest)
+        except OSError:
+            # Another instance/thread won the race; use theirs.
+            shutil.rmtree(tmp, ignore_errors=True)
+    return dest
+
+
 def get_collection(persist_dir=None):
     """Persistent ChromaDB collection. No embedding function is attached:
     embeddings are computed by embed_texts() and passed explicitly, so
-    ChromaDB never downloads its 88 MB fp32 model."""
-    _ensure_writable_home()
-    import chromadb
-    client = chromadb.PersistentClient(path=persist_dir or CHROMA_DIR)
-    try:
-        return client.get_collection(COLLECTION_NAME)
-    except Exception:
-        return client.create_collection(
-            COLLECTION_NAME, metadata={'hnsw:space': 'cosine'})
+    ChromaDB never downloads its 88 MB fp32 model.
+
+    Every failure is raised as RetrievalUnavailable so callers fall
+    back to keyword search instead of returning HTTP 500."""
+    global _COLLECTION_LOCK
+    import threading
+    if _COLLECTION_LOCK is None:
+        _COLLECTION_LOCK = threading.Lock()
+    with _COLLECTION_LOCK:
+        _ensure_writable_home()
+        try:
+            import chromadb
+            client = chromadb.PersistentClient(
+                path=persist_dir or _writable_chroma_dir())
+            try:
+                return client.get_collection(COLLECTION_NAME)
+            except Exception:
+                return client.create_collection(
+                    COLLECTION_NAME, metadata={'hnsw:space': 'cosine'})
+        except RetrievalUnavailable:
+            raise
+        except Exception as e:
+            raise RetrievalUnavailable(f'{_EMBED_HELP} ({e})') from e
 
 
 def index_hotels(docs, collection=None, batch=100):

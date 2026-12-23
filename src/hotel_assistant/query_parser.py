@@ -68,7 +68,13 @@ def _parse_money(q):
                   r'budget(?: of| is)?)\s*(?:rs\.?|pkr)?\s*' + _NUM +
                   r'\s*' + _UNIT + r'\b', q)
     if m:
-        return _amount(m.group(1), m.group(2)), None
+        amount = _amount(m.group(1), m.group(2))
+        # "below 3 rating" / "rating under 3" / "under 3 stars" is a
+        # rating, not PKR 3 (a real budget is never <= 5 rupees).
+        if amount <= 5 and re.search(r'\b(?:star|rating)\b', q):
+            pass
+        else:
+            return amount, None
     # Roman Urdu: "30000 se kam", "50000 tak", "50 hazar tak"
     m = re.search(_NUM + r'\s*' + _UNIT + r'\s*(?:se kam|tak)\b', q)
     if m:
@@ -97,7 +103,7 @@ def parse(query):
     q = (query or '').lower().strip()
     q = re.sub(r'(\d)\s*-\s*stars?\b', r'\1 star', q)  # "5-star" -> "5 star"
     out = {'city': None, 'max_price': None, 'min_price': None,
-           'min_rating': None, 'prefer_tier': None,
+           'min_rating': None, 'max_rating': None, 'prefer_tier': None,
            'amenities': [], 'aspect_focus': None}
 
     for city in CITIES:
@@ -113,6 +119,35 @@ def parse(query):
     m = re.search(r'rating\s*(?:above|over|>=?)\s*(\d(?:\.\d+)?)', q)
     if m:
         out['min_rating'] = float(m.group(1))
+    m = re.search(r'(?:more than|above|over|at least)\s*(\d(?:\.\d+)?)'
+                  r'\s*(?:star|rating)\b', q)
+    if m and out['min_rating'] is None:
+        out['min_rating'] = float(m.group(1))
+
+    # Max rating: "less then 3 rating", "below 3 stars", "rating under 3",
+    # "3 sa kam wali rating", "rating 3 se kam". Live bug 2026-12-23:
+    # "weak hotel less then 3 rating" had no max-rating parse at all, so
+    # it fell through to semantic search and returned 3.9-5.0 hotels.
+    _LESS = r'(?:less\s+th[ae]n|below|under|lower\s+th[ae]n|<=?)'
+    m = (re.search(_LESS + r'\s*(\d(?:\.\d+)?)\s*(?:star|rating)\b', q)
+         or re.search(r'rating\s*(?:' + _LESS + r')\s*(\d(?:\.\d+)?)', q)
+         or re.search(r'(\d(?:\.\d+)?)\s*(?:se|sa)\s*kam\b[^.]*\brating\b',
+                      q)
+         or re.search(r'\brating\b[^.]*?(\d(?:\.\d+)?)\s*(?:se|sa)\s*kam\b',
+                      q))
+    if m:
+        out['max_rating'] = float(m.group(1))
+        # "below 3 star" is not a 3-star minimum either: drop the
+        # star-derived min (max-0.5) and any min that contradicts max.
+        if out['min_rating'] is not None and (
+                out['min_rating'] >= out['max_rating']
+                or out['min_rating'] == out['max_rating'] - 0.5):
+            out['min_rating'] = None
+    elif re.search(r'\b(?:weak|low[-\s]rated|low\s+rating|poor\s+rating|'
+                   r'bad\s+rating|kam\s+rating)\b', q):
+        # "weak hotel" / "kam rating wala hotel" with no number given:
+        # low-rated means under 3 on the 0-5 scale.
+        out['max_rating'] = 3.0
 
     if any(w in q for w in ['cheap', 'sasta', 'budget', 'economical']):
         out['prefer_tier'] = 2

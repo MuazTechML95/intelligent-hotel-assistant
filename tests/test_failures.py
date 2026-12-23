@@ -84,6 +84,73 @@ def test_chat_falls_back_to_keyword_when_semantic_unavailable(monkeypatch):
     assert "503" not in out["answer"]
 
 
+def _ratings_of(evidence):
+    hotels = data_loader.load_hotels().set_index("hotel_id")
+    return [float(hotels.loc[e["hotel_id"], "overall_rating"])
+            for e in evidence]
+
+
+def test_chat_less_than_3_rating_returns_only_low_rated():
+    # Live bug 2026-12-23: "weak hotel less then 3 rating" returned
+    # hotels rated 3.9-5.0 because max-rating intent was not parsed.
+    ctx = agent.AgentContext(data_loader.load_hotels(),
+                             data_loader.load_aspect_blend())
+    out = agent.chat("weak hotel less then 3 rating", ctx)
+    assert out["evidence"], out["answer"]
+    assert all(r < 3 for r in _ratings_of(out["evidence"]))
+
+
+@pytest.mark.parametrize("q", ["hotels below 3 rating",
+                               "rating under 3 hotels",
+                               "3 sa kam wali rating ka hotel ka name",
+                               "kam rating wala hotel",
+                               "weak hotel"])
+def test_parser_max_rating_variants(q):
+    p = query_parser.parse(q)
+    assert p["max_rating"] == 3.0
+    assert p["max_price"] is None  # "below 3 rating" is not PKR 3
+
+
+def test_chat_best_hotels_bahawalpur_answers():
+    r = client.post("/chat", json={"message": "Best hotels in Bahawalpur",
+                                   "backend": "rule"})
+    assert r.status_code == 200
+    d = r.json()
+    assert d["evidence"]
+    assert all(e["city"] == "Bahawalpur" for e in d["evidence"])
+
+
+def test_chat_good_food_islamabad_answers():
+    r = client.post("/chat",
+                    json={"message": "Hotels with good food in Islamabad",
+                          "backend": "rule"})
+    assert r.status_code == 200
+    d = r.json()
+    assert d["evidence"]
+    assert all(e["city"] == "Islamabad" for e in d["evidence"])
+    # aspect_focus=food must reach the recommender tool call
+    rec = [t for t in d["trace"] if t["tool"] == "recommend_hotels"]
+    assert rec and rec[0]["args"].get("aspect_focus") == "food"
+
+
+def test_chat_unexpected_agent_error_falls_back_not_500(monkeypatch):
+    # Live bug 2026-12-23: ChromaDB tenant failure on cold Vercel
+    # instances raised a non-RetrievalUnavailable exception and /chat
+    # returned HTTP 500 for normal queries.
+    def _boom(*a, **kw):
+        raise RuntimeError("Could not connect to tenant default_tenant")
+    monkeypatch.setattr(main, "get_rag_collection", _boom)
+    main._AGENT_CTX = None
+    try:
+        r = client.post("/chat",
+                        json={"message": "Best hotels in Bahawalpur",
+                              "backend": "rule"})
+    finally:
+        main._AGENT_CTX = None
+    assert r.status_code == 200
+    assert r.json()["answer"]
+
+
 def test_search_endpoint_falls_back_to_keyword(monkeypatch):
     def _boom():
         raise rag.RetrievalUnavailable("embedding model unavailable")

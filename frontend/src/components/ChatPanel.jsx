@@ -99,7 +99,7 @@ export default function ChatPanel() {
     setLoading(true);
     scrollDown();
     const t0 = performance.now();
-    try {
+    const askOnce = async () => {
       const r = await fetch(`${API}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -108,9 +108,21 @@ export default function ChatPanel() {
           ollama_model: 'llama3.1',
         }),
       });
-      const ms = Math.round(performance.now() - t0);
       if (!r.ok) throw new Error('unavailable');
-      const d = await r.json();
+      return r.json();
+    };
+    try {
+      let d;
+      try {
+        d = await askOnce();
+      } catch {
+        // One retry: a cold serverless instance can fail the first
+        // request transiently (live 2026-12-23); the retry lands on a
+        // warm instance and answers.
+        await new Promise(res => setTimeout(res, 800));
+        d = await askOnce();
+      }
+      const ms = Math.round(performance.now() - t0);
       const cards = await fetchCards(d.evidence || []);
       setMessages(m => [...m, {
         role: 'assistant', text: d.answer || '(no answer)',
