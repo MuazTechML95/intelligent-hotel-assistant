@@ -152,7 +152,6 @@ def _get_embedder():
     import onnxruntime as ort
     from tokenizers import Tokenizer
     tok = Tokenizer.from_file(os.path.join(base, 'tokenizer.json'))
-    tok.enable_truncation(max_length=256)
     sess = ort.InferenceSession(
         os.path.join(base, 'model_quint8_avx2.onnx'),
         providers=['CPUExecutionProvider'])
@@ -166,14 +165,18 @@ def embed_texts(texts):
     sess, tok = _get_embedder()
     texts = [str(t) for t in texts]
     encs = tok.encode_batch(texts)
-    maxlen = max(1, max(len(e.ids) for e in encs))
+    # Manual 256-token truncation (tokenizers versions differ
+    # on enable_truncation availability).
+    encs = [(e.ids[:256], e.attention_mask[:256],
+             e.type_ids[:256]) for e in encs]
+    maxlen = max(1, max(len(e[0]) for e in encs))
     ids = np.zeros((len(texts), maxlen), dtype=np.int64)
     mask = np.zeros_like(ids)
     types = np.zeros_like(ids)
-    for i, e in enumerate(encs):
-        ids[i, :len(e.ids)] = e.ids
-        mask[i, :len(e.ids)] = e.attention_mask
-        types[i, :len(e.ids)] = e.type_ids
+    for i, (e_ids, e_mask, e_types) in enumerate(encs):
+        ids[i, :len(e_ids)] = e_ids
+        mask[i, :len(e_mask)] = e_mask
+        types[i, :len(e_types)] = e_types
     out = sess.run(None, {'input_ids': ids, 'attention_mask': mask,
                           'token_type_ids': types})[0]
     m = mask[..., None].astype(np.float32)
